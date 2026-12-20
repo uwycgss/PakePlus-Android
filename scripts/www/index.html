@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>店铺经营台账</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --blue:#1f4e79;--blue2:#2f6fd0;--line:#d6e0ec;--bg:#eef2f7;
+  --green:#1a7f37;--greenbg:#dcf3e2;--red:#c02626;--redbg:#fde2e2;--orange:#c55a11;
+}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:#1b2733;padding-bottom:40px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+header{background:var(--blue);color:#fff;padding:12px 0 0;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hd-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hd-top h1{font-size:17px;font-weight:600;line-height:1.3}
+#storeName{display:inline-block;max-width:170px;vertical-align:top;word-break:break-all}
+.hd-top h1 .mtitle{display:block;font-size:17px}
+#storeSub{display:block;font-size:11px;font-weight:400;opacity:.78;line-height:1.4;word-break:break-all;max-width:200px}
+#storeSub:empty{display:none}
+#storeSub[title]{cursor:pointer}
+.hd-top h1 span{font-weight:400;font-size:13px;opacity:.85}
+.hd-actions{display:flex;gap:10px;align-items:center;flex:0 0 auto;margin-right:8px}
+header .wrap{padding:0 20px}
+.hd-actions .btn.hd-btn{padding:10px 22px;border-radius:9px;font-size:14.5px;font-weight:600;letter-spacing:1px;min-width:68px;text-align:center;line-height:1.2}
+.picker{display:flex;gap:8px;align-items:center;flex-wrap:wrap;row-gap:8px;font-size:13px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16)}
+.picker .pk-btns{display:flex;gap:10px;flex:1 1 100%;margin-top:2px;flex-wrap:wrap}
+.picker .pk-btns .btn{flex:0 0 auto;min-width:96px;padding:6px 18px;text-align:center;display:flex;align-items:center;justify-content:center}
+.picker .btn{padding:6px 12px;border-radius:8px}
+.picker select,.picker input{background:#fff;color:#1b2733;border:none;border-radius:6px;padding:5px 8px;font-size:13px}
+.picker .yearLabel{background:rgba(255,255,255,.9);color:#1b2733;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+nav button{width:100%;background:rgba(255,255,255,.14);color:#fff;border:none;padding:9px 2px;border-radius:8px 8px 0 0;font-size:13.5px;cursor:pointer;white-space:nowrap;text-align:center;letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:360px){ nav button{font-size:12.5px;padding:8px 1px} }
+nav button.on{background:var(--bg);color:var(--blue);font-weight:600}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+.card h2{font-size:14px;color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:3px;height:14px;background:var(--blue2);border-radius:2px}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.kpi{background:#f7fafd;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kpi b{display:block;font-size:11px;color:#5a6b7d;font-weight:400;margin-bottom:3px}
+.kpi i{font-style:normal;font-size:17px;font-weight:700;color:var(--blue)}
+.kpi.g i{color:var(--green)}.kpi.r i{color:var(--red)}
+
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;align-items:end}
+.form label{display:block;font-size:11px;color:#5a6b7d;margin-bottom:3px}
+.form input,.form select{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font-size:14px;background:#fff;font-family:inherit}
+.form input:focus,.form select:focus{outline:none;border-color:var(--blue2)}
+.form input[type=checkbox]{width:auto;padding:0;margin:0 4px 0 0;vertical-align:-1px;accent-color:var(--blue2)}
+.form label.mini{display:flex;align-items:center;font-size:11px;color:#5a6b7d;margin:5px 0 0;cursor:pointer}
+.btn{border:1px solid transparent;border-radius:6px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:inherit;background:#e7eef7;color:var(--blue);transition:background .12s,filter .12s,transform .12s}
+.btn.ghost{background:#e7eef7;color:var(--blue)}
+.btn.sm{padding:4px 8px;font-size:12px}
+.btn.danger{background:#fbe2e2;color:var(--red)}
+/* 选中态与普通按钮外观完全一致，不做颜色/边框/加粗区分 */
+.btn.sel{background:#e7eef7;color:var(--blue);border-color:transparent;font-weight:400}
+.btn.primary{background:#e7eef7;color:var(--blue)}
+/* 按压反馈：点下去瞬间变深并轻微下沉 */
+.btn:active{filter:brightness(.9);transform:translateY(1px)}
+.btn.ghost:active{background:#d5e2f1}
+.btn.primary:active{background:#d5e2f1}
+.btn.sel:active{background:#d5e2f1}
+.btn.danger:active{filter:brightness(.95);transform:translateY(1px)}
+nav button{transition:background .12s}
+nav button:active{background:rgba(255,255,255,.28)}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th{background:#eaf1f9;color:var(--blue);font-weight:600;padding:7px 5px;border:1px solid var(--line);white-space:nowrap;font-size:12px}
+td{padding:6px 6px;border:1px solid var(--line);text-align:center;white-space:nowrap}
+td.l{text-align:center;white-space:normal;min-width:70px}
+tbody tr:nth-child(even){background:#fbfcfe}
+tfoot td{background:#eef7ef;font-weight:700;color:var(--green)}
+.num{text-align:center;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.tag.ok{background:var(--greenbg);color:var(--green)}
+.tag.no{background:var(--redbg);color:var(--red)}
+.empty{color:#98a6b5;font-size:13px;text-align:center;padding:18px 0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hint{font-size:11px;color:#7b8b9c;margin-top:8px;line-height:1.6}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.progress{height:8px;background:#e6edf6;border-radius:5px;overflow:hidden;margin-top:6px}
+.progress div{height:100%;background:linear-gradient(90deg,#4c9be8,#1a7f37);width:0}
+.pop{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(15,25,40,.45);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+.pop.on{display:flex}
+#popPerm.on{z-index:120}
+#popClear.on{z-index:110}
+#popExit.on{z-index:200}
+#popAsk.on{z-index:210}
+.pop-box{background:#fff;border-radius:12px;padding:18px;width:100%;max-width:360px;max-height:88vh;overflow-y:auto}
+.pop-box.wide{max-width:640px}
+body.viewonly [data-admin]{display:none!important}
+[hidden]{display:none!important}
+body.noprof [data-profit]{display:none!important}
+body.noprof #view-yearly table th:nth-child(4),body.noprof #view-yearly table th:nth-child(7),body.noprof #view-yearly table th:nth-child(10),
+body.noprof #view-yearly table td:nth-child(4),body.noprof #view-yearly table td:nth-child(7),body.noprof #view-yearly table td:nth-child(10),
+body.noprof #view-yearly table tfoot td:nth-child(4),body.noprof #view-yearly table tfoot td:nth-child(7),body.noprof #view-yearly table tfoot td:nth-child(10){display:none!important}
+.permitem{display:flex;align-items:flex-start;gap:8px;padding:7px 2px;border-bottom:1px solid #eef2f7;font-size:13px;line-height:1.5;cursor:pointer}
+.permitem input{width:auto;margin:3px 0 0;accent-color:#2f6fd0}
+.permitem small{display:block;font-size:11px;color:#7f8ea0;font-weight:400}
+.permbox{max-height:46vh;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:2px 10px;margin-top:8px}
+.pastecard{margin-top:12px;border:1.5px solid #bcd3f7;background:linear-gradient(180deg,#f4f9ff,#ffffff);border-radius:12px;padding:12px 12px 14px}
+.pc-head{display:flex;gap:8px;align-items:flex-start;padding-bottom:10px;border-bottom:1px dashed #c8dbf7}
+.pc-head b{display:block;font-size:14px;color:#1b4f9c}
+.pc-head small{display:block;font-size:12px;color:#6b7d92;line-height:1.55;margin-top:3px}
+.pc-icon{font-size:20px;line-height:1.2}
+.pc-step{display:flex;gap:9px;margin-top:12px;align-items:flex-start}
+.pc-no{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#2f6fed;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pc-body{flex:1 1 auto;min-width:0}
+.pc-body b{font-size:13.5px;color:#26374a}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:rgba(28,38,52,.95);color:#fff;
+  font-size:13px;line-height:1.55;padding:10px 16px;border-radius:10px;z-index:99999;max-width:86vw;text-align:center;
+  opacity:0;transition:opacity .18s;pointer-events:none}
+.toast.on{opacity:1}
+.badge{font-size:11px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.2);color:#fff;white-space:nowrap}
+.badge.ro{background:#ffd79a;color:#7a4a00;font-weight:600}
+.roltag{font-size:11px;padding:1px 7px;border-radius:99px;background:#e7eef7;color:#2f6fd0}
+.roltag.ro{background:#fff0d6;color:#b4560a}
+.doc h4{font-size:13.5px;color:var(--blue);margin:14px 0 4px}
+.doc h4:first-child{margin-top:0}
+.doc ul{margin:2px 0 6px;padding-left:18px}
+.doc li{font-size:12.5px;line-height:1.7;color:#39485a}
+.doc p{font-size:12.5px;line-height:1.7;color:#39485a;margin:4px 0}
+.doc .warn{background:#fff6e5;border:1px solid #ffd79a;border-radius:8px;padding:8px 10px;margin:8px 0}
+.fxlist{margin-bottom:8px}
+.fxitem{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#f7fafd;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:13px;margin-bottom:6px}
+.pop-box h3{font-size:15px;margin-bottom:10px;color:var(--blue)}
+.pop-box input,.pop-box textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font-size:14px;font-family:inherit;margin-bottom:10px}
+
+/* 登录门 */
+.gate{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;
+  background:linear-gradient(160deg,#123a5e,#0d2740 60%,#0a1d2f)}
+.gate.on{display:flex}
+.gate-box{width:100%;max-width:330px;text-align:center;color:#fff}
+.gate-box .shop{font-size:14px;opacity:.85;margin-bottom:4px}
+.gate-box h2{font-size:22px;margin-bottom:22px;letter-spacing:1px}
+.gate-box input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.12);color:#fff;font-size:17px;letter-spacing:3px;text-align:center;outline:none}
+.gate-box input::placeholder{color:rgba(255,255,255,.55);letter-spacing:1px;font-size:15px}
+.gate-box input:focus{border-color:#7fc4ff;background:rgba(255,255,255,.18)}
+.gate-box .go{width:100%;margin-top:14px;padding:13px;border:none;border-radius:10px;background:#3d8bfd;color:#fff;
+  font-size:16px;font-weight:600;cursor:pointer}
+.gate-box .go:active{opacity:.85}
+.gate-box .err{min-height:18px;margin-top:12px;font-size:13px;color:#ffb4b4}
+.gate-box .tip{margin-top:26px;font-size:12px;color:rgba(255,255,255,.5);line-height:1.6}
+.userchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center}
+.userfield{position:relative;margin-bottom:10px}
+.userfield input{padding-right:52px !important;letter-spacing:3px}
+.dropbtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;
+  background:transparent;color:rgba(255,255,255,.75);font-size:18px;cursor:pointer;line-height:1;letter-spacing:0}
+.dropbtn:active{color:#fff}
+.userdrop{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);overflow:hidden;z-index:20;max-height:220px;overflow-y:auto}
+.userdrop.on{display:block}
+.userdrop .opt{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;font-size:15px;
+  color:#1b2733;letter-spacing:0;text-align:left;border-bottom:1px solid #eef2f7;cursor:pointer}
+.userdrop .opt:last-child{border-bottom:none}
+.userdrop .opt:active{background:#eef5ff}
+.userdrop .opt .del{color:#a9b6c4;font-size:13px;padding:2px 6px}
+.userdrop .empty{color:#98a6b5;font-size:13px;padding:14px;text-align:center;letter-spacing:0}
+.userchips .chip{padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);
+  color:#fff;font-size:13px;cursor:pointer;letter-spacing:0}
+.userchips .chip:active{background:rgba(255,255,255,.28)}
+.userchips .chip .x{margin-left:6px;opacity:.6}
+/* ===== 老内核（Chrome 84 以下）不支持 flex 的 gap：用外边距兜底，新内核完全不生效 ===== */
+@supports not (gap: 1px){
+  .hd-top>*:not(:last-child){margin-right:10px}
+  .hd-actions>*:not(:last-child){margin-right:10px}
+  .picker>*:not(:last-child){margin-right:8px}
+  .picker .pk-btns>*:not(:last-child){margin-right:10px}
+  .card h2>*:not(:last-child){margin-right:8px}
+  .row>*:not(:last-child){margin-right:8px}
+  .permitem>*:not(:last-child){margin-right:8px}
+  .pc-head>*:not(:last-child){margin-right:8px}
+  .pc-step>*:not(:last-child){margin-right:9px}
+  .fxitem>*:not(:last-child){margin-right:6px}
+  .userchips>*:not(:last-child){margin-right:8px}
+  #bulkDelBar>*:not(:last-child){margin-right:6px}
+  [style*="gap:6px"]>*:not(:last-child){margin-right:6px}
+}
+</style>
+</head>
+<body>
+
+<!-- 登录门 -->
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <div class="shop" id="gateShop">广式肠粉 / 牛羊肉粉</div>
+    <h2>经营台账 · 登录</h2>
+    <div style="font-size:12px;color:rgba(255,255,255,.55);margin:-10px 0 14px">多账户版 v3 · 支持多个用户名密码</div>
+    <div class="userfield">
+      <input id="gateUser" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="请输入用户名">
+      <button type="button" class="dropbtn" id="btnUserDrop" tabindex="-1">▾</button>
+      <div class="userdrop" id="userDrop"></div>
+    </div>
+    <input id="gatePin" type="password" inputmode="numeric" autocomplete="off" placeholder="请输入登录密码">
+    <button class="go" id="btnLogin">登录进入</button>
+    <div class="err" id="gateErr"></div>
+    <div class="tip">用户名和密码在「设置」里可以改。忘记密码：本机数据仍在浏览器里，可清空浏览器数据后重新开始，但会丢失记录，请定期导出备份。</div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="hd-top">
+      <h1><span id="storeName" title="点这里改店名，什么店都能用">广式肠粉 / 牛羊肉粉</span><span id="storeSub" class="sub" title="点这里可以改副标题"></span><span class="mtitle">经营台账</span></h1>
+      <div class="hd-actions">
+        <button class="btn ghost sm hd-btn" id="btnLogout" title="自动保存并退出，回到登录页">退出</button>
+      </div>
+    </div>
+    <div class="picker">
+      <span id="selYear" class="yearLabel" title="年份在「设置」里改">2026 年</span>
+      <select id="selMonth"></select>
+      <select id="exDayTop" title="支出录入日期（滚动时固定在顶部）" style="display:none;max-width:104px"></select>
+      <span id="roleBadge" class="badge"></span>
+      <div class="pk-btns">
+        <button class="btn sm ghost" id="btnDoc">使用说明</button>
+        <button class="btn sm primary" id="btnRefresh">刷新汇总</button>
+        <button class="btn ghost sm" data-perm="settings" id="btnSet">设置</button>
+      </div>
+    </div>
+    <nav>
+      <button data-view="daily" class="on">日营业</button>
+      <button data-view="expense">支出明细</button>
+      <button data-view="material">材料汇总</button>
+      <button data-view="yearly">年度总汇</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== 视图：日营业 ===== -->
+  <section id="view-daily">
+    <div class="card">
+      <h2>本月经营概况</h2>
+      <div class="kpis">
+        <div class="kpi"><b>月总金额</b><i id="k-in">0</i></div>
+        <div class="kpi"><b>月总支出</b><i id="k-out">0</i></div>
+        <div class="kpi g" data-profit><b>月利润</b><i id="k-profit">0</i></div>
+        <div class="kpi"><b>月目标</b><i id="k-target">0</i></div>
+        <div class="kpi" data-profit><b>目标进度</b><i id="k-rate">0%</i></div>
+        <div class="kpi" data-profit><b>每日目标</b><i id="k-daily">0</i></div>
+        <div class="kpi"><b>用时（天）</b><i id="k-days">0</i></div>
+        <div class="kpi r"><b>休息（天）</b><i id="k-rest">0</i></div>
+        <div class="kpi"><b>平均每天</b><i id="k-avg">0</i></div>
+      </div>
+      <div class="progress"><div id="k-bar"></div></div>
+      <div class="hint" id="k-status">—</div>
+    </div>
+
+    <div class="card" data-perm="edit_income">
+      <h2>录入当日营业额</h2>
+      <div class="form">
+        <div><label>日期</label><select id="inDay"></select></div>
+        <div><label>当日金额</label><input id="inAmt" type="number" step="0.01" placeholder="0.00"></div>
+        <div><label>其它</label><input id="inNote" placeholder="备注，可空"></div>
+        <div><button class="btn primary" data-perm="edit_income" id="btnAddIn">添加 / 覆盖</button></div>
+      </div>
+      <div class="hint">同一天再录一次会覆盖原金额，不会重复累加。</div>
+    </div>
+
+    <div class="card">
+      <h2>本月每日流水</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr>
+            <th>日期</th><th>星期</th><th>单日金额</th><th>单日达标</th>
+            <th>月内平均</th><th>平均达标</th><th>其它</th>
+          </tr></thead>
+          <tbody id="tbDaily"></tbody>
+          <tfoot><tr>
+            <td colspan="2">本月合计</td><td class="num" id="tfIn">0</td>
+            <td colspan="4"></td>
+          </tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：支出明细 ===== -->
+  <section id="view-expense" hidden>
+    <div class="card">
+      <h2>本月支出概况</h2>
+      <div class="kpis">
+        <div class="kpi r"><b>本月支出合计</b><i id="e-total">0</i></div>
+        <div class="kpi"><b>支出笔数</b><i id="e-count">0</i></div>
+        <div class="kpi"><b>本月营业额</b><i id="e-income">0</i></div>
+        <div class="kpi g" data-profit><b>本月利润</b><i id="e-profit">0</i></div>
+      </div>
+    </div>
+
+    <div class="card" data-perm="edit_expense">
+      <h2>录入一笔支出</h2>
+      <div class="form">
+        <div><label>日期</label><select id="exDay"></select><label class="mini"><input type="checkbox" id="exAutoNext"> 录完自动跳下一天</label></div>
+        <div><label>名称</label><input id="exName" list="matList" autocomplete="off" placeholder="米粉 / 牛肉…"><datalist id="matList"></datalist></div>
+        <div><label>数量</label><input id="exQty" type="number" step="0.01" inputmode="decimal" enterkeyhint="next" placeholder="0"></div>
+        <div><label>单价</label><input id="exPrice" type="number" step="0.01" inputmode="decimal" enterkeyhint="done" placeholder="0.00"></div>
+        <div><label>其它</label><input id="exNote" placeholder="可空"></div>
+        <div><button class="btn primary" data-perm="edit_expense" id="btnAddEx">添加支出</button></div>
+      </div>
+      <div class="hint" id="exDateTip">这笔会记到：—</div>
+      <div class="hint">金额 = 数量 × 单价，自动计算。名称和数量敲回车能直接跳到下一格，单价回车即添加，加完接着录下一条。</div>
+    </div>
+
+    <div class="card" data-perm="edit_expense">
+      <h2>一次录多条（一天几十项用这个）</h2>
+      <div class="hint" style="margin:0 0 6px">每行一条：<b>名称和单价连在一起写</b>，中间不空格；<b>单价和数量之间空一格</b>（敲星号 * 也算空格）。例：米粉2.4 25 或 米粉2.4*25。设了固定单价的品项只写数量：面条25、面条 25，或者用冒号最省事——<b>面条：25</b>（冒号后面直接写数量）。</div>
+      <textarea id="bulkBox" rows="6" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #dcdfe6;border-radius:8px;font:inherit;line-height:1.7;resize:vertical" placeholder="名称单价 空格或* 数量&#10;米粉2.4 25&#10;牛肉38 10&#10;面条：25（设了固定单价的可以直接这样写）"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="btn primary" data-perm="edit_expense" id="btnBulk">批量添加</button>
+        <span class="hint" style="margin:0" id="bulkTip">名称+单价，空格，数量；日期用上面选的那个</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>本月支出明细</h2>
+      <div class="row" style="margin-bottom:6px">
+        <button class="btn sm ghost" data-perm="edit_expense" id="btnBulkDel">批量删除</button>
+        <span id="bulkDelBar" style="display:none;gap:6px;flex-wrap:wrap;align-items:center">
+          <button class="btn sm danger" data-perm="edit_expense" id="btnBulkDelGo">删除选中</button>
+          <button class="btn sm ghost" id="btnBulkDelAll">全选本月</button>
+          <button class="btn sm ghost" id="btnBulkDelCancel">取消</button>
+        </span>
+        <span class="hint" id="bulkDelTip" style="margin:0"></span>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr>
+            <th id="thExNo">序号</th><th>操作</th><th>日期</th><th>名称</th><th>数量</th><th>单价</th><th>金额</th><th>其它</th>
+          </tr></thead>
+          <tbody id="tbExpense"></tbody>
+          <tfoot><tr>
+            <td colspan="6">本月支出合计</td>
+            <td class="num" id="tfEx">0</td><td></td>
+          </tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：材料汇总 ===== -->
+  <section id="view-material" hidden>
+    <div class="card">
+      <h2>材料消耗汇总</h2>
+      <div class="row">
+        <button class="btn sm sel" data-scope="month" id="btnScopeM">本月</button>
+        <button class="btn sm ghost" data-scope="year" id="btnScopeY">全年</button>
+        <span class="hint" style="margin:0" id="scopeTip">按名称合并，数量与金额累加</span>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>序号</th><th>名称</th><th>数量合计</th><th>金额合计</th><th>平均单价</th><th>占支出比</th></tr></thead>
+          <tbody id="tbMaterial"></tbody>
+          <tfoot><tr><td colspan="2">合计</td><td class="num" id="tmQty">0</td><td class="num" id="tmAmt">0</td><td></td><td></td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：年度总汇 ===== -->
+  <section id="view-yearly" hidden>
+    <div class="card">
+      <h2>全年经营总汇</h2>
+      <div class="kpis">
+        <div class="kpi"><b>年总金额</b><i id="y-in">0</i></div>
+        <div class="kpi r"><b>年总支出</b><i id="y-out">0</i></div>
+        <div class="kpi g" data-profit><b>年总利润</b><i id="y-profit">0</i></div>
+        <div class="kpi"><b>年目标</b><i id="y-target">0</i></div>
+        <div class="kpi" data-profit><b>目标进度</b><i id="y-rate">0%</i></div>
+        <div class="kpi"><b>达标月份</b><i id="y-ok">0</i></div>
+        <div class="kpi r"><b>全年休息（天）</b><i id="y-rest">0</i></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>分月明细</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr>
+            <th>月份</th><th>月金额</th><th>月支出</th><th>月利润</th><th>休息</th>
+            <th>月目标</th><th>目标进度</th><th>年累计金额</th><th>年累计支出</th><th>年累计利润</th>
+          </tr></thead>
+          <tbody id="tbYearly"></tbody>
+          <tfoot><tr>
+            <td>全年合计</td><td class="num" id="yy-in">0</td><td class="num" id="yy-out">0</td>
+            <td class="num" id="yy-profit">0</td><td class="num" id="yy-rest">0</td><td class="num" id="yy-target">0</td>
+            <td id="yy-rate">0%</td><td class="num" id="yy-cin">0</td>
+            <td class="num" id="yy-cout">0</td><td class="num" id="yy-cp">0</td>
+          </tr></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>数据管理</h2>
+      <div class="row">
+        <button class="btn ghost" data-perm="export" id="btnExport">导出本年备份（JSON）</button>
+        <button class="btn ghost" data-perm="export" id="btnExportAll">导出全部年份（JSON）</button>
+        <button class="btn ghost" data-perm="export" id="btnExportXls">导出 Excel 表格</button>
+        <button class="btn ghost" data-perm="import" id="btnImport">导入并合并（可多选几个备份）</button>
+        <button class="btn ghost" data-perm="import" id="btnImportReplace">覆盖导入</button>
+        <input type="file" id="fileImport" accept="*/*" multiple style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0">
+        <button class="btn danger" data-perm="clear" id="btnClearYear">清空指定年份数据</button>
+      </div>
+      <div class="hint">两台设备同步：各自导出 → 把对方那份导入并合并，两边新增的账都会留下，不会互相覆盖。合并只补新记录，重复的自动跳过。<b>可以一次选好几个备份文件一起合并</b>，不用一个一个导。</div>
+      <div class="hint" id="syncTip" style="color:#2f6fed"></div>
+      <div class="hint">备份是<b>按年分开</b>的：「导出本年备份」只导当前年份，文件名带年份（如 经营台账备份_2026.json）；导入到另一台设备时只影响那个年份，其它年份不动。年底或换手机时用「导出全部年份」做总备份。电脑/EXE 第一次选好「经营台账备份」文件夹后会记住位置；安卓存到「下载」目录。</div>
+      <div class="hint" style="color:#b4560a">打包成 APK / EXE 后，如果点“导入”提示“没有应用可执行此操作”或干脆没反应，是安卓壳没接上选文件接口（网页这边改不了）。<b>直接往下用「手机 / APK 专用通道」</b>，三步走，一样能把账搬到另一台。</div>
+      <div class="pastecard" id="pasteBox" data-perm="export">
+        <div class="pc-head">
+          <span class="pc-icon">📱</span>
+          <span>
+            <b>手机 / APK 专用通道 · 不用选文件</b>
+            <small>打包后点上面「导入」没反应、或提示“没有应用可执行此操作”，就用这一块。换手机、发给另一台，全程靠它。</small>
+          </span>
+        </div>
+
+        <div class="pc-step">
+          <span class="pc-no">1</span>
+          <div class="pc-body">
+            <b>把本机的账复制出来</b>
+            <div class="hint" style="margin:2px 0 6px">复制的是本机当前全部账目（收入、支出、店名、目标、单价），<b>不含账户和密码</b>。</div>
+            <div class="row">
+              <button class="btn" data-perm="export" id="btnCopyJson">一键复制本机备份</button>
+              <button class="btn ghost" data-perm="export" id="btnShowJson">显示备份文本</button>
+              <button class="btn ghost" data-perm="export" id="btnPasteClip">读取剪贴板</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pc-step">
+          <span class="pc-no">2</span>
+          <div class="pc-body">
+            <b>发到另一台设备</b>
+            <div class="hint" style="margin:2px 0 0">微信发给自己（文件传输助手也行），或者直接长按粘贴。</div>
+          </div>
+        </div>
+
+        <div class="pc-step">
+          <span class="pc-no">3</span>
+          <div class="pc-body">
+            <b>在新设备粘贴进来，点合并</b>
+            <div class="hint" style="margin:2px 0 6px">合并＝只补新记录，重复的自动跳过，两边都不丢；覆盖＝整份替换，先确认好再用。</div>
+            <textarea id="pasteJson" placeholder="把备份 JSON 全文粘贴到这里（开头 { 结尾 } 要完整）" style="width:100%;height:104px;padding:8px;border:1px solid #ccd6e0;border-radius:8px;font-size:12px;font-family:ui-monospace,Consolas,monospace;line-height:1.4;box-sizing:border-box"></textarea>
+            <div class="row" style="margin-top:8px">
+              <button class="btn ghost" data-perm="import" id="btnPasteMerge">粘贴导入（合并）</button>
+              <button class="btn ghost" data-perm="import" id="btnPasteReplace">粘贴导入（覆盖）</button>
+            </div>
+            <div class="hint" id="pasteTip" style="color:#2f6fed"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- 修改支出弹窗 -->
+<div class="pop" id="popEdit">
+  <div class="pop-box">
+    <h3>修改这条支出</h3>
+    <label style="font-size:11px;color:#5a6b7d">名称</label>
+    <input id="edName" list="matList" autocomplete="off">
+    <label style="font-size:11px;color:#5a6b7d">日期</label>
+    <select id="edDay"></select>
+    <label style="font-size:11px;color:#5a6b7d">数量</label>
+    <input id="edQty" type="number" step="0.01" inputmode="decimal">
+    <label style="font-size:11px;color:#5a6b7d">单价</label>
+    <input id="edPrice" type="number" step="0.01" inputmode="decimal">
+    <label style="font-size:11px;color:#5a6b7d">备注</label>
+    <input id="edNote">
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      <button class="btn ghost" id="edCancel">取消</button>
+      <button class="btn primary" id="edSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 使用说明书弹窗 -->
+<div class="pop" id="popDoc">
+  <div class="pop-box wide">
+    <h3>📖 使用说明书</h3>
+    <div class="doc">
+      <h4>一、登录与账户权限</h4>
+      <ul>
+        <li>输入用户名 + 密码进入；点用户名右边的 ▾ 可挑选已用过的账户。</li>
+        <li>账户分 12 项权限，每个账户单独勾：看日营业、看支出明细、看材料汇总、<b>看利润与目标进度</b>、看年度总汇、录营业额、录支出、导入备份、清空年份、导出备份、改设置、管账户。</li>
+        <li>勾上＝能用；取消＝这个账户<b>完全看不到</b>那个按钮或页面（不是灰掉，是直接不显示），即使硬点也会被拦下并提示缺哪项权限。</li>
+        <li>12 项全勾＝管理员；只勾查看类＝只读；也可以只给「看支出」不给「看利润」这种组合。</li>
+        <li>右上角显示「管理员」或「受限账户」。受限账户首页没权限时会自动跳到第一个能看的页面。</li>
+        <li>受限账户想看别的年份：直接点顶部年份数字，输入年份即可切换，不改任何数据。</li>
+        <li>至少要保留 1 个全权限账户，否则以后没人能改设置。</li>
+        <li>设置里的账户密码平时是 <b>●●●●●●</b>，点「显示」并再输一次密码才看得到，15 秒后或关掉设置自动重新打码。</li>
+        <li>忘了密码：只能让管理员在设置里看或改；没人知道就只能清数据重来（会丢账，所以务必定期导出备份）。</li>
+        <li><b>自动保存</b>：录营业额、加支出、改数字、删记录，只要这一笔操作完成，系统立刻自己存进本机，不用点任何保存按钮。直接关页面、关软件、点退出，数据都还在。</li>
+        <li><b>最上面一行右边的「退出」</b>：点一下会弹出「要退出系统吗？」，确认后<b>先自动保存一遍</b>再回到登录页，换人登录或收工都行。退出不会删任何数据，重新登录账还在；退出后页面自动回到「日营业」，弹窗全部关掉。</li>
+        <li>注意：<b>自动保存只是存到这台设备</b>。要搬到另一台手机／电脑，还得用「导出本年备份」或「一键复制本机备份」。</li>
+      </ul>
+
+      <h4>二、日营业（记每天营收）</h4>
+      <ul>
+        <li>选日期 → 填当天营业额 → 点「添加 / 覆盖」。同一天再录会覆盖旧数，不累加。</li>
+        <li>上方卡片自动算：月总额、月支出、月利润、月目标、目标进度、每日目标、平均每天、休息天数（没记营业额的天算休息）。</li>
+        <li>下方表格每天一行，自动标「单日达标 / 平均达标」，绿色达标、红色未达。</li>
+        <li>没「看利润」权限的账户，这里看不到利润、目标进度、每日目标这些数字。</li>
+      </ul>
+
+      <h4>三、支出明细（进货、耗材）</h4>
+      <ul>
+        <li>选日期、填名称/数量/单价，金额自动算；设了「固定单价」的品项，单价留空会自动带出。</li>
+        <li>「一次录多条」：每行一条，如 <b>米粉2.4 25</b>（名称+单价 空格 数量），固定单价的直接写 <b>面条：25</b>。</li>
+        <li>表格里可「改」可「删」；「批量删除」勾选多条后一次删掉，要验密码。</li>
+        <li>「录完自动跳下一天」勾上后，加完一笔日期自动往后走，适合连着补录。</li>
+      </ul>
+
+      <h4>四、材料汇总</h4>
+      <ul>
+        <li>切「本月 / 全年」，自动按名称（或归类）合并，统计数量、金额、平均单价、占支出百分比。</li>
+      </ul>
+
+      <h4>五、年度总汇 · 数据管理（重点）</h4>
+      <ul>
+        <li><b>导出本年备份（JSON）</b>：只导当前年份，弹窗默认名带年份，如 <b>店铺经营台账_2026.json</b>；切到 2027 年导出就是 _2027，一年一个文件，名字可自己改。</li>
+        <li><b>导出全部年份（JSON）</b>：所有年份合成一份，年底结账或换手机时用。</li>
+        <li><b>导出 Excel 表格</b>：当前年份报表（.xls），电脑 Excel / WPS 可直接打开打印。</li>
+        <li><b>备份里没有账户密码</b>：导出的文件只有账目和店铺设置，账户、密码一律不导出；发给别人也不怕泄露。</li>
+        <li>保存位置：电脑 / EXE 会弹保存框，第一次选好文件夹后会记住；安卓存到手机「下载 / Download」目录，同名会自动加 (1)(2)，定期删旧的留最新一份。</li>
+      </ul>
+
+      <h4>六、导入（合账 / 恢复）</h4>
+      <ul>
+        <li><b>导入并合并</b>：只补本机没有的记录，重复的自动跳过，原有数据一条不动；<b>可一次勾多个 json 一起合并</b>，每月一个文件也能一次性全导。</li>
+        <li>去重规则：收入按「年-月-日」判重，支出按「日期+名称+数量+单价+备注」判重。</li>
+        <li><b>覆盖导入</b>：单年备份只替换那一年，其它年份不动；一次选多个单年备份，就分别替换各自年份；选「全部年份」备份才整份替换。要验密码 + 二次确认。</li>
+        <li><b>📱 手机 / APK 专用通道（最重要，不用选文件）</b>：数据管理最下面那块蓝框，三步走——①点<b>一键复制本机备份</b>，本机整套账目复制到剪贴板（收入、支出、店名、目标、固定单价，<b>不含账户密码</b>）；②发微信给另一台设备（文件传输助手也行）；③在新设备粘进框里，点<b>粘贴导入（合并）</b>。合并只补新记录、重复自动跳过；<b>粘贴导入（覆盖）</b>是整份替换，先确认好再用。
+          <br>打包成 APK / EXE 后，点上面的「导入并合并」若提示“没有应用可执行此操作”或没反应，<b>就是安卓壳没接上选文件接口，网页侧改不了</b>，直接用这条通道，一模一样能把账搬过去。</li>
+        <li><b>显示备份文本</b>：把整份备份显示在框里，可长按全选复制；<b>读取剪贴板</b> 可把已复制的文字读回框里。</li>
+        <li>导入只合账目：账户和密码永远用本机自己的，不会被别人的备份改掉。</li>
+      </ul>
+
+      <h4>七、清空指定年份数据</h4>
+      <ul>
+        <li>弹窗里下拉选年份，只清那一年，其它年份、店铺设置、账户都不受影响。</li>
+        <li>密码 + 二次确认，且会先告诉你这一年有多少条；删了不能恢复，删前先「导出本年备份」。</li>
+      </ul>
+
+      <h4>八、设置</h4>
+      <ul>
+        <li>店名、副标题、年份（1~9999 年）、年度总目标。店名不是固定的“肠粉/牛羊肉粉”，<b>什么生意都能用</b>：粉面店、便利店、维修、理发、摊位都行，直接改成自己的招牌。</li>
+        <li>改店名：点顶部右侧的<b>「设置」</b>，在「店铺名」里改，改完点保存，顶部立刻变。点一下顶部的店名文字也会跳到设置。</li>
+        <li>多账户：填用户名、密码（4~8 位数字）、点「权限」勾选能看什么能改什么 → 添加。</li>
+        <li>已有账户可改密码、改权限、删除；密码点「显示」才看得到。</li>
+        <li>固定单价品项（名称 / 单价 / 单位）：设好后录入只填数量，单价自动算。</li>
+        <li>导出保存位置：选「每次让我选位置」或「直接存默认下载文件夹」。</li>
+      </ul>
+
+      <div class="warn">
+        <p><b>⚠️ 安卓 APK / EXE 专属说明</b></p>
+        <p>「导入并合并」能正常弹文件选择框的：直接选 json，可多选。</p>
+        <p>如果弹出「没有应用可执行此操作」，那是打包壳不支持调起选文件，不是软件坏了：展开<b>粘贴导入</b>区，把备份文字粘进去点「粘贴导入（合并）」，效果完全一样。</p>
+        <p>导出备份在 APK 里始终正常，存到手机「下载」目录；找不到文件就到手机文件管理 → 下载 里看。</p>
+      </div>
+
+      <div class="warn">
+        <p><b>🔴 必须记住</b></p>
+        <p>卸载 APP、清除应用数据，本地台账会全部消失；手机 APP、电脑 EXE、浏览器三者数据互不相通，各存各的。</p>
+        <p>养成习惯：每天或每周点一次「导出本年备份」，另存一份到微信 / 网盘。软件越用得久，越要备份。</p>
+      </div>
+
+      <h4>九、常见问题</h4>
+      <ul>
+        <li><b>打包成 APK / EXE 后，密码框、确认框都还是软件自己弹的</b>：不再用手机系统的弹窗，所以点「删」「清空」「覆盖导入」「退出」都会正常弹出、正常生效。</li>
+        <li><b>受限账户想看别的年份</b>：点顶部年份 → 输入年份 → 切换，只改看哪一年，不动数据（没有「改设置」权限的账户都用这个方式）。</li>
+      </ul>
+      <ul>
+        <li><b>按钮不见了？</b> 当前账户没这项权限，用管理员登录或让管理员给这个账户勾上。</li>
+        <li><b>导入提示「文件格式不对」？</b> 选的不是本系统导出的 JSON，或文件被改坏了；换成最新的备份文件。</li>
+        <li><b>同一天录两次金额没加上？</b> 这是设计：同一天只保留最后一次录入的金额。</li>
+        <li><b>年份能记到哪一年？</b> 支持 1~9999 年；实际受手机存储空间限制，老年份建议导出备份后清空释放空间。</li>
+        <li><b>换手机怎么搬数据？</b> 旧手机「导出全部年份」→ 传到新手机 → 新手机「导入并合并」。</li>
+      </ul>
+    </div>
+    <div class="author" style="text-align:center;margin:14px 0 4px;color:#5a6b7d;font-size:13px">
+      作者：<b style="color:#2f6fd0">吴洪林</b>
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button class="btn" id="docClose">知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- 权限设置弹窗 -->
+<div class="pop" id="popPerm">
+  <div class="pop-box">
+    <h3 id="permTitle">账户权限</h3>
+    <div class="hint" id="permWho" style="margin-top:0;color:#2f6fd0"></div>
+    <div class="permbox" id="permList"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sm ghost" id="permAll">全选</button>
+      <button class="btn sm ghost" id="permNone">全不选</button>
+      <button class="btn sm ghost" id="permReadonly">只读套餐</button>
+    </div>
+    <div class="hint">勾上=能看见能用，取消=这个账户完全看不到这个按钮/页面。管理员账户默认全勾。</div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button class="btn ghost" id="permCancel">取消</button>
+      <button class="btn primary" id="permSave">保存权限</button>
+    </div>
+  </div>
+</div>
+
+<!-- 清空指定年份弹窗 -->
+<div class="pop" id="popClear">
+  <div class="pop-box">
+    <h3>清空指定年份数据</h3>
+    <label style="font-size:11.5px;color:#5a6b7d">只删这一年的收入、支出；其它年份一条不动</label>
+    <select id="clrYear" style="width:100%;padding:8px;border:1px solid #ccd6e0;border-radius:6px;font-size:14px;margin-bottom:8px"></select>
+    <div class="hint" id="clrInfo" style="color:#b4560a;margin-bottom:8px"></div>
+    <div class="hint" style="color:#5a6b7d">删除不可恢复。建议先点「导出本年备份」存一份该年份 JSON，删错了可以用「覆盖导入」还原。</div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button class="btn ghost" id="clrCancel">取消</button>
+      <button class="btn danger" id="clrOk">确认清空这一年</button>
+    </div>
+  </div>
+</div>
+
+<!-- 通用确认/输入弹窗 -->
+<div class="pop" id="popAsk">
+  <div class="pop-box">
+    <h3 id="askTitle">请确认</h3>
+    <div class="hint" id="askMsg" style="white-space:pre-line;color:#44566b;margin:0 0 4px"></div>
+    <input id="askInput" style="display:none;margin-top:8px" autocomplete="off">
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button class="btn ghost" id="askNo">取消</button>
+      <button class="btn primary" id="askYes">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 退出确认弹窗 -->
+<div class="pop" id="popExit">
+  <div class="pop-box">
+    <h3>要退出系统吗？</h3>
+    <div class="hint" style="color:#5a6b7d;margin:0 0 4px">退出前会先自动保存当前数据，然后回到登录页。</div>
+    <div class="hint" style="color:#2f6fed;margin:0 0 10px">数据不会丢，重新登录账还在。</div>
+    <div class="row" style="justify-content:flex-end;margin-top:8px">
+      <button class="btn ghost" id="exitCancel">继续记账</button>
+      <button class="btn primary" id="exitOk">确认退出</button>
+    </div>
+  </div>
+</div>
+
+<!-- 设置弹窗 -->
+<div class="pop" id="popSet">
+  <div class="pop-box">
+    <h3>基本设置</h3>
+    <label style="font-size:11px;color:#5a6b7d">店铺名（顶部显示的名字，什么行业都能写）</label>
+    <input id="setStore" placeholder="例如 我的小吃店 / 张记便利店 / 老王维修">
+    <label style="font-size:11px;color:#5a6b7d">副标题（可空，如 门店地址 · 联系电话）</label>
+    <input id="setSub" placeholder="例如 贵阳花溪店 · 139xxxx">
+    <label style="font-size:11px;color:#5a6b7d">年份（随便填，如 2026、2030、3000）</label>
+    <input id="setYear" type="number" step="1" min="1" max="9999" placeholder="2026">
+    <label style="font-size:11px;color:#5a6b7d">登录账户（可以设置多个，每个账户有自己的用户名和密码）</label>
+    <div id="accList" style="margin-bottom:8px"></div>
+    <div class="row" style="margin-bottom:8px">
+      <input id="accName" placeholder="新用户名" style="flex:1;min-width:80px;margin-bottom:0;border:1px solid var(--line);border-radius:6px;padding:7px;font-size:13px" autocapitalize="off" spellcheck="false">
+      <input id="accPin" type="password" inputmode="numeric" placeholder="密码4~8位" autocomplete="new-password" style="width:96px;margin-bottom:0;border:1px solid var(--line);border-radius:6px;padding:7px;font-size:13px">
+      <button type="button" id="accPermBtn" data-perm="accounts" style="margin:0;padding:7px 9px;font-size:12px;background:#e7eef7;color:#2f6fd0;border:none;border-radius:6px;cursor:pointer">权限</button>
+      <button type="button" data-perm="accounts" id="accAdd" style="margin:0;padding:7px 10px;font-size:13px">添加</button>
+    </div>
+    <div class="hint" id="accTip"></div>
+    <label style="font-size:11px;color:#5a6b7d">导出保存位置</label>
+    <select id="setPick" style="width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;font-size:14px;margin-bottom:10px">
+      <option value="ask">每次导出让我选位置（电脑 Chrome/Edge 可用）</option>
+      <option value="auto">直接存到默认下载文件夹</option>
+    </select>
+    <div class="hint">手机浏览器大多不支持选目录，会存到「下载」里；电脑上选「每次让我选」就能自己指定文件夹。</div>
+    <label style="font-size:11px;color:#5a6b7d">年度总目标（元）</label>
+    <input id="setYearTarget" type="number" step="100" placeholder="372000">
+    <div class="hint" id="setTip"></div>
+    <label style="font-size:11px;color:#5a6b7d">固定单价品项（如 面条 2.5 斤、米粉 1.8 斤；设好后录入只填数量，单价自动带出）</label>
+    <div id="fxList" class="fxlist"></div>
+    <div class="row" style="margin-bottom:8px">
+      <input id="fxName" placeholder="名称" style="flex:1;min-width:66px;margin-bottom:0;border:1px solid var(--line);border-radius:6px;padding:7px;font-size:13px">
+      <input id="fxPrice" type="number" step="0.01" inputmode="decimal" placeholder="单价" style="width:70px;margin-bottom:0;border:1px solid var(--line);border-radius:6px;padding:7px;font-size:13px">
+      <input id="fxUnit" placeholder="单位" style="width:54px;margin-bottom:0;border:1px solid var(--line);border-radius:6px;padding:7px;font-size:13px">
+      <button class="btn sm" data-perm="settings" id="fxAdd">加</button>
+    </div>
+    <div class="hint" id="fxTip">设好后，录入时名称选它、单价留空也行，会自动按固定单价算。</div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      <button class="btn ghost" id="btnSetCancel">取消</button>
+      <button class="btn primary" data-perm="settings" id="btnSetSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 数据层 ================= */
+const KEY = 'ledger_v1';
+const WD = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+const DEF = {
+  settings: { store: '我的店铺', year: 2026, month: 3, yearTarget: 372000, user: 'admin', pin: '854191' },
+  income: [],
+  expense: []
+};
+
+/* 存储可用性探测：部分打包壳 / 隐私模式下 localStorage 会被禁用或写不进 */
+function lsAvailable(){
+  try{
+    const k = '__ls_probe__';
+    localStorage.setItem(k, '1');
+    localStorage.removeItem(k);
+    return true;
+  }catch(e){ return false; }
+}
+let storageOK = lsAvailable();
+let storageWarned = false;
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return JSON.parse(JSON.stringify(DEF));
+    const d = JSON.parse(raw);
+    d.settings = Object.assign({}, DEF.settings, d.settings || {});
+    d.income = d.income || [];
+    d.expense = d.expense || [];
+    return d;
+  }catch(e){ return JSON.parse(JSON.stringify(DEF)); }
+}
+let DB = load();
+
+/* 统一落盘：写不进时不中断业务，只提示一次；数据仍保留在当前内存里 */
+function persist(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify(DB));
+    storageOK = true;
+  }catch(e){
+    storageOK = false;
+    if(!storageWarned){
+      storageWarned = true;
+      setTimeout(()=> toast('当前环境不能自动保存，请尽快导出备份'), 600);
+    }
+  }
+}
+function save(){ persist(); }
+
+/* 第一次用（从没设过固定单价）：把已经讲定的两样先填上，其余的自己在设置里加 */
+if(!Array.isArray(DB.settings.fixedPrice)){
+  DB.settings.fixedPrice = [
+    { name: '米粉', price: 1.8, unit: '斤' },
+    { name: '面条', price: 2.5, unit: '斤' }
+  ];
+  persist();
+}
+/* 升级到「按设置顺序排」这一版时，把米粉挪到最前面一次 */
+if(!DB.settings.fxOrderApplied && Array.isArray(DB.settings.fixedPrice)){
+  const fx = DB.settings.fixedPrice;
+  const iN = fx.findIndex(x => normName(x.name) === '米粉');
+  if(iN > 0){ const one = fx.splice(iN, 1)[0]; fx.unshift(one); }
+  DB.settings.fxOrderApplied = true;
+  persist();
+}
+
+const now = new Date();
+const Y = () => DB.settings.year;
+const M = () => DB.settings.month;
+
+function daysInMonth(y,m){ return new Date(y, m, 0).getDate(); }
+function weekOf(d){ return WD[new Date(Y(), M()-1, d).getDay()]; }
+function money(n){
+  n = Number(n) || 0;
+  return n.toLocaleString('zh-CN', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function num(n){
+  n = Number(n) || 0;
+  return (Math.round(n*100)/100).toString();
+}
+function monthTarget(){ return DB.settings.yearTarget / 12; }
+function dayTarget(){ return monthTarget() / daysInMonth(Y(), M()); }
+
+/* ================= 取数 ================= */
+function incomeOf(m, y){
+  y = y || Y(); m = m || M();
+  return DB.income.filter(r => r.y === y && r.m === m);
+}
+function expenseOf(m, y){
+  y = y || Y(); m = m || M();
+  return DB.expense.filter(r => r.y === y && r.m === m);
+}
+function sumIncome(m, y){
+  return incomeOf(m,y).reduce((s,r)=> s + (Number(r.amt)||0), 0);
+}
+function sumExpense(m, y){
+  return expenseOf(m,y).reduce((s,r)=> s + (Number(r.qty)||0)*(Number(r.price)||0), 0);
+}
+/* 休息天数：应计天数里没有营业额的天 */
+function restDays(m, y){
+  y = y || Y(); m = m || M();
+  const total = daysInMonth(y, m);
+  const now = new Date();
+  const cy = now.getFullYear(), cm = now.getMonth() + 1;
+  let span = total;
+  if(y > cy || (y === cy && m > cm)) span = 0;
+  else if(y === cy && m === cm) span = now.getDate();
+  const used = DB.income.filter(r => r.y === y && r.m === m && (Number(r.amt) || 0) > 0).length;
+  return Math.max(0, span - used);
+}
+function yearRest(y){
+  y = y || Y();
+  let s = 0;
+  for(let m = 1; m <= 12; m++) s += restDays(m, y);
+  return s;
+}
+
+function dayAmount(d){
+  const list = incomeOf().filter(r => r.d === d);
+  return list.length ? Number(list[0].amt)||0 : null;
+}
+
+/* ================= 渲染：日营业 ================= */
+function renderDaily(){
+  const days = daysInMonth(Y(), M());
+  const dt = dayTarget();
+  const total = sumIncome();
+  const out = sumExpense();
+  const daysUsed = incomeOf().filter(r => (Number(r.amt)||0) > 0).length;
+  const avg = daysUsed ? total / daysUsed : 0;
+
+  document.getElementById('k-in').textContent = money(total);
+  document.getElementById('k-out').textContent = money(out);
+  document.getElementById('k-profit').textContent = money(total - out);
+  document.getElementById('k-target').textContent = money(monthTarget());
+  const rate = monthTarget() ? total / monthTarget() : 0;
+  document.getElementById('k-rate').textContent = (rate*100).toFixed(1) + '%';
+  document.getElementById('k-daily').textContent = money(dt);
+  document.getElementById('k-days').textContent = daysUsed + ' / ' + days;
+  document.getElementById('k-rest').textContent = restDays();
+  document.getElementById('k-avg').textContent = money(avg);
+  document.getElementById('k-bar').style.width = Math.min(100, rate*100) + '%';
+  document.getElementById('k-status').textContent =
+    daysUsed === 0 ? '本月还没有录入数据' :
+    (avg >= dt ? '按日均口径：本月平均达标' : '按日均口径：本月平均未达标');
+
+  let html = '', acc = 0, used = 0;
+  for(let d = 1; d <= days; d++){
+    const amt = dayAmount(d);
+    const rec = incomeOf().find(r => r.d === d);
+    let avgCell = '', avgTag = '';
+    if(amt !== null && amt > 0){
+      acc += amt; used++;
+      avgCell = money(acc / used);
+      avgTag = (acc/used) >= dt ? '<span class="tag ok"><span>达标</span></span>' : '<span class="tag no"><span>未达标</span></span>';
+    }
+    const tag = amt === null || amt === 0 ? '' :
+      (amt >= dt ? '<span class="tag ok"><span>达标</span></span>' : '<span class="tag no"><span>未达标</span></span>');
+    html += `<tr>
+      <td>${M()}月${d}日</td>
+      <td>${weekOf(d)}</td>
+      <td class="num">${(amt === null || Number(amt) === 0) ? '<span style="color:#9aa7b5">休息</span>' : money(amt)}</td>
+      <td>${tag}</td>
+      <td class="num">${avgCell}</td>
+      <td>${avgTag}</td>
+      <td class="l">${rec && rec.note ? esc(rec.note) : ''}</td>
+    </tr>`;
+  }
+  document.getElementById('tbDaily').innerHTML = html;
+  document.getElementById('tfIn').textContent = money(total);
+}
+
+/* ================= 渲染：支出 ================= */
+/* ===== 批量删除（本月）：勾选后要输登录密码 ===== */
+let bulkDelMode = false;
+const delSel = new Set();
+const expandedGrp = new Set();   // 哪些归类的合并行已经展开
+function syncDelBar(){
+  const bar = document.getElementById('bulkDelBar');
+  if(!bar) return;
+  bar.style.display = bulkDelMode ? 'flex' : 'none';
+  document.getElementById('btnBulkDel').style.display = bulkDelMode ? 'none' : '';
+  document.getElementById('thExNo').textContent = bulkDelMode ? '选' : '序号';
+  document.getElementById('bulkDelTip').textContent = bulkDelMode
+    ? (delSel.size ? `已勾选 ${delSel.size} 笔 / 本月共 ${expenseOf().length} 笔` : '勾选要删的行，删除要输登录密码')
+    : '';
+}
+document.getElementById('btnBulkDel').onclick = ()=>{
+  bulkDelMode = true; delSel.clear(); renderExpense();
+};
+document.getElementById('btnBulkDelCancel').onclick = ()=>{
+  bulkDelMode = false; delSel.clear(); renderExpense();
+};
+document.getElementById('btnBulkDelAll').onclick = ()=>{
+  expenseOf().forEach(r=> delSel.add(r.id));
+  renderExpense();
+};
+document.getElementById('btnBulkDelGo').onclick = async ()=>{
+  if(!canModify('edit_expense')) return;
+  if(!delSel.size){ alert('先勾选要删除的行'); return; }
+  if(!await requirePinStrict('批量删除支出')) return;
+  const okBulk = await askBox({ title:'批量删除', msg:`删除选中的 ${delSel.size} 笔支出？删除后不能恢复。`, ok:'删除', danger:false });
+  if(!okBulk) return;
+  DB.expense = DB.expense.filter(r=> !delSel.has(r.id));
+  save();
+  bulkDelMode = false; delSel.clear();
+  renderAll();
+};
+
+function renderExpense(){
+  /* 按你录入的先后顺序显示：先按日期，同一天里就是你批量粘贴/录入的原始次序 */
+  const rows = expenseOf().slice().sort((a,b)=> a.d - b.d || (a.id - b.id));
+  const total = sumExpense();
+  const inc = sumIncome();
+  document.getElementById('e-total').textContent = money(total);
+  document.getElementById('e-count').textContent = rows.length + ' 笔';
+  document.getElementById('e-income').textContent = money(inc);
+  document.getElementById('e-profit').textContent = money(inc - total);
+
+  if(!rows.length){
+    document.getElementById('tbExpense').innerHTML =
+      '<tr><td colspan="8" class="empty">本月还没有支出记录</td></tr>';
+  }else{
+    const groupOf = new Map();
+    const order = new Map();
+    fxList().forEach((x,i)=>{ if(x.group) groupOf.set(normName(x.name), x.group); order.set(normName(x.name), i); });
+    const orderOf = nm => order.has(nm) ? order.get(nm) : 9999;
+
+    let n = 0, html = '';
+    if(bulkDelMode){
+      /* 批量删除模式：一行一笔，前面带勾选框，不合并 */
+      html = rows.map(r=>{
+        const amt = (Number(r.qty)||0) * (Number(r.price)||0);
+        return `<tr data-cnt="1">
+          <td data-perm="edit_expense"><input type="checkbox" data-delsel="${r.id}" ${delSel.has(r.id) ? 'checked' : ''} style="width:auto;margin:0;accent-color:#d9534f"></td>
+          <td style="white-space:nowrap;padding:4px"><button class="btn sm" data-perm="edit_expense" data-edit="${r.id}">改</button></td>
+          <td>${M()}月${r.d}日</td>
+          <td class="l">${esc(normName(r.name))}</td>
+          <td class="num">${num(r.qty)}</td>
+          <td class="num">${money(r.price)}</td>
+          <td class="num">${money(amt)}</td>
+          <td class="l">${r.note ? esc(r.note) : ''}</td>
+        </tr>`;
+      }).join('');
+    }else{
+      /* 按天分组：当天属于归类的（粉类、面类…）先单独汇总成一行，
+         没有归类的杂项排在当天最后，不跟归类混一起 */
+      const byDay = new Map();
+      rows.forEach(r=>{
+        if(!byDay.has(r.d)) byDay.set(r.d, { groups: new Map(), plain: [] });
+        const day = byDay.get(r.d);
+        const g = groupOf.get(normName(r.name));
+        if(g){
+          if(!day.groups.has(g)) day.groups.set(g, []);
+          day.groups.get(g).push(r);
+        }else day.plain.push(r);
+      });
+
+      [...byDay.keys()].sort((a,b)=> a-b).forEach(d=>{
+        const day = byDay.get(d);
+        const gs = [...day.groups.entries()].sort((x,y)=>
+          Math.min.apply(null, x[1].map(r=> orderOf(normName(r.name)))) -
+          Math.min.apply(null, y[1].map(r=> orderOf(normName(r.name)))));
+
+        gs.forEach(([g, items])=>{
+          n++;
+          const key = d + '|' + g;
+          const qty = items.reduce((s,r)=> s + (Number(r.qty)||0), 0);
+          const amt = items.reduce((s,r)=> s + (Number(r.qty)||0) * (Number(r.price)||0), 0);
+          const names = items.map(r=> normName(r.name));
+          const multi = items.length > 1;
+          html += `<tr data-cnt="${items.length}">
+          <td>${n}</td>
+          <td style="white-space:nowrap;padding:4px">${multi
+            ? `<button class="btn sm ghost" data-grp="${esc(key)}">${expandedGrp.has(key) ? '收起' : '展开'}</button>`
+            : `<button class="btn sm" data-perm="edit_expense" data-edit="${items[0].id}">改</button><button class="btn sm danger" data-del="${items[0].id}" style="margin-left:4px">删</button>`}</td>
+          <td>${M()}月${d}日</td>
+          <td class="l">${esc(names.join('、'))}</td>
+          <td class="num">${num(qty)}</td>
+          <td class="num">${qty ? money(amt / qty) : '-'}</td>
+          <td class="num">${money(amt)}</td>
+          <td class="l">${multi ? '合并 ' + items.length + ' 笔' : ''}</td>
+        </tr>`;
+          if(multi) items.forEach(r=>{
+            const a2 = (Number(r.qty)||0) * (Number(r.price)||0);
+            html += `<tr data-grprow="${esc(key)}" data-cnt="0" ${expandedGrp.has(key) ? '' : 'hidden'} style="background:#fbfcfe">
+            <td></td>
+            <td style="white-space:nowrap;padding:4px"><button class="btn sm" data-perm="edit_expense" data-edit="${r.id}">改</button><button class="btn sm danger" data-perm="edit_expense" data-del="${r.id}" style="margin-left:4px">删</button></td>
+            <td>${M()}月${d}日</td>
+            <td class="l">${esc(normName(r.name))}</td>
+            <td class="num">${num(r.qty)}</td>
+            <td class="num">${money(r.price)}</td>
+            <td class="num">${money(a2)}</td>
+            <td class="l">${r.note ? esc(r.note) : ''}</td>
+          </tr>`;
+          });
+        });
+
+        day.plain.forEach(r=>{
+          n++;
+          const amt = (Number(r.qty)||0) * (Number(r.price)||0);
+          html += `<tr data-cnt="1">
+          <td>${n}</td>
+          <td style="white-space:nowrap;padding:4px"><button class="btn sm" data-perm="edit_expense" data-edit="${r.id}">改</button><button class="btn sm danger" data-perm="edit_expense" data-del="${r.id}" style="margin-left:4px">删</button></td>
+          <td>${M()}月${d}日</td>
+          <td class="l">${esc(normName(r.name))}</td>
+          <td class="num">${num(r.qty)}</td>
+          <td class="num">${money(r.price)}</td>
+          <td class="num">${money(amt)}</td>
+          <td class="l">${r.note ? esc(r.note) : ''}</td>
+        </tr>`;
+        });
+      });
+    }
+    document.getElementById('tbExpense').innerHTML = html;
+  }
+  document.getElementById('tfEx').textContent = money(total);
+  mergeDateCells();
+  syncDelBar();
+}
+
+/* 同一天的日期格合成一格（跨行合并），看起来更直观 */
+function mergeDateCells(){
+  const tbody = document.getElementById('tbExpense');
+  if(!tbody) return;
+  const trs = [...tbody.querySelectorAll('tr')];
+  for(let i = 0; i < trs.length; i++){
+    const cells = trs[i].children;
+    if(cells.length !== 8 || trs[i].hidden) continue;
+    const dText = cells[2].textContent.trim();
+    let span = 1, cnt = Number(trs[i].dataset.cnt || 1);
+    while(i + span < trs.length){
+      const nx = trs[i + span];
+      if(nx.hidden || nx.children.length !== 8) break;
+      if(nx.children[2].textContent.trim() !== dText) break;
+      cnt += Number(nx.dataset.cnt || 0);
+      span++;
+    }
+    if(span > 1){
+      cells[2].rowSpan = span;
+      cells[2].style.verticalAlign = 'middle';
+      cells[2].innerHTML = `${esc(dText)}<div style="font-size:10px;color:#7b8b9c;font-weight:400;margin-top:2px">共 ${cnt} 笔</div>`;
+      for(let k = i + 1; k < i + span; k++) trs[k].children[2].remove();
+    }
+    i += span - 1;
+  }
+}
+
+/* ================= 渲染：材料汇总 ================= */
+let matScope = 'month';
+function renderMaterial(){
+  const src = matScope === 'month' ? expenseOf() : DB.expense.filter(r => r.y === Y());
+  const groupOf = new Map(), order = new Map(), unitOf = new Map();
+  fxList().forEach((x,i)=>{
+    if(x.group) groupOf.set(normName(x.name), x.group);
+    order.set(normName(x.name), i);
+    if(x.unit) unitOf.set(normName(x.name), x.unit);
+  });
+
+  /* 每个品项各自一行，不合并 */
+  const map = new Map();
+  src.forEach(r=>{
+    const nm = normName(r.name) || '(未填名称)';
+    const amt = (Number(r.qty)||0) * (Number(r.price)||0);
+    const o = map.get(nm) || { qty: 0, amt: 0 };
+    o.qty += Number(r.qty)||0;
+    o.amt += amt;
+    map.set(nm, o);
+  });
+
+  const idxOf = nm => order.has(nm) ? order.get(nm) : 9999;
+  const grpOf = nm => groupOf.get(nm) || '';
+  const grpOrder = {};
+  map.forEach((o, nm)=>{
+    const g = grpOf(nm);
+    if(g) grpOrder[g] = Math.min(grpOrder[g] === undefined ? 9999 : grpOrder[g], idxOf(nm));
+  });
+
+  const list = [...map.entries()].map(([name, o])=>({ name, qty: o.qty, amt: o.amt, g: grpOf(name), idx: idxOf(name) }))
+    .sort((a,b)=>{
+      const ga = a.g ? grpOrder[a.g] : 99999, gb = b.g ? grpOrder[b.g] : 99999;
+      if(ga !== gb) return ga - gb;
+      if(a.g !== b.g) return a.g ? -1 : 1;
+      if(a.idx !== b.idx) return a.idx - b.idx;
+      return b.amt - a.amt;
+    });
+
+  const gt = list.reduce((s,x)=> s + x.amt, 0);
+  const gq = list.reduce((s,x)=> s + x.qty, 0);
+
+  let html = '', n = 0, lastG = '', acc = null, unit = '';
+  const flushGroup = ()=>{
+    if(!lastG || !acc) return;
+    html += `<tr style="background:#eef4fb;font-weight:700;color:#1b5aa8">
+      <td colspan="2" style="text-align:right">${esc(lastG)}小计${unit ? '（' + esc(unit) + '）' : ''}</td>
+      <td class="num">${num(acc.qty)}</td>
+      <td class="num">${money(acc.amt)}</td>
+      <td class="num">${acc.qty ? money(acc.amt / acc.qty) : '-'}</td>
+      <td class="num">${gt ? ((acc.amt/gt)*100).toFixed(1) + '%' : '-'}</td>
+    </tr>`;
+  };
+
+  list.forEach(it=>{
+    if(it.g !== lastG){ flushGroup(); lastG = it.g; acc = null; unit = ''; }
+    n++;
+    html += `<tr>
+      <td>${n}</td>
+      <td class="l">${esc(it.name)}</td>
+      <td class="num">${num(it.qty)}</td>
+      <td class="num">${money(it.amt)}</td>
+      <td class="num">${it.qty ? money(it.amt / it.qty) : '-'}</td>
+      <td class="num">${gt ? ((it.amt/gt)*100).toFixed(1) + '%' : '-'}</td>
+    </tr>`;
+    if(it.g){
+      if(!acc) acc = { qty: 0, amt: 0 };
+      acc.qty += it.qty; acc.amt += it.amt;
+      if(!unit && unitOf.get(it.name)) unit = unitOf.get(it.name);
+    }
+  });
+  flushGroup();
+
+  document.getElementById('tbMaterial').innerHTML = html || '<tr><td colspan="6" class="empty">暂无数据</td></tr>';
+  document.getElementById('tmQty').textContent = num(gq);
+  document.getElementById('tmAmt').textContent = money(gt);
+  document.getElementById('scopeTip').textContent =
+    matScope === 'month' ? '统计：' + M() + ' 月' : '统计：' + Y() + ' 全年';
+  document.getElementById('btnScopeM').className = 'btn sm ' + (matScope==='month' ? 'sel' : 'ghost');
+  document.getElementById('btnScopeY').className = 'btn sm ' + (matScope==='year' ? 'sel' : 'ghost');
+}
+
+/* ================= 渲染：年度总汇 ================= */
+function renderYearly(){
+  let ci = 0, co = 0, okMonths = 0;
+  let html = '';
+  const year = Y();
+  for(let m = 1; m <= 12; m++){
+    const inc = sumIncome(m, year);
+    const exp = sumExpense(m, year);
+    ci += inc; co += exp;
+    const dt = monthTarget() / daysInMonth(year, m);
+    const used = incomeOf(m, year).filter(r => (Number(r.amt)||0) > 0).length;
+    if(used && inc/used >= dt) okMonths++;
+    const rate = monthTarget() ? inc / monthTarget() : 0;
+    html += `<tr>
+      <td>${m}月</td>
+      <td class="num">${money(inc)}</td>
+      <td class="num">${money(exp)}</td>
+      <td class="num">${money(inc-exp)}</td>
+      <td class="num">${restDays(m, year)}</td>
+      <td class="num">${money(monthTarget())}</td>
+      <td>${(rate*100).toFixed(1)}%</td>
+      <td class="num">${money(ci)}</td>
+      <td class="num">${money(co)}</td>
+      <td class="num">${money(ci-co)}</td>
+    </tr>`;
+  }
+  document.getElementById('tbYearly').innerHTML = html;
+
+  const yt = DB.settings.yearTarget;
+  document.getElementById('y-in').textContent = money(ci);
+  document.getElementById('y-out').textContent = money(co);
+  document.getElementById('y-profit').textContent = money(ci-co);
+  document.getElementById('y-target').textContent = money(yt);
+  document.getElementById('y-rate').textContent = yt ? ((ci/yt)*100).toFixed(1)+'%' : '0%';
+  document.getElementById('y-ok').textContent = okMonths + ' / 12';
+  document.getElementById('y-rest').textContent = yearRest();
+  document.getElementById('yy-in').textContent = money(ci);
+  document.getElementById('yy-out').textContent = money(co);
+  document.getElementById('yy-profit').textContent = money(ci-co);
+  document.getElementById('yy-target').textContent = money(yt);
+  document.getElementById('yy-rate').textContent = yt ? ((ci/yt)*100).toFixed(1)+'%' : '0%';
+  document.getElementById('yy-cin').textContent = money(ci);
+  document.getElementById('yy-cout').textContent = money(co);
+  document.getElementById('yy-cp').textContent = money(ci-co);
+  document.getElementById('yy-rest').textContent = yearRest();
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+/* ================= 渲染总控 ================= */
+function renderAll(){
+  document.getElementById('storeName').textContent = DB.settings.store;
+  const subEl = document.getElementById('storeSub');
+  if(subEl) subEl.textContent = (DB.settings.sub || '').trim();
+  if(document.getElementById('selYear')) document.getElementById('selYear').textContent = DB.settings.year + ' 年';
+  if(document.getElementById('selMonth')) document.getElementById('selMonth').value = DB.settings.month;
+  const exAutoEl = document.getElementById('exAutoNext');
+  if(exAutoEl) exAutoEl.checked = !!DB.settings.exAutoNext;
+  renderDaily();
+  renderExpense();
+  renderMaterial();
+  renderYearly();
+  fillDays();
+  fillMatList();
+  updateDateTip();
+  if(typeof syncPerms === 'function') syncPerms();
+}
+
+/* 显示这笔账会落到哪一天，防止记错月份 */
+function updateDateTip(){
+  const el = document.getElementById('exDateTip');
+  if(!el) return;
+  const d = Number(document.getElementById('exDay').value) || 1;
+  el.textContent = `这笔会记到：${Y()}年${M()}月${d}日（${weekOf(d)}）　— 要补录别的月份，先在上面切换年、月；要补录别的日子，改左边日期。`;
+}
+
+/* 记住每个录入框上次用到的日期（按年-月分开记），关掉页面再打开也不回 1 号 */
+function dayMemKey(){ return Y() + '-' + M(); }
+function recallDay(id){
+  const m = DB.settings.dayMem && DB.settings.dayMem[id];
+  if(m && m.ym === dayMemKey()) return Number(m.d) || null;
+  return null;
+}
+function rememberDay(id, d){
+  if(!DB.settings.dayMem) DB.settings.dayMem = {};
+  DB.settings.dayMem[id] = { ym: dayMemKey(), d: Number(d) };
+  save();
+}
+
+function fillDays(){
+  const days = daysInMonth(Y(), M());
+  const today = new Date();
+  const isThisMonth = (today.getFullYear() === Y() && today.getMonth()+1 === M());
+  ['inDay','exDay'].forEach(id=>{
+    const el = document.getElementById(id);
+    const old = Number(el.value) || null;
+    el.innerHTML = Array.from({length: days}, (_,i)=>
+      `<option value="${i+1}">${M()}月${i+1}日 ${weekOf(i+1)}</option>`).join('');
+    const mem = recallDay(id);
+    if(old && old <= days) el.value = old;
+    else if(mem && mem <= days) el.value = mem;
+    else if(isThisMonth && today.getDate() <= days) el.value = today.getDate();
+  });
+  syncTopDay();
+}
+
+/* 顶部固定条上的支出日期，和下面录入框里的日期始终一致 */
+function syncTopDay(){
+  const top = document.getElementById('exDayTop');
+  const src = document.getElementById('exDay');
+  if(!top || !src) return;
+  const days = daysInMonth(Y(), M());
+  top.innerHTML = Array.from({length: days}, (_,i)=>
+    `<option value="${i+1}">${M()}月${i+1}日</option>`).join('');
+  top.value = src.value;
+}
+
+/* 常用材料，输入时联想 */
+const MATERIALS = ['米粉','面条','牛肉','猪肉','肉沫','鸡蛋','脆哨','软哨','钢炭','液化气',
+  '花椒面','胡辣椒','小米辣','泡椒','生菜','葱花','姜','蒜','酱油','醋','味精','盐',
+  '食用油','酒','杯子','筷子','打包盒','塑料袋','洗洁精','纸巾','燃气','水电费','房租'];
+
+function fillMatList(){
+  const dl = document.getElementById('matList');
+  if(dl && !dl.children.length){
+    dl.innerHTML = MATERIALS.map(n=>`<option value="${n}">`).join('');
+  }
+}
+
+/* ================= 交互 ================= */
+document.querySelectorAll('nav button').forEach(b=>{
+  b.onclick = ()=>{
+    if(!can('view_' + b.dataset.view)){ denyEdit('view_' + b.dataset.view); return; }
+    document.querySelectorAll('nav button').forEach(x=> x.classList.remove('on'));
+    b.classList.add('on');
+    ['daily','expense','material','yearly'].forEach(v=>{
+      document.getElementById('view-'+v).hidden = (v !== b.dataset.view);
+    });
+    const topDay = document.getElementById('exDayTop');
+    if(topDay) topDay.style.display = (b.dataset.view === 'expense') ? '' : 'none';
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+});
+
+const selMonth = document.getElementById('selMonth');
+for(let m = 1; m <= 12; m++){
+  selMonth.insertAdjacentHTML('beforeend', `<option value="${m}">${m} 月</option>`);
+}
+selMonth.value = M();
+selMonth.onchange = ()=>{ DB.settings.month = Number(selMonth.value); save(); renderAll(); };
+
+/* ============ 口令保护（防误点、防乱删） ============ */
+let authOK = false;
+const PIN_MSG = '请输入操作口令';
+
+const DEFAULT_USER = 'admin';
+const DEFAULT_PIN = '854191';
+
+/* ===== 多账户：每个账户 用户名 + 密码 ===== */
+function accountsOf(){
+  let a = DB.settings.accounts;
+  if(!Array.isArray(a)) a = [];
+  /* 去掉没用户名的脏数据 */
+  for(let i = a.length - 1; i >= 0; i--){
+    const x = a[i];
+    if(!x || !(x.name || '').toString().trim()) a.splice(i, 1);
+  }
+  if(!a.length){
+    a.push({
+      name: (DB.settings.user || '').toString().trim() || DEFAULT_USER,
+      pin: (DB.settings.pin || '').toString().trim() || DEFAULT_PIN,
+      perms: allPermsObj()
+    });
+    DB.settings.accounts = a;
+    try{ save(); }catch(e){}
+    return a;
+  }
+  /* 原地规范化：数组和对象都不换引用，避免别处拿着旧引用改了却没存上 */
+  a.forEach(x=>{
+    x.name = (x.name || '').toString().trim();
+    x.pin = (x.pin || '').toString().trim() || DEFAULT_PIN;
+    let pm = x.perms;
+    if(!pm || typeof pm !== 'object'){
+      pm = (x.role === 'view') ? permsObj(READONLY_PERMS) : allPermsObj();
+    }else{
+      const fixed = {};
+      ALL_PERMS.forEach(k=> fixed[k] = (pm[k] === true));
+      pm = fixed;
+    }
+    x.perms = pm;
+    x.role = isFullPerms(pm) ? 'admin' : 'view';
+  });
+  DB.settings.accounts = a;
+  return a;
+}
+
+function pinOf(){ return accountsOf()[0].pin; }
+function userOf(){ return accountsOf()[0].name; }
+function pinMatched(v){
+  const s = (v || '').toString().trim();
+  return accountsOf().some(a => a.pin === s);
+}
+
+/* 登录状态：刷新页面即失效 */
+let loggedIn = false;
+let CURRENT_ROLE = 'admin';
+let CURRENT_NAME = '';
+/* 当前登录者可用的权限表；null = 全部权限（管理员） */
+let CURRENT_PERMS = null;
+
+/* 全部可勾选的权限 */
+const PERMS = [
+  ['view_daily',   '看「日营业」页面',        '每天营业额、流水、月概况'],
+  ['view_expense', '看「支出明细」',          '进货、耗材等支出记录'],
+  ['view_material','看「材料汇总」',          '材料用量、金额、占比'],
+  ['view_profit',  '看利润与目标进度',        '月利润、年利润、目标完成率；关了看不到这些数字'],
+  ['view_yearly',  '看「年度总汇」',          '全年汇总与分月明细'],
+  ['edit_income',  '录 / 改营业额',           '录入当日营业额、覆盖当天金额'],
+  ['edit_expense', '录 / 改 / 删支出',        '录支出、批量录、修改、删除支出'],
+  ['import',       '导入备份',                '导入并合并、覆盖导入、粘贴导入'],
+  ['clear',        '清空某一年数据',          '高危：删除整年收支'],
+  ['export',       '导出备份 / Excel',        '导出 JSON、Excel、显示备份文本'],
+  ['settings',     '改设置',                  '店名、年份、目标、固定单价'],
+  ['accounts',     '管理账户与权限',          '增删账户、改密码、改权限']
+];
+const ALL_PERMS = PERMS.map(p=>p[0]);
+const READONLY_PERMS = ['view_daily','view_expense','view_material','view_profit','view_yearly','export'];
+
+function permLabel(k){
+  const hit = PERMS.find(p=>p[0] === k);
+  return hit ? hit[1] : k;
+}
+function allPermsObj(){
+  const o = {}; ALL_PERMS.forEach(k=> o[k] = true); return o;
+}
+function permsObj(list){
+  const o = {}; ALL_PERMS.forEach(k=> o[k] = list.indexOf(k) >= 0); return o;
+}
+/* 这个账户是不是"全权限"（等于管理员） */
+function isFullPerms(p){
+  if(!p) return true;
+  return ALL_PERMS.every(k=> p[k] === true);
+}
+/* 当前登录者有没有某项权限 */
+function can(k){
+  if(!loggedIn) return true;          /* 未登录时先正常渲染，门挡住就行 */
+  if(CURRENT_PERMS === null) return true;
+  return CURRENT_PERMS[k] === true;
+}
+
+function isViewOnly(){ return loggedIn && CURRENT_ROLE === 'view'; }
+
+function denyEdit(perm){
+  alert('当前账户没有这项权限：' + permLabel(perm || 'edit_expense') + '\n如需操作，请用管理员账户登录，或让管理员给你的账户勾上这项权限。');
+  return false;
+}
+/* 所有"会改数据"的操作，开头都过这一关 */
+function canModify(perm){
+  if(can(perm || 'edit_expense')) return true;
+  denyEdit(perm);
+  return false;
+}
+
+function applyRoleUI(){
+  const full = (CURRENT_PERMS === null);
+  const b = document.getElementById('roleBadge');
+  if(b){
+    b.textContent = loggedIn ? (full ? '管理员' : '受限账户') : '';
+    b.className = 'badge' + (full ? '' : ' ro');
+  }
+  document.body.classList.toggle('noprof', !can('view_profit'));
+  syncPerms();
+  if(!full){
+    ['popEdit','popClear','popSet','popPerm'].forEach(id=>{
+      const el = document.getElementById(id);
+      if(el) el.classList.remove('on');
+    });
+  }
+}
+
+/* 按当前权限把按钮/区块显示或隐藏（动态渲染出来的也算） */
+function syncPerms(){
+  document.querySelectorAll('[data-perm]').forEach(el=>{
+    const ok = can(el.dataset.perm);
+    el.hidden = !ok;
+    if(ok) el.style.removeProperty('display'); else el.style.display = 'none';
+  });
+  document.querySelectorAll('nav button[data-view]').forEach(btn=>{
+    const ok = can('view_' + btn.dataset.view);
+    btn.hidden = !ok; btn.style.display = ok ? '' : 'none';
+  });
+  /* 当前所在页没权限，自动跳到第一个有权限的页 */
+  if(loggedIn){
+    const active = document.querySelector('nav button.on');
+    const activeView = active ? active.dataset.view : 'daily';
+    if(!can('view_' + activeView)){
+      const first = Array.from(document.querySelectorAll('nav button[data-view]')).find(b=> !b.hidden);
+      if(first){
+        first.click();
+      } else {
+        document.querySelectorAll('section[id^="view-"]').forEach(sec=> sec.hidden = true);
+        const tip = document.getElementById('noPermTip');
+        if(tip) tip.hidden = false;
+      }
+    }
+  }
+  document.body.classList.toggle('noprof', !can('view_profit'));
+  /* 手机专用通道：只要账户有「导入」或「导出」任一项就显示（避免只给导入权限的账户看不到粘贴导入） */
+  const pc = document.getElementById('pasteBox');
+  if(pc){
+    const showPc = can('export') || can('import');
+    pc.hidden = !showPc;
+    pc.style.display = showPc ? '' : 'none';
+    if(showPc){
+      const b1 = document.getElementById('btnCopyJson');
+      const b2 = document.getElementById('btnShowJson');
+      const b3 = document.getElementById('btnPasteClip');
+      if(b1) b1.style.display = can('export') ? '' : 'none';
+      if(b2) b2.style.display = can('export') ? '' : 'none';
+      if(b3) b3.style.display = can('export') ? '' : 'none';
+    }
+  }
+}
+
+/* 每次渲染后都同步一次，保证新生成的按钮也守权限 */
+
+function gateEl(){ return document.getElementById('gate'); }
+
+/* ===== 记住用户名：下次打开直接有下拉选项，点一下就填上 ===== */
+const USER_KEY = 'ledger_users';
+function userHistory(){
+  try{ const a = JSON.parse(localStorage.getItem(USER_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+  catch(e){ return []; }
+}
+function rememberUser(u){
+  u = (u || '').trim(); if(!u) return;
+  let arr = userHistory().filter(x => x !== u);
+  arr.unshift(u); arr = arr.slice(0, 6);
+  try{ localStorage.setItem(USER_KEY, JSON.stringify(arr)); }catch(e){}
+}
+function forgetUser(u){
+  const arr = userHistory().filter(x => x !== u);
+  try{ localStorage.setItem(USER_KEY, JSON.stringify(arr)); }catch(e){}
+  renderUserChips();
+}
+/* 候选用户名：所有账户 + 登录过的历史，去重；历史最近的排前面 */
+function userCandidates(){
+  const hist = userHistory();
+  const accs = accountsOf().map(a => a.name);
+  const out = [];
+  hist.concat(accs).forEach(u => { if(u && out.indexOf(u) < 0) out.push(u); });
+  return out;
+}
+function renderUserChips(){
+  const box = document.getElementById('userDrop'); if(!box) return;
+  const arr = userCandidates();
+  const inp = document.getElementById('gateUser');
+  if(inp && !inp.value && arr.length) inp.value = arr[0];
+  if(!arr.length){ box.innerHTML = '<div class="empty">还没有可选的用户名</div>'; return; }
+  box.innerHTML = arr.map(u =>
+    `<div class="opt" data-u="${u.replace(/"/g,'&quot;')}"><span>${u}</span>${userHistory().indexOf(u) >= 0 ? `<span class="del" data-del="${u.replace(/"/g,'&quot;')}">✕</span>` : ''}</div>`
+  ).join('');
+}
+function toggleUserDrop(force){
+  const box = document.getElementById('userDrop'); if(!box) return;
+  const open = (force === undefined) ? !box.classList.contains('on') : force;
+  box.classList.toggle('on', open);
+}
+document.getElementById('btnUserDrop').onclick = (e)=>{
+  e.preventDefault(); e.stopPropagation();
+  renderUserChips(); toggleUserDrop();
+};
+/* 聚焦只渲染列表，不自动弹开，避免挡住「登录进入」按钮；要选账户点右边 ▾ 或再点一下输入框 */
+document.getElementById('gateUser').onfocus = ()=>{ renderUserChips(); };
+document.getElementById('gatePin').onfocus = ()=>{ toggleUserDrop(false); };
+document.getElementById('gateUser').onclick = (e)=>{
+  e.stopPropagation(); renderUserChips(); toggleUserDrop(true);
+};
+document.getElementById('userDrop').onclick = (e)=>{
+  e.stopPropagation();
+  const del = e.target.closest('[data-del]');
+  if(del){ forgetUser(del.dataset.del); return; }
+  const opt = e.target.closest('[data-u]');
+  if(!opt) return;
+  document.getElementById('gateUser').value = opt.dataset.u;
+  toggleUserDrop(false);
+  document.getElementById('gatePin').focus();
+};
+document.body.addEventListener('click', ()=>{ toggleUserDrop(false); });
+
+function showGate(){
+  const g = gateEl(); if(!g) return;
+  document.getElementById('gateShop').textContent = DB.settings.store || '我的小店';
+  g.classList.add('on');
+  renderUserChips();
+  setTimeout(()=>{ const i = document.getElementById('gatePin'); if(i) i.focus(); }, 120);
+}
+function hideGate(){
+  const g = gateEl(); if(g) g.classList.remove('on');
+  const dd = document.getElementById('userDrop'); if(dd) dd.classList.remove('on');
+  const i = document.getElementById('gatePin'); if(i) i.value = '';
+  const u = document.getElementById('gateUser'); if(u) u.value = '';
+  const e = document.getElementById('gateErr'); if(e) e.textContent = '';
+}
+function gateCheck(){
+  if(loggedIn){ hideGate(); }
+  else { showGate(); }
+}
+function tryLogin(){
+  const err = document.getElementById('gateErr');
+  const u = (document.getElementById('gateUser').value || '').trim();
+  const v = (document.getElementById('gatePin').value || '').trim();
+  if(!u){ err.textContent = '请输入用户名'; return; }
+  if(!v){ err.textContent = '请输入密码'; return; }
+  const acc = accountsOf().find(a => a.name === u);
+  if(!acc){
+    err.textContent = '用户名不存在';
+  }else if(acc.pin !== v){
+    err.textContent = '密码不对，再试一次';
+  }else{
+    loggedIn = true; authOK = true; rememberUser(u);
+    CURRENT_NAME = acc.name;
+    CURRENT_PERMS = isFullPerms(acc.perms) ? null : permsObj(ALL_PERMS.filter(k=> acc.perms[k]));
+    CURRENT_ROLE = (CURRENT_PERMS === null) ? 'admin' : 'custom';
+    hideGate(); applyRoleUI(); renderAll();
+    document.getElementById('syncTip').textContent = (CURRENT_PERMS === null)
+      ? '当前是管理员账户：可以使用全部功能。'
+      : '当前账户权限受限：只显示有权限的页面和按钮，没权限的功能看不到。';
+  }
+}
+
+/* 录入类：登录后即可 */
+function requirePin(){
+  const pin = pinOf();
+  if(!pin) return true;
+  if(loggedIn) return true;
+  showGate();
+  alert('请先登录');
+  return false;
+}
+/* 通用弹窗：确认 / 输入（打包后 WebView 里系统 confirm、prompt 常常不弹，统一用自己画的） */
+let __askDone = null;
+function askBox(opt){
+  opt = opt || {};
+  const pop = document.getElementById('popAsk');
+  const msg = document.getElementById('askMsg');
+  const inp = document.getElementById('askInput');
+  const yes = document.getElementById('askYes');
+  const no  = document.getElementById('askNo');
+  document.getElementById('askTitle').textContent = opt.title || '请确认';
+  msg.textContent = opt.msg || '';
+  msg.style.display = opt.msg ? 'block' : 'none';
+  if(opt.input){
+    inp.style.display = 'block';
+    inp.type = opt.password ? 'password' : 'text';
+    inp.setAttribute('inputmode', opt.number ? 'numeric' : 'text');
+    inp.value = opt.value || '';
+    inp.placeholder = opt.placeholder || '';
+  }else{
+    inp.style.display = 'none'; inp.value = '';
+  }
+  yes.textContent = opt.ok || '确定';
+  yes.className = 'btn ' + (opt.danger === false ? 'primary' : 'danger');
+  no.textContent = opt.cancel || '取消';
+  no.style.display = opt.noCancel ? 'none' : '';
+  pop.classList.add('on');
+  if(opt.input) setTimeout(()=>{ try{ inp.focus(); }catch(e){} }, 150);
+  return new Promise(res=>{
+    __askDone = res;
+    const finish = (val)=>{ pop.classList.remove('on'); __askDone = null; res(val); };
+    yes.onclick = ()=> finish(opt.input ? String(inp.value).trim() : true);
+    no.onclick  = ()=> finish(null);
+    pop.onclick = (e)=>{ if(e.target === pop) finish(null); };
+    inp.onkeydown = (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); yes.click(); } };
+  });
+}
+/* 提示框：替换系统 alert（打包后 alert 也可能不弹），改成软件内的提示 */
+function tipBox(text, title){
+  return askBox({ title: title || '提示', msg: String(text), ok: '知道了', cancel: '关闭', danger: false });
+}
+try{ window.alert = function(m){ tipBox(m); }; }catch(e){}
+
+/* 删除、清空、覆盖导入：每次都要输密码（软件内弹窗，不再用系统 prompt） */
+async function requirePinStrict(what){
+  const v = await askBox({
+    title: '请输入登录密码',
+    msg: what ? '操作：' + what : '',
+    input: true, password: true, number: true, placeholder: '登录密码',
+    ok: '确认'
+  });
+  if(v === null) return false;
+  if(pinMatched(v)) return true;
+  await tipBox('密码不对，未执行', '密码错误');
+  return false;
+}
+
+/* 录完自动跳到下一天，方便连续补录 */
+function autoNextDay(selId, d){
+  const days = daysInMonth(Y(), M());
+  const el = document.getElementById(selId);
+  if(!el) return;
+  if(d + 1 <= days){
+    el.value = d + 1;
+  }else{
+    el.value = d;
+    const nm = M() === 12 ? 1 : M() + 1;
+    alert(`本月已录到第 ${days} 天（月末）。要接着录${nm}月，请先把上面的月份调到 ${nm} 月。`);
+  }
+  rememberDay(selId, el.value);
+  syncTopDay();
+  updateDateTip();
+}
+
+document.getElementById('btnAddIn').onclick = ()=>{
+  if(!canModify('edit_income')) return;
+  if(!requirePin()) return;
+  const d = Number(document.getElementById('inDay').value);
+  const amt = document.getElementById('inAmt').value;
+  if(amt === '' || isNaN(Number(amt))){ alert('请填写当日金额'); return; }
+  const note = document.getElementById('inNote').value.trim();
+  const old = DB.income.find(r => r.y===Y() && r.m===M() && r.d===d);
+  if(old){ old.amt = Number(amt); old.note = note; }
+  else DB.income.push({id:Date.now(), y:Y(), m:M(), d, amt:Number(amt), note});
+  save();
+  document.getElementById('inAmt').value = '';
+  document.getElementById('inNote').value = '';
+  renderAll();
+  autoNextDay('inDay', d);
+};
+
+document.getElementById('btnAddEx').onclick = ()=>{ if(!canModify('edit_expense')) return; addExpense(); };
+
+/* 录入编号：一定比已有的都大，明细表按它排就是录入先后 */
+function nextExpId(){
+  const t = Date.now() * 1000;
+  let last = 0;
+  if(Array.isArray(DB.expense) && DB.expense.length){
+    last = Number(DB.expense[DB.expense.length - 1].id) || 0;
+  }
+  return Math.max(t, last + 1);
+}
+
+function addExpense(){
+  if(!requirePin()) return;
+  const d = Number(document.getElementById('exDay').value);
+  const nameEl = document.getElementById('exName');
+  const qtyEl = document.getElementById('exQty');
+  const priceEl = document.getElementById('exPrice');
+  const noteEl = document.getElementById('exNote');
+  const name = canonicalName(nameEl.value);
+  const qty = qtyEl.value;
+  let price = priceEl.value;
+  if(!name){ alert('请填写名称'); nameEl.focus(); return; }
+  if(price === ''){
+    const f = fxFind(name);
+    if(f){ price = f.price; priceEl.value = price; }
+  }
+  if(qty === '' || price === ''){
+    alert(price === '' ? '请填写单价（这个品项没设固定单价）' : '请填写数量');
+    (price === '' ? priceEl : qtyEl).focus(); return;
+  }
+  DB.expense.push({
+    id: nextExpId(),
+    y: Y(), m: M(), d, name,
+    qty: Number(qty), price: Number(price),
+    note: noteEl.value.trim()
+  });
+  save();
+  nameEl.value = ''; qtyEl.value = ''; priceEl.value = ''; noteEl.value = '';
+  renderAll();
+  nameEl.focus();
+  if(document.getElementById('exAutoNext').checked) autoNextDay('exDay', d);
+}
+
+/* 回车链路：名称 → 数量 → 单价(提交) */
+document.getElementById('exName').onkeydown = e=>{
+  if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('exQty').focus(); }
+};
+document.getElementById('exQty').onkeydown = e=>{
+  if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('exPrice').focus(); }
+};
+document.getElementById('exPrice').onkeydown = e=>{
+  if(e.key === 'Enter'){ e.preventDefault(); addExpense(); }
+};
+
+/* 批量添加：一行一条 */
+/* 批量行解析：名称+单价紧贴着写，空格，数量 [备注]；也兼容 名称 单价 数量；
+   已在设置里设了固定单价的品项，可以只写 名称+数量（如 面条25）或 名称 数量（如 面条 25） */
+function parseBulkLine(line){
+  const p = line.split(/[\s,，\t*×]+/).filter(Boolean);
+  let name = '', price = NaN, qty = NaN, note = '';
+  if(!p.length) return { name, price, qty, note };
+
+  /* 冒号写法：名称后面跟冒号（连着两个、隔多远、中间有空格都行），后面全部当数量 */
+  const ci = line.search(/[:：]/);
+  if(ci > 0){
+    const nm = normName(line.slice(0, ci));                            // 名称：中间空格全部去掉
+    const tail = line.slice(ci + 1).replace(/^[\s:：]+/, '');           // 冒号后面的内容（去掉多余冒号）
+    const t = tail.split(/[\s,，、\t*×]+/).filter(Boolean);
+    const f = fxFind(nm);
+    name = f ? f.name : nm;
+    price = f ? f.price : lastPriceOf(nm);   // 设了固定单价用固定价，否则用这个品项上次的价
+    if(t.length){ qty = Number(t[0]); note = t.slice(1).join(' ').trim(); }
+    return { name, price, qty, note };
+  }
+
+  const m = p[0].match(/^(.+?)(\d+(?:\.\d+)?)$/);
+  const p1num = p.length >= 2 && !isNaN(Number(p[1]));
+  const p2num = p.length >= 3 && !isNaN(Number(p[2]));
+
+  if(m && p1num && p2num){                          // 面条2.5 25 备注
+    name = m[1].trim(); price = Number(m[2]); qty = Number(p[1]); note = p.slice(2).join(' ');
+  }else if(!m && p.length >= 3 && p1num && p2num){   // 面条 2.5 25
+    name = p[0]; price = Number(p[1]); qty = Number(p[2]); note = p.slice(3).join(' ');
+  }else if(m && p1num){                              // 名称+单价 空格 数量
+    name = m[1].trim(); price = Number(m[2]); qty = Number(p[1]); note = p.slice(2).join(' ');
+  }else if(m){                                       // 名称+一个数字（紧贴）
+    const nm = m[1].trim(), f = fxFind(nm);
+    if(f){ name = nm; price = f.price; qty = Number(m[2]); note = p.slice(1).join(' '); }  // 固定单价，数字是数量
+    else { name = nm; price = Number(m[2]); qty = 1; note = p.slice(1).join(' '); }        // 没设固定价：数字是单价，数量按 1
+  }else if(p1num && fxFind(p[0])){                   // 面条 25 → 用固定单价，25 是数量
+    name = p[0]; price = fxFind(p[0]).price; qty = Number(p[1]); note = p.slice(2).join(' ');
+  }else if(p1num && p.length === 2){                 // 青椒 6 → 名称、单价，数量默认 1
+    name = p[0]; price = Number(p[1]); qty = 1;
+  }
+  return { name: canonicalName(name), price, qty, note };
+}
+
+/* 名称填了就自动带出固定单价 */
+(function bindFixedPrice(){
+  const nameEl = document.getElementById('exName');
+  const priceEl = document.getElementById('exPrice');
+  if(!nameEl || !priceEl) return;
+  nameEl.addEventListener('input', ()=>{
+    const f = fxFind(nameEl.value.trim());
+    priceEl.placeholder = f ? money(f.price) : '0.00';
+    if(f && (priceEl.value === '' || priceEl.dataset.auto === '1')){
+      priceEl.value = f.price;
+      priceEl.dataset.auto = '1';
+    }
+  });
+  priceEl.addEventListener('input', ()=>{ priceEl.dataset.auto = '0'; });
+})();
+
+const exAutoNextEl = document.getElementById('exAutoNext');
+if(exAutoNextEl){
+  exAutoNextEl.onchange = ()=>{
+    DB.settings.exAutoNext = exAutoNextEl.checked;
+    save();
+  };
+}
+
+/* 手动改日期也记住，下次打开接着这个日期 */
+['inDay','exDay'].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) el.onchange = ()=>{ rememberDay(id, el.value); syncTopDay(); updateDateTip(); };
+});
+
+/* 顶部固定条改日期 = 改下面录入框的日期 */
+const exDayTopEl = document.getElementById('exDayTop');
+if(exDayTopEl){
+  exDayTopEl.onchange = ()=>{
+    const el = document.getElementById('exDay');
+    el.value = exDayTopEl.value;
+    rememberDay('exDay', el.value);
+    updateDateTip();
+  };
+}
+
+document.getElementById('btnBulk').onclick = ()=>{
+  if(!canModify('edit_expense')) return;
+  if(!requirePin()) return;
+  const box = document.getElementById('bulkBox');
+  const tip = document.getElementById('bulkTip');
+  const d = Number(document.getElementById('exDay').value);
+  const lines = box.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  if(!lines.length){ alert('先粘贴或输入内容，每行一条'); return; }
+  let ok = 0, bad = [], noPrice = [], keep = [];
+  const bulkBase = nextExpId();   // 保证按粘贴顺序入库，明细表就是输入顺序
+  lines.forEach((line, i)=>{
+    const r = parseBulkLine(line);
+    const price = r.price, qty = r.qty;
+    // 名称和数量都有，只是查不到单价：单独提示去设固定单价
+    if(r.name && isFinite(qty) && qty > 0 && (isNaN(price) || !isFinite(price))){
+      noPrice.push(`${i+1}行「${r.name}」`);
+      keep.push(i+1); return;
+    }
+    if(!r.name || isNaN(price) || isNaN(qty) || !isFinite(price) || !isFinite(qty)){
+      bad.push(i+1); keep.push(i+1); return;
+    }
+    DB.expense.push({
+      id: bulkBase + ok,
+      y: Y(), m: M(), d, name: r.name, qty, price,
+      note: r.note
+    });
+    ok++;
+  });
+  if(ok) save();
+  renderAll();
+  box.value = keep.length ? lines.filter((_,i)=>keep.includes(i+1)).join('\n') : '';
+  const msgs = [];
+  if(noPrice.length) msgs.push(`${noPrice.join('、')} 查不到单价：先在设置里加固定单价，或写成 名称+单价 再空格 数量`);
+  if(bad.length) msgs.push(`第 ${bad.join('、')} 行格式不对（要 名称+单价 空格 数量，如 米粉2.4 25），已留下`);
+  tip.textContent = msgs.length
+    ? `成功 ${ok} 条；${msgs.join('；')}`
+    : `成功添加 ${ok} 条，日期 ${M()}月${d}日`;
+  if(ok && document.getElementById('exAutoNext').checked) autoNextDay('exDay', d);
+};
+
+document.getElementById('tbExpense').onclick = async (e)=>{
+  const chk = e.target.closest('[data-delsel]');
+  if(chk){
+    if(!canModify('edit_expense')){ chk.checked = false; return; }
+    const id = Number(chk.dataset.delsel);
+    if(chk.checked) delSel.add(id); else delSel.delete(id);
+    syncDelBar();
+    return;
+  }
+  const gb = e.target.closest('[data-grp]');
+  if(gb){
+    const key = gb.dataset.grp;
+    if(expandedGrp.has(key)) expandedGrp.delete(key); else expandedGrp.add(key);
+    renderExpense();
+    return;
+  }
+  const ed = e.target.closest('[data-edit]');
+  if(ed){
+    if(!canModify('edit_expense')) return;
+    openEdit(Number(ed.dataset.edit));
+    return;
+  }
+  const btn = e.target.closest('[data-del]');
+  if(!btn) return;
+  if(!canModify('edit_expense')) return;
+  const id = Number(btn.dataset.del);
+  if(!await requirePinStrict('删除一条支出')) return;
+  const okDel = await askBox({ title:'删除支出', msg:'删除这条支出记录？删了不能恢复。', ok:'删除' });
+  if(!okDel) return;
+  DB.expense = DB.expense.filter(r => r.id !== id);
+  save(); renderAll();
+};
+
+/* 修改支出 */
+let editingId = null;
+const popEdit = document.getElementById('popEdit');
+
+async function openEdit(id){
+  const r = DB.expense.find(x=> x.id === id);
+  if(!r) return;
+  if(!await requirePinStrict('修改这条支出')) return;
+  editingId = id;
+  const days = daysInMonth(Y(), M());
+  const sel = document.getElementById('edDay');
+  sel.innerHTML = Array.from({length: days}, (_,i)=>`<option value="${i+1}">${M()}月${i+1}日</option>`).join('');
+  sel.value = r.d;
+  document.getElementById('edName').value = r.name || '';
+  document.getElementById('edQty').value = r.qty;
+  document.getElementById('edPrice').value = r.price;
+  document.getElementById('edNote').value = r.note || '';
+  popEdit.classList.add('on');
+  setTimeout(()=> document.getElementById('edName').focus(), 100);
+}
+
+document.getElementById('edCancel').onclick = ()=> popEdit.classList.remove('on');
+
+document.getElementById('edSave').onclick = ()=>{
+  if(!canModify('edit_expense')) return;
+  const r = DB.expense.find(x=> x.id === editingId);
+  if(!r) { popEdit.classList.remove('on'); return; }
+  const name = document.getElementById('edName').value.trim();
+  const d = Number(document.getElementById('edDay').value);
+  const qty = Number(document.getElementById('edQty').value);
+  const price = Number(document.getElementById('edPrice').value);
+  if(!name){ alert('名称不能空'); return; }
+  if(!isFinite(qty) || !isFinite(price)){ alert('数量和单价要填数字'); return; }
+  r.name = name; r.d = d; r.qty = qty; r.price = price;
+  r.note = document.getElementById('edNote').value.trim();
+  save(); popEdit.classList.remove('on'); renderAll();
+};
+
+document.getElementById('btnScopeM').onclick = ()=>{ matScope='month'; renderMaterial(); };
+document.getElementById('btnScopeY').onclick = ()=>{ matScope='year'; renderMaterial(); };
+
+/* 设置弹窗 */
+const pop = document.getElementById('popSet');
+function openRename(focusId){
+  if(!canModify('settings') && !can('settings')){ denyEdit('settings'); return; }
+  document.getElementById('btnSet').click();
+  setTimeout(()=>{ const i = document.getElementById(focusId || 'setStore'); if(i){ i.focus(); try{ i.select(); }catch(e){} } }, 220);
+}
+document.getElementById('storeName').onclick = ()=>{
+  document.getElementById('btnSet').click();
+  setTimeout(()=>{ const i = document.getElementById('setStore'); if(i){ i.focus(); i.select(); } }, 200);
+};
+document.getElementById('storeName').style.cursor = 'pointer';
+document.getElementById('storeSub').onclick = ()=>{
+  document.getElementById('btnSet').click();
+  setTimeout(()=>{ const i = document.getElementById('setSub'); if(i) i.focus(); }, 200);
+};
+document.getElementById('selYear').onclick = async ()=>{
+  /* 没有「改设置」权限的账户（含只读、含只给看类权限的自定义账户）：允许切年份查看，但不进设置 */
+  if(isViewOnly() || !can('settings')){
+    const v = await askBox({ title:'切换查看年份', msg:'只改查看的年份，不动任何数据', input:true, number:true, value:String(Y()), placeholder:'1~9999', ok:'切换' });
+    if(v === null) return;
+    const yy = Number(v);
+    if(!(yy >= 1 && yy <= 9999)){ alert('请输入 1~9999 的年份'); return; }
+    DB.settings.year = Math.floor(yy); save(); renderAll();
+    return;
+  }
+  document.getElementById('btnSet').click();
+};
+document.getElementById('selYear').style.cursor = 'pointer';
+
+document.getElementById('btnSet').onclick = ()=>{
+  document.getElementById('setStore').value = DB.settings.store;
+  document.getElementById('setSub').value = DB.settings.sub || '';
+  document.getElementById('setYear').value = DB.settings.year;
+  document.getElementById('setYearTarget').value = DB.settings.yearTarget;
+  document.getElementById('setPick').value = (DB.settings.pickPath === false) ? 'auto' : 'ask';
+  renderAcc();
+  document.getElementById('setTip').textContent =
+    '月目标 = 年目标 ÷ 12 = ' + money(DB.settings.yearTarget/12) + ' 元';
+  renderFx();
+  pop.classList.add('on');
+};
+
+/* ===== 固定单价品项：设一次，以后只填数量 ===== */
+function fxList(){
+  if(!Array.isArray(DB.settings.fixedPrice)) DB.settings.fixedPrice = [];
+  return DB.settings.fixedPrice;
+}
+/* 名称统一：中间不管多少空格（含全角空格）都算同一个名称 */
+function normName(s){ return String(s == null ? '' : s).replace(/[\s\u3000]+/g, ''); }
+function canonicalName(s){
+  const n = normName(s);
+  const f = fxList().find(x => normName(x.name) === n);
+  return f ? f.name : n;
+}
+function fxFind(name){
+  const n = normName(name);
+  if(!n) return null;
+  return fxList().find(x => normName(x.name) === n) || null;
+}
+/* 这个品项上一次录入用的单价（冒号写法没设固定单价时兜底） */
+function lastPriceOf(name){
+  const n = normName(name);
+  if(!n || !Array.isArray(DB.expense)) return NaN;
+  for(let i = DB.expense.length - 1; i >= 0; i--){
+    const r = DB.expense[i];
+    if(normName(r.name) === n && Number(r.price) > 0) return Number(r.price);
+  }
+  return NaN;
+}
+function renderFx(){
+  const box = document.getElementById('fxList');
+  if(!box) return;
+  const list = fxList();
+  box.innerHTML = list.length
+    ? list.map((x,i)=>`<div class="fxitem" style="display:block"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span>${i+1}. ${esc(x.name)}　${money(x.price)} 元${x.unit ? '/' + x.unit : ''}</span><span style="white-space:nowrap"><button class="btn sm ghost" data-fxup="${i}" title="往上移">↑</button> <button class="btn sm ghost" data-fxdown="${i}" title="往下移">↓</button> <button class="btn sm danger" data-fxdel="${i}">删</button></span></div><input data-fxgroup="${i}" value="${esc(x.group || '')}" placeholder="归类（可空）：同归类的汇总成一行，如 面类" style="width:100%;box-sizing:border-box;margin:6px 0 0;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font-size:12px;font-family:inherit"></div>`).join('')
+    : '<div class="hint" style="margin:0">还没有设固定单价</div>';
+}
+document.getElementById('fxAdd').onclick = ()=>{
+  if(!canModify('settings')) return;
+  const nameEl = document.getElementById('fxName');
+  const priceEl = document.getElementById('fxPrice');
+  const unitEl = document.getElementById('fxUnit');
+  const tip = document.getElementById('fxTip');
+  const n = nameEl.value.trim();
+  const p = Number(priceEl.value);
+  const u = unitEl.value.trim();
+  if(!n){ alert('先填名称'); nameEl.focus(); return; }
+  if(!p || p <= 0 || !isFinite(p)){ alert('单价要填大于 0 的数字'); priceEl.focus(); return; }
+  const list = fxList();
+  const hit = list.find(x => x.name === n);
+  if(hit){ hit.price = p; if(u) hit.unit = u; }
+  else list.push({ name: n, price: p, unit: u });
+  save(); renderFx();
+  tip.textContent = `${n} 已设为 ${money(p)} 元${u ? '/' + u : ''}，录入时单价可留空。`;
+  nameEl.value = ''; priceEl.value = ''; nameEl.focus();
+};
+document.getElementById('fxList').onclick = async (e)=>{
+  const list = fxList();
+  const up = e.target.closest('[data-fxup]');
+  if(up){
+    const i = Number(up.dataset.fxup);
+    if(i > 0 && list[i-1]){ const t = list[i-1]; list[i-1] = list[i]; list[i] = t; save(); renderFx(); renderMaterial(); }
+    return;
+  }
+  const down = e.target.closest('[data-fxdown]');
+  if(down){
+    const i = Number(down.dataset.fxdown);
+    if(list[i+1]){ const t = list[i+1]; list[i+1] = list[i]; list[i] = t; save(); renderFx(); renderMaterial(); }
+    return;
+  }
+  const b = e.target.closest('[data-fxdel]');
+  if(!b) return;
+  const i = Number(b.dataset.fxdel);
+  if(!list[i]) return;
+  if(!await askBox({ title:'删除固定单价', msg:`删除固定单价：${list[i].name}？`, ok:'删除' })) return;
+  list.splice(i, 1); save(); renderFx(); renderMaterial();
+};
+/* 设置里改「归类」：同归类的品项在材料汇总里并成一行 */
+document.getElementById('fxList').oninput = (e)=>{
+  const g = e.target.closest('[data-fxgroup]');
+  if(!g) return;
+  const list = fxList();
+  const item = list[Number(g.dataset.fxgroup)];
+  if(!item) return;
+  item.group = g.value.trim();
+  save();
+  renderMaterial();
+};
+
+document.getElementById('btnSetCancel').onclick = ()=>{ revealSet.clear(); pop.classList.remove('on'); };
+document.getElementById('setYearTarget').oninput = (e)=>{
+  const v = Number(e.target.value) || 0;
+  document.getElementById('setTip').textContent = '月目标 = 年目标 ÷ 12 = ' + money(v/12) + ' 元';
+};
+document.getElementById('btnSetSave').onclick = ()=>{
+  if(!canModify('settings')) return;
+  DB.settings.store = document.getElementById('setStore').value.trim() || '我的小店';
+  DB.settings.sub = document.getElementById('setSub').value.trim();
+  const yy = Number(document.getElementById('setYear').value);
+  if(yy && yy >= 1 && yy <= 9999) DB.settings.year = Math.floor(yy);
+  DB.settings.yearTarget = Number(document.getElementById('setYearTarget').value) || 0;
+  DB.settings.pickPath = document.getElementById('setPick').value !== 'auto';
+
+  save(); pop.classList.remove('on'); renderAll();
+};
+
+/* ===== 权限编辑器 ===== */
+let permEditIdx = -1;                       /* -1 = 正在给"新增账户"配权限 */
+let permDraft = allPermsObj();
+let newAccPerms = allPermsObj();            /* 新增账户用的权限草稿 */
+
+function permSummary(p){
+  if(isFullPerms(p)) return '全部权限';
+  const on = ALL_PERMS.filter(k=> p && p[k]);
+  if(!on.length) return '无权限';
+  if(READONLY_PERMS.every(k=> p[k]) && on.length === READONLY_PERMS.length) return '仅查看';
+  return on.length + '/' + ALL_PERMS.length + ' 项';
+}
+
+const popPerm = document.getElementById('popPerm');
+function renderPermList(){
+  const box = document.getElementById('permList');
+  box.innerHTML = PERMS.map(([k, label, desc])=>`
+    <label class="permitem">
+      <input type="checkbox" data-pk="${k}" ${permDraft[k] ? 'checked' : ''}>
+      <span>${label}<small>${desc}</small></span>
+    </label>`).join('');
+}
+function openPermEditor(idx){
+  permEditIdx = idx;
+  if(idx >= 0){
+    const arr = accountsOf();
+    if(!arr[idx]) return;
+    permDraft = permsObj(ALL_PERMS.filter(k=> arr[idx].perms && arr[idx].perms[k]));
+    document.getElementById('permTitle').textContent = '账户权限：' + arr[idx].name;
+    document.getElementById('permWho').textContent = '取消勾选的功能，这个账户登录后完全看不到。';
+  }else{
+    permDraft = permsObj(ALL_PERMS.filter(k=> newAccPerms[k]));
+    document.getElementById('permTitle').textContent = '新账户权限';
+    document.getElementById('permWho').textContent = '给马上要添加的新账户先配好权限，添加后就按这个生效。';
+  }
+  renderPermList();
+  popPerm.classList.add('on');
+}
+document.getElementById('accPermBtn').onclick = ()=> openPermEditor(-1);
+document.getElementById('permList').onchange = (e)=>{
+  const cb = e.target.closest('[data-pk]');
+  if(!cb) return;
+  permDraft[cb.dataset.pk] = cb.checked;
+};
+document.getElementById('permAll').onclick = ()=>{ permDraft = allPermsObj(); renderPermList(); };
+document.getElementById('permNone').onclick = ()=>{ ALL_PERMS.forEach(k=> permDraft[k] = false); renderPermList(); };
+document.getElementById('permReadonly').onclick = ()=>{ permDraft = permsObj(READONLY_PERMS); renderPermList(); };
+document.getElementById('permCancel').onclick = ()=> popPerm.classList.remove('on');
+document.getElementById('permSave').onclick = async ()=>{
+  if(permEditIdx < 0){
+    newAccPerms = permDraft;
+    document.getElementById('accPermBtn').textContent = '权限：' + permSummary(newAccPerms);
+    popPerm.classList.remove('on');
+    return;
+  }
+  const arr = accountsOf();
+  if(!arr[permEditIdx]){ popPerm.classList.remove('on'); return; }
+  if(!canModify('accounts')) return;
+  if(!await requirePinStrict('修改账户权限')) return;
+  /* 别把最后一个全权限账户改废 */
+  const others = arr.filter((a, i)=> i !== permEditIdx && isFullPerms(a.perms));
+  if(!isFullPerms(permDraft) && others.length === 0){
+    alert('至少要保留 1 个全权限（管理员）账户，否则以后没人能改设置了。');
+    return;
+  }
+  arr[permEditIdx].perms = permsObj(ALL_PERMS.filter(k=> permDraft[k]));
+  save(); renderAcc();
+  popPerm.classList.remove('on');
+  alert('已保存「' + arr[permEditIdx].name + '」的权限：' + permSummary(arr[permEditIdx].perms));
+};
+
+/* ===== 设置里：账户列表管理（多用户名多密码） ===== */
+/* 本次打开期间被"点开查看"过的账户名，关掉设置就重新打码 */
+let revealSet = new Set();
+function renderAcc(){
+  const box = document.getElementById('accList'); if(!box) return;
+  const arr = accountsOf();
+  box.innerHTML = arr.map((a, i) => {
+    const shown = revealSet.has(a.name);
+    const pw = shown ? a.pin : '••••••';
+    return `
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap">
+      <span style="flex:1 1 130px;font-size:13px;padding:7px 9px;background:#f0f4f9;border-radius:6px;overflow:hidden;text-overflow:ellipsis">
+        ${a.name} <span style="color:#8896a6${shown ? '' : ';letter-spacing:1px'}">· 密码 ${pw}</span>
+      </span>
+      <span class="roltag ${isFullPerms(a.perms) ? '' : 'ro'}">${permSummary(a.perms)}</span>
+      <button type="button" data-accshow="${i}" style="margin:0;padding:6px 9px;font-size:12px;background:#e7eef7">${shown ? '隐藏' : '显示'}</button>
+      <button type="button" data-accperm="${i}" data-perm="accounts" style="margin:0;padding:6px 9px;font-size:12px">权限</button>
+      <button type="button" data-accpin="${i}" style="margin:0;padding:6px 9px;font-size:12px">改密码</button>
+      <button type="button" data-accdel="${i}" style="margin:0;padding:6px 9px;font-size:12px;background:#dc2626">删除</button>
+    </div>`;
+  }).join('');
+  document.getElementById('accTip').textContent =
+    '共 ' + arr.length + ' 个账户。密码默认打码，点「显示」要再输一次密码才看得到，15 秒后或关掉设置自动重新打码。点「权限」逐项勾选它能看什么、能改什么；全勾=管理员。';
+}
+document.getElementById('accList').onclick = async (e)=>{
+  if(!canModify('accounts')) return;
+  const showBtn = e.target.closest('[data-accshow]');
+  if(showBtn){
+    const i = Number(showBtn.dataset.accshow);
+    const arr = accountsOf();
+    if(!arr[i]) return;
+    if(revealSet.has(arr[i].name)){
+      revealSet.delete(arr[i].name);
+      renderAcc();
+      return;
+    }
+    if(!await requirePinStrict('查看账户密码')) return;
+    revealSet.add(arr[i].name);
+    renderAcc();
+    const nm = arr[i].name;
+    setTimeout(()=>{ revealSet.delete(nm); renderAcc(); }, 15000);
+    return;
+  }
+  const permBtn = e.target.closest('[data-accperm]');
+  if(permBtn){ openPermEditor(Number(permBtn.dataset.accperm)); return; }
+  const pinBtn = e.target.closest('[data-accpin]');
+  if(pinBtn){
+    const i = Number(pinBtn.dataset.accpin);
+    const arr = accountsOf();
+    if(!arr[i]) return;
+    if(!await requirePinStrict('改密码')) return;
+    const np = (await askBox({ title:'改密码', msg:'给账户「' + arr[i].name + '」设置新密码（4~8 位数字）', input:true, number:true, placeholder:'4~8 位数字', ok:'保存' }) || '').trim();
+    if(!np) return;
+    if(!/^\d{4,8}$/.test(np)){ alert('密码请用 4~8 位数字'); return; }
+    arr[i].pin = np; save(); renderAcc();
+    alert('密码已更新');
+    return;
+  }
+  const delBtn = e.target.closest('[data-accdel]');
+  if(!delBtn) return;
+  const i = Number(delBtn.dataset.accdel);
+  const arr = accountsOf();
+  if(!arr[i]) return;
+  if(arr.length <= 1){ alert('至少要保留 1 个登录账户'); return; }
+  if(!await requirePinStrict('删除账户')) return;
+  if(!await askBox({ title:'删除账户', msg:'删除账户「' + arr[i].name + '」？删了就登不进去了。', ok:'删除' })) return;
+  arr.splice(i, 1); save(); renderAcc();
+  alert('已删除');
+};
+document.getElementById('accAdd').onclick = async ()=>{
+  if(!canModify('accounts')) return;
+  const nameEl = document.getElementById('accName');
+  const pinEl = document.getElementById('accPin');
+  const nm = (nameEl.value || '').trim();
+  const np = (pinEl.value || '').trim();
+  if(!nm){ alert('请填写用户名'); return; }
+  if(!/^\d{4,8}$/.test(np)){ alert('密码请用 4~8 位数字'); return; }
+  const arr = accountsOf();
+  if(arr.some(a => a.name === nm)){ alert('这个用户名已经有了'); return; }
+  if(!await requirePinStrict('添加账户')) return;
+  const perms = permsObj(ALL_PERMS.filter(k=> newAccPerms[k]));
+  arr.push({ name: nm, pin: np, perms: perms });
+  save();
+  nameEl.value = ''; pinEl.value = '';
+  renderAcc();
+  alert('账户已添加：' + nm + '\n权限：' + permSummary(perms));
+};
+
+/* 登录按钮 */
+document.getElementById('btnLogin').onclick = tryLogin;
+document.getElementById('gateUser').onkeydown = e=>{ if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('gatePin').focus(); } };
+document.getElementById('gatePin').onkeydown = e=>{ if(e.key === 'Enter'){ e.preventDefault(); tryLogin(); } };
+
+/* 刷新汇总 / 日期提示 */
+document.getElementById('exDay').onchange = updateDateTip;
+document.getElementById('btnRefresh').onclick = ()=>{
+  const b = document.getElementById('btnRefresh');
+  renderAll();
+  b.textContent = '已刷新 ✓';
+  setTimeout(()=>{ b.textContent = '刷新汇总'; }, 1200);
+};
+
+/* ===== 备份脱敏：导出的文件不带任何账户密码 ===== */
+function stripSecrets(d){
+  const copy = JSON.parse(JSON.stringify(d));
+  if(copy.settings){
+    delete copy.settings.pin;
+    delete copy.settings.user;
+    /* 账户信息整块不导出：用户名、权限、密码都不带出去 */
+    delete copy.settings.accounts;
+  }
+  return copy;
+}
+/* 导入时永远保留本机的账户密码，不拿文件里的覆盖 */
+function keepLocalAccounts(d){
+  if(!d.settings) return d;
+  const local = DB.settings.accounts;
+  delete d.settings.pin;
+  delete d.settings.user;
+  if(Array.isArray(local) && local.length) d.settings.accounts = local;
+  else delete d.settings.accounts;
+  return d;
+}
+
+/* 统一导出：支持时弹窗让用户选位置 */
+/* 导出前弹窗确认文件名：预填默认名，可自行修改；取消返回 null；自动补扩展名 */
+async function askFilename(defaultName, ext){
+  const v = await askBox({ title:'导出文件', msg:'文件名可直接用默认名，也可以自己修改：', input:true, value:defaultName, ok:'保存', placeholder:defaultName });
+  if(v === null) return null;
+  let name = (v || '').trim() || defaultName;
+  if(ext && !name.toLowerCase().endsWith('.' + ext)) name += '.' + ext;
+  return name;
+}
+/* 安卓壳会把导出文件名换成随机码：下载完顺手把正确名字放进剪贴板，用户重命名时直接粘贴 */
+function copyNameQuiet(name){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = name;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, name.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if(ok) return true;
+  }catch(e){}
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(name); return true; } }catch(e){}
+  return false;
+}
+/* 导出后统一收尾：给出保存位置说明，安卓下再给一份可粘贴的文件名 */
+function afterExport(r, fn){
+  let msg = whereSaved(r);
+  if(r !== 'shared' && r !== 'picked' && /Android/i.test(navigator.userAgent)){
+    const copied = copyNameQuiet(fn);
+    msg += copied
+      ? '\n正确的文件名「' + fn + '」已经复制好了：长按那个随机码文件 → 重命名 → 粘贴 → 确定。'
+      : '\n正确的文件名是「' + fn + '」：长按那个随机码文件 → 重命名 → 改成这个名字。';
+  }
+  return msg;
+}
+function whereSaved(r){
+  if(r === 'shared') return '已打开系统分享面板：选「保存到文件/文件」，文件名就是上面这个名字，不会乱码；也可以直接发到微信，再从微信保存。';
+  if(r === 'picked') return '已保存到你刚才选的文件夹。';
+  if(/Android/i.test(navigator.userAgent))
+    return '文件已存到「下载 / Download」。名字可能是一串随机码（如 944da765-….json），那是安卓打包壳的下载器把名字丢了，文件内容完全正常、照样能导入。';
+  return '文件保存在手机「下载 / Download」目录。';
+}
+async function saveBlob(blob, filename, desc, accept){
+  /* 有保存对话框就弹（电脑/部分EXE容器），会记住上次选的文件夹；没有就直接保存到默认下载目录 */
+  if(DB.settings.pickPath !== false && typeof window.showSaveFilePicker === 'function'){
+    try{
+      const h = await window.showSaveFilePicker({
+        suggestedName: filename,
+        types: accept ? [{description: desc || '文件', accept}] : undefined
+      });
+      const w = await h.createWritable();
+      await w.write(blob);
+      await w.close();
+      return 'picked';
+    }catch(e){
+      if(e && (e.name === 'AbortError' || e.code === 20)) return 'cancel';
+      /* 其它异常（file:// 被安全策略拦、容器不支持等）直接降级成下载，不打断用户 */
+    }
+  }
+  /* 安卓（打包成 APK 后的 WebView）：系统下载器会把中文文件名搞成乱码/百分号
+     这里优先走系统分享面板，文件名原样带中文，可直接"保存到文件"或发到微信 */
+  if(DB.settings.shareSave !== false && /Android/i.test(navigator.userAgent) &&
+     typeof navigator.share === 'function' && typeof File === 'function'){
+    try{
+      const f = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
+      const ok = (typeof navigator.canShare !== 'function') || navigator.canShare({ files: [f] });
+      if(ok){
+        await navigator.share({ files: [f], title: filename });
+        return 'shared';
+      }
+    }catch(e){
+      if(e && e.name === 'AbortError') return 'cancel';
+      /* 分享被拦/不支持，继续走下面的下载，不让用户卡住 */
+    }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{ a.remove(); URL.revokeObjectURL(url); }, 3000);
+  return 'auto';
+}
+
+/* 备份 */
+/* 导出 Excel（.xls，含 4 个工作表，Excel/WPS 可直接打开） */
+function xmlEsc(v){
+  return String(v == null ? '' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+}
+function xlsRow(vals){
+  return '<Row>' + vals.map(v=>{
+    if(typeof v === 'number' && isFinite(v))
+      return `<Cell><Data ss:Type="Number">${v}</Data></Cell>`;
+    return `<Cell><Data ss:Type="String">${xmlEsc(v)}</Data></Cell>`;
+  }).join('') + '</Row>';
+}
+function xlsSheet(name, rows){
+  return `<Worksheet ss:Name="${xmlEsc(name)}"><Table>` + rows.join('') + '</Table></Worksheet>';
+}
+
+function buildExcel(){
+  const y = Y();
+  const inc = DB.income.filter(r=> r.y === y).slice().sort((a,b)=> a.m-b.m || a.d-b.d);
+  const exp = DB.expense.filter(r=> r.y === y).slice().sort((a,b)=> a.m-b.m || a.d-b.d || a.id-b.id);
+
+  /* 日营业 */
+  const s1 = [xlsRow(['日期','月份','星期','当日营业额','备注'])];
+  inc.forEach(r=>{
+    s1.push(xlsRow([`${y}-${String(r.m).padStart(2,'0')}-${String(r.d).padStart(2,'0')}`,
+      r.m, WD[new Date(y, r.m-1, r.d).getDay()], Number(r.amt)||0, r.note||'']));
+  });
+
+  /* 支出明细 */
+  const s2 = [xlsRow(['日期','月份','名称','数量','单价','金额','备注'])];
+  exp.forEach(r=>{
+    s2.push(xlsRow([`${y}-${String(r.m).padStart(2,'0')}-${String(r.d).padStart(2,'0')}`,
+      r.m, r.name, Number(r.qty)||0, Number(r.price)||0,
+      (Number(r.qty)||0)*(Number(r.price)||0), r.note||'']));
+  });
+
+  /* 材料汇总（全年） */
+  const map = new Map();
+  exp.forEach(r=>{
+    const k = r.name || '未填';
+    const o = map.get(k) || {qty:0, amt:0};
+    o.qty += Number(r.qty)||0;
+    o.amt += (Number(r.qty)||0)*(Number(r.price)||0);
+    map.set(k, o);
+  });
+  const s3 = [xlsRow(['材料名称','数量合计','金额合计'])];
+  [...map.entries()].sort((a,b)=> b[1].amt - a[1].amt).forEach(([k,v])=>{
+    s3.push(xlsRow([k, Number(v.qty.toFixed(2)), Number(v.amt.toFixed(2))]));
+  });
+
+  /* 年度总汇 */
+  const s4 = [xlsRow(['月份','月金额','月支出','月利润','目标进度'])];
+  let ta = 0, tb = 0;
+  for(let m = 1; m <= 12; m++){
+    const a = sumIncome(m, y), b = sumExpense(m, y);
+    ta += a; tb += b;
+    s4.push(xlsRow([`${m}月`, Number(a.toFixed(2)), Number(b.toFixed(2)),
+      Number((a-b).toFixed(2)),
+      monthTarget() ? (a/monthTarget()*100).toFixed(1) + '%' : '—']));
+  }
+  s4.push(xlsRow(['合计', Number(ta.toFixed(2)), Number(tb.toFixed(2)), Number((ta-tb).toFixed(2)), '']));
+
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<?mso-application progid="Excel.Sheet"?>\n' +
+    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" ' +
+    'xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
+    xlsSheet('日营业', s1) + xlsSheet('支出明细', s2) +
+    xlsSheet('材料汇总', s3) + xlsSheet('年度总汇', s4) +
+    '</Workbook>';
+  return xml;
+}
+
+document.getElementById('btnExportXls').onclick = async ()=>{
+  if(!await requirePinStrict('导出 Excel 表格')) return;
+  const defName = `店铺经营台账_${Y()}年.xls`;
+  const fn = await askFilename(defName, 'xls');
+  if(!fn) return;
+  const xml = buildExcel();
+  const blob = new Blob(['\ufeff' + xml], {type:'application/vnd.ms-excel;charset=utf-8'});
+  const r = await saveBlob(blob, fn, 'Excel 表格', ['.xls']);
+  if(r === 'cancel') return;
+  alert('已导出「' + fn + '」\n用 Excel 或 WPS 打开，里面 4 个工作表：日营业、支出明细、材料汇总、年度总汇。\n' + whereSaved(r) + '；如果 Excel 提示格式不符，点“是”即可正常打开。');
+};
+
+document.getElementById('btnExport').onclick = async ()=>{
+  if(!await requirePinStrict('导出本年备份')) return;
+  const y = Y();
+  const fn = await askFilename('店铺经营台账_' + y + '.json', 'json');
+  if(!fn) return;
+  const one = {
+    settings: stripSecrets({ settings: DB.settings }).settings,
+    scope: { year: y },
+    income: DB.income.filter(r=> r.y === y),
+    expense: DB.expense.filter(r=> r.y === y)
+  };
+  const blob = new Blob([JSON.stringify(one, null, 2)], {type:'application/json;charset=utf-8'});
+  const r = await saveBlob(blob, fn, 'JSON 备份', ['.json']);
+  if(r === 'cancel') return;
+  const info = '收入 ' + one.income.length + ' 天、支出 ' + one.expense.length + ' 笔';
+  alert('已导出「' + fn + '」（' + y + ' 年，' + info + '）\n只含 ' + y + ' 年：这份文件导入到别的设备，不会动那边的其它年份。\n' + afterExport(r, fn));
+};
+
+document.getElementById('btnExportAll').onclick = async ()=>{
+  if(!await requirePinStrict('导出全部年份')) return;
+  const fn = await askFilename('店铺经营台账_全部年份.json', 'json');
+  if(!fn) return;
+  const blob = new Blob([JSON.stringify(stripSecrets(DB), null, 2)], {type:'application/json;charset=utf-8'});
+  const r = await saveBlob(blob, fn, 'JSON 备份', ['.json']);
+  if(r === 'cancel') return;
+  alert('已导出「' + fn + '」：包含所有年份的完整数据。\n文件里不含任何账户密码，导入到别的设备不会改那边的账户，账户要在那台机器上自己设。\n' + afterExport(r, fn));
+};
+let importMode = 'merge';
+function syncImportMode(){
+  const pairs=[['btnImport','btnImportReplace'],['btnPasteMerge','btnPasteReplace']];
+  pairs.forEach(([m,r])=>{
+    const bm=document.getElementById(m), br=document.getElementById(r);
+    if(!bm||!br) return;
+    bm.classList.toggle('sel', importMode==='merge'); bm.classList.toggle('ghost', importMode!=='merge');
+    br.classList.toggle('sel', importMode==='replace'); br.classList.toggle('ghost', importMode!=='replace');
+  });
+}
+document.getElementById('btnImport').onclick = async ()=>{
+  if(!canModify('import')) return;
+  /* 先弹密码验证；不通过直接退出，不碰文件选择框 */
+  const okPin = await requirePinStrict('导入并合并');
+  if(!okPin) return;
+  importMode='merge'; syncImportMode();
+  await new Promise(r=>setTimeout(r,200));
+  document.getElementById('fileImport').click();
+};
+document.getElementById('btnImportReplace').onclick = async ()=>{
+  if(!canModify('import')) return;
+  /* 先弹密码验证；验证不通过直接退出，不碰文件选择框 */
+  const okPin = await requirePinStrict('覆盖导入');
+  if(!okPin) return;
+  importMode='replace'; syncImportMode();
+  /* 等密码弹窗完全关闭后再打开系统文件选择框，避免两层弹窗叠加互相遮挡 */
+  await new Promise(r=>setTimeout(r,200));
+  document.getElementById('fileImport').click();
+};
+syncImportMode();
+
+function exKey(r){
+  return [r.y, r.m, r.d, r.name, Number(r.qty), Number(r.price), (r.note||'').trim()].join('|');
+}
+
+/* ---------- 导入工具 ---------- */
+function readFileText(f){
+  return new Promise((res, rej)=>{
+    const r = new FileReader();
+    r.onload = ev=> res(String(ev.target.result || ''));
+    r.onerror = ()=> rej(new Error('read'));
+    r.readAsText(f);
+  });
+}
+function parseJsonLoose(t){
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  return JSON.parse((a >= 0 && b > a) ? t.slice(a, b + 1) : t);
+}
+function validBackup(d){
+  return !!(d && d.settings && Array.isArray(d.income) && Array.isArray(d.expense));
+}
+function inKey(r){ return [r.y, r.m, r.d].join('|'); }
+
+/* 把若干份备份合成一份（收入按 年-月-日 去重，支出按明细去重） */
+function unionBackups(list){
+  const out = { settings: list[list.length-1].settings, income: [], expense: [] };
+  const seeI = new Set(), seeE = new Set();
+  list.forEach(d=>{
+    (d.income || []).forEach(r=>{
+      const k = inKey(r);
+      if(seeI.has(k)) return;
+      seeI.add(k); out.income.push(r);
+    });
+    (d.expense || []).forEach(r=>{
+      const k = exKey(r);
+      if(seeE.has(k)) return;
+      seeE.add(k); out.expense.push(r);
+    });
+  });
+  return out;
+}
+
+/* 把一份备份合并进当前 DB，只补新记录；返回统计 */
+function mergeInto(d){
+  let addIn = 0, addEx = 0, sameIn = 0, sameEx = 0, conflictIn = 0;
+  (d.income || []).forEach(r=>{
+    const hit = DB.income.find(x=> x.y===r.y && x.m===r.m && x.d===r.d);
+    if(!hit){ DB.income.push(r); addIn++; }
+    else if(Number(hit.amt) === Number(r.amt)) sameIn++;
+    else conflictIn++;
+  });
+  const seen = new Set(DB.expense.map(exKey));
+  (d.expense || []).forEach(r=>{
+    const k = exKey(r);
+    if(seen.has(k)){ sameEx++; return; }
+    seen.add(k); DB.expense.push(r); addEx++;
+  });
+  return { addIn, addEx, sameIn, sameEx, conflictIn };
+}
+
+/* 单年备份判断：备份里带 scope.year 就是只含那一年 */
+function scopeYear(d){
+  return (d && d.scope && Number(d.scope.year)) ? Number(d.scope.year) : 0;
+}
+
+/* 用单年备份覆盖本机那一年：只清那一年，其它年份一律不动 */
+function replaceOneYear(d){
+  const y = scopeYear(d);
+  DB.income = DB.income.filter(r=> r.y !== y);
+  DB.expense = DB.expense.filter(r=> r.y !== y);
+  return mergeInto(d);
+}
+
+/* 粘贴导入仍走单份逻辑 */
+function applyImport(d, label, mode){
+  if(!validBackup(d)){
+    alert('内容格式不对，请用本系统导出的 JSON 备份'); return false;
+  }
+
+  if(mode === 'replace'){
+    const y = scopeYear(d);
+    if(y){
+      const r = replaceOneYear(d);
+      save(); selYear.value = Y(); selMonth.value = M(); renderAll();
+      const msg = label + '\n\n已用备份覆盖 ' + y + ' 年（其它年份完全不动）：收入 ' + r.addIn + ' 天、支出 ' + r.addEx + ' 笔。';
+      document.getElementById('syncTip').textContent = msg.replace(/\n/g, ' ');
+      alert(msg);
+    }else{
+      DB = keepLocalAccounts(d); save(); selYear.value = Y(); selMonth.value = M(); renderAll();
+      const msg = label + '\n\n已整份覆盖导入（这是“全部年份”备份，本机所有年份都被替换）。';
+      document.getElementById('syncTip').textContent = msg.replace(/\n/g, ' ');
+      alert(msg);
+    }
+    document.getElementById('pasteJson').value = '';
+    return true;
+  }
+
+  const r = mergeInto(d);
+  save(); selYear.value = Y(); selMonth.value = M(); renderAll();
+  let msg = label + '\n\n合并完成：收入新增 ' + r.addIn + ' 天、支出新增 ' + r.addEx + ' 笔；重复跳过 ' + r.sameIn + ' 天收入 / ' + r.sameEx + ' 笔支出。';
+  if(r.conflictIn) msg += '\n有 ' + r.conflictIn + ' 天两边金额对不上，已保留本机数值，建议翻一下日营业核对。';
+  document.getElementById('syncTip').textContent = msg.replace(/\n/g, ' ');
+  alert(msg);
+  document.getElementById('pasteJson').value = '';
+  return true;
+}
+
+/* ---------- 文件导入：支持一次多选多个备份 ---------- */
+document.getElementById('fileImport').onchange = async (e)=>{
+  const files = Array.from(e.target.files || []);
+  e.target.value = '';
+  if(!files.length) return;
+
+  const docs = [], bad = [], stats = [];
+  for(const f of files){
+    let d = null;
+    try{
+      d = parseJsonLoose(await readFileText(f));
+    }catch(err){
+      bad.push(f.name + '（不是 JSON）'); continue;
+    }
+    if(!validBackup(d)){ bad.push(f.name + '（不是本系统的备份）'); continue; }
+    docs.push(d);
+    stats.push(f.name);
+  }
+  if(!docs.length){
+    alert('这几个文件都没读成功：\n' + bad.join('\n') + '\n\n可以改用下面的“粘贴导入”。');
+    return;
+  }
+
+  /* 覆盖导入 */
+  if(importMode === 'replace'){
+    if(!await askBox({ title:'覆盖导入', msg:'覆盖导入会把这台设备现有的账全部换掉，只保留文件里的。确定？', ok:'确定覆盖' })){
+      return;
+    }
+    const years = [], unscoped = [];
+    docs.forEach(d=>{ const y = scopeYear(d); if(y) years.push(y); else unscoped.push(d); });
+    if(unscoped.length){
+      /* 混了“全部年份”备份，只能整份替换，先提示清楚 */
+      const merged = unionBackups(docs);
+      DB = keepLocalAccounts(merged); save(); selYear.value = Y(); selMonth.value = M(); renderAll();
+      let m = '已整份覆盖导入（含“全部年份”备份）：\n收入 ' + merged.income.length + ' 天、支出 ' + merged.expense.length + ' 笔。\n本机其它年份已被替换。';
+      if(bad.length) m += '\n\n以下文件跳过：\n' + bad.join('\n');
+      document.getElementById('syncTip').textContent = m.replace(/\n/g, ' ');
+      alert(m);
+      return;
+    }
+    /* 全是单年备份：逐份只替换对应年份 */
+    const lines = [];
+    docs.forEach((d, idx)=>{
+      const y = scopeYear(d);
+      const r = replaceOneYear(d);
+      lines.push('· ' + stats[idx] + '：' + y + ' 年，收入 ' + r.addIn + ' 天、支出 ' + r.addEx + ' 笔');
+    });
+    save(); selYear.value = Y(); selMonth.value = M(); renderAll();
+    let m = '已按年份分别覆盖 ' + docs.length + ' 个备份（' + years.join('、') + ' 年）：\n' + lines.join('\n') + '\n其它年份没有动。';
+    if(bad.length) m += '\n\n以下文件跳过：\n' + bad.join('\n');
+    document.getElementById('syncTip').textContent = m.replace(/\n/g, ' ');
+    alert(m);
+    return;
+  }
+
+  /* 合并导入：逐个并进本机，重复自动跳过 */
+  let addIn = 0, addEx = 0, sameIn = 0, sameEx = 0, conflict = 0;
+  const lines = [];
+  docs.forEach((d, idx)=>{
+    const r = mergeInto(d);
+    addIn += r.addIn; addEx += r.addEx; sameIn += r.sameIn; sameEx += r.sameEx; conflict += r.conflictIn;
+    lines.push('· ' + stats[idx] + '：收入 +' + r.addIn + ' 天，支出 +' + r.addEx + ' 笔');
+  });
+  save(); selYear.value = Y(); selMonth.value = M(); renderAll();
+
+  let msg = '共导入 ' + docs.length + ' 个备份\n' + lines.join('\n') +
+            '\n\n合计：收入新增 ' + addIn + ' 天、支出新增 ' + addEx + ' 笔；重复跳过 ' + sameIn + ' 天收入 / ' + sameEx + ' 笔支出。';
+  if(conflict) msg += '\n有 ' + conflict + ' 天两边金额对不上，已保留本机数值，建议核对日营业。';
+  if(bad.length) msg += '\n\n以下文件跳过：\n' + bad.join('\n');
+  document.getElementById('syncTip').textContent = msg.replace(/\n/g, ' ');
+  alert(msg);
+};
+
+/* 生成备份文本：APK 里导出文件可能失败/找不到文件时，用这个把整份备份显示出来复制 */
+document.getElementById('btnShowJson').onclick = async ()=>{
+  if(!await requirePinStrict('显示备份文本')) return;
+  const box = document.getElementById('pasteJson');
+  const tip = document.getElementById('pasteTip');
+  document.getElementById('pasteBox').open = true;
+  box.value = JSON.stringify(stripSecrets(DB));
+  document.getElementById('pasteBox').scrollIntoView({behavior:'smooth', block:'center'});
+  setTimeout(()=>{ box.focus(); box.select(); }, 300);
+  tip.textContent = '已生成整份备份（' + Math.max(1, Math.round(box.value.length/1024)) + 'KB）：点上面的「一键复制本机备份」就能整份复制，发微信给另一台设备，那边粘贴进来点「粘贴导入（合并）」即可。';
+};
+
+/* 粘贴导入：安卓 WebView / 简易 EXE 容器里不用调系统文件选择 */
+function readPasteJson(){
+  const t = (document.getElementById('pasteJson').value || '').trim();
+  if(!t){ alert('先把备份 JSON 内容粘贴到上面的框里'); return null; }
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  const body = (a >= 0 && b > a) ? t.slice(a, b + 1) : t;
+  try{
+    return JSON.parse(body);
+  }catch(err){
+    alert('粘贴的内容不是完整 JSON：请确认从开头 { 到结尾 } 整段都复制过来了');
+    return null;
+  }
+}
+
+/* 一键复制整份备份：优先剪贴板接口，不行全选+execCommand，再不行提示长按 */
+document.getElementById('btnCopyJson').onclick = async ()=>{
+  if(!await requirePinStrict('复制本机备份')) return;
+  const box = document.getElementById('pasteJson');
+  const tip = document.getElementById('pasteTip');
+  if(!box.value){
+    box.value = JSON.stringify(stripSecrets(DB));
+    document.getElementById('pasteBox').open = true;
+  }
+  const txt = box.value;
+  const kb = Math.max(1, Math.round(txt.length / 1024));
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(txt);
+      tip.textContent = '✅ 已复制本机备份（' + kb + 'KB），去微信直接粘贴发给另一台设备即可。';
+      return;
+    }
+  }catch(err){ /* 权限被拦，走降级 */ }
+  try{
+    box.focus(); box.select(); box.setSelectionRange(0, txt.length);
+    if(document.execCommand('copy')){
+      tip.textContent = '✅ 已复制本机备份（' + kb + 'KB），去微信粘贴即可。';
+      return;
+    }
+  }catch(err){}
+  box.focus(); box.select();
+  tip.textContent = '这个环境不让自动复制，已全选，请长按文字选「复制」。';
+};
+
+document.getElementById('btnPasteClip').onclick = async ()=>{
+  if(!await requirePinStrict('读取剪贴板')) return;
+  const tip = document.getElementById('pasteTip');
+  try{
+    const txt = await navigator.clipboard.readText();
+    document.getElementById('pasteJson').value = txt || '';
+    tip.textContent = txt ? '已读取剪贴板，接着点“粘贴导入（合并）”' : '剪贴板是空的';
+  }catch(err){
+    tip.textContent = '当前环境不允许读剪贴板，请长按输入框手动粘贴';
+  }
+};
+
+document.getElementById('btnPasteMerge').onclick = async ()=>{
+  if(!canModify('import')) return;
+  if(!await requirePinStrict('粘贴导入（合并）')) return;
+  importMode='merge'; syncImportMode();
+  const d = readPasteJson(); if(!d) return;
+  applyImport(d, '粘贴内容', 'merge');
+};
+
+document.getElementById('btnPasteReplace').onclick = async ()=>{
+  if(!canModify('import')) return;
+  importMode='replace'; syncImportMode();
+  if(!await requirePinStrict('粘贴覆盖导入')){ importMode='merge'; syncImportMode(); return; }
+  if(!await askBox({ title:'覆盖导入', msg:'覆盖导入会把这台设备现有的账全部换掉，只保留粘贴内容里的。确定？', ok:'确定覆盖' })){ importMode='merge'; syncImportMode(); return; }
+  const d = readPasteJson(); if(!d) return;
+  applyImport(d, '粘贴内容', 'replace');
+};
+/* 使用说明书 */
+const popDoc = document.getElementById('popDoc');
+document.getElementById('btnDoc').onclick = ()=> popDoc.classList.add('on');
+document.getElementById('docClose').onclick = ()=> popDoc.classList.remove('on');
+popDoc.onclick = (e)=>{ if(e.target === popDoc) popDoc.classList.remove('on'); };
+
+const popClear = document.getElementById('popClear');
+function allYears(){
+  const set = new Set();
+  DB.income.forEach(r=> set.add(Number(r.y)));
+  DB.expense.forEach(r=> set.add(Number(r.y)));
+  set.add(Number(Y()));
+  return Array.from(set).filter(y=> y > 1990).sort((a,b)=> b-a);
+}
+function yearCount(y){
+  return {
+    inc: DB.income.filter(r=> Number(r.y) === y).length,
+    exp: DB.expense.filter(r=> Number(r.y) === y).length
+  };
+}
+function refreshClearInfo(){
+  const y = Number(document.getElementById('clrYear').value);
+  const c = yearCount(y);
+  document.getElementById('clrInfo').textContent = c.inc || c.exp
+    ? y + ' 年现有：收入 ' + c.inc + ' 天、支出 ' + c.exp + ' 笔，确认后全部删除。'
+    : y + ' 年现在没有记账记录，选了也是空清。';
+}
+document.getElementById('btnClearYear').onclick = ()=>{
+  if(!canModify('clear')) return;
+  if(!requirePin()) return;
+  const sel = document.getElementById('clrYear');
+  const years = allYears();
+  sel.innerHTML = years.map(y=> '<option value="' + y + '">' + y + ' 年</option>').join('');
+  sel.value = String(Y());
+  refreshClearInfo();
+  popClear.classList.add('on');
+};
+document.getElementById('clrYear').onchange = refreshClearInfo;
+document.getElementById('clrCancel').onclick = ()=> popClear.classList.remove('on');
+document.getElementById('clrOk').onclick = async ()=>{
+  const y = Number(document.getElementById('clrYear').value);
+  const c = yearCount(y);
+  if(!c.inc && !c.exp){ alert(y + ' 年没有记账记录，不需要清空。'); popClear.classList.remove('on'); return; }
+  if(!await requirePinStrict('清空 ' + y + ' 年')) return;
+  if(!await askBox({ title:'清空 ' + y + ' 年', msg:'确定清空 ' + y + ' 年全部数据？\n收入 ' + c.inc + ' 天、支出 ' + c.exp + ' 笔，删了不能恢复。\n其它年份不受影响。', ok:'确认清空' })) return;
+  DB.income = DB.income.filter(r=> Number(r.y) !== y);
+  DB.expense = DB.expense.filter(r=> Number(r.y) !== y);
+  save(); renderAll();
+  popClear.classList.remove('on');
+  document.getElementById('syncTip').textContent = '已清空 ' + y + ' 年数据（收入 ' + c.inc + ' 天、支出 ' + c.exp + ' 笔），其它年份完好。建议马上导出一份新备份。';
+  alert('已清空 ' + y + ' 年：收入 ' + c.inc + ' 天、支出 ' + c.exp + ' 笔。\n其它年份没动。');
+};;
+
+/* ===== 保存 / 退出 ===== */
+let toastTimer = null;
+function toast(msg, ms){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('on'), ms || 2200);
+}
+const __btnSaveAll = document.getElementById('btnSaveAll');
+if(__btnSaveAll) __btnSaveAll.onclick = ()=>{
+  const inc = DB.income.length, exp = DB.expense.length;
+  let back = null;
+  try{
+    save();
+    back = JSON.parse(localStorage.getItem(KEY) || 'null');
+  }catch(e){
+    alert('保存失败：' + (e && e.message ? e.message : e) + '\n可能是本机存储空间满了，先导出备份再清理。');
+    return;
+  }
+  if(!back || !Array.isArray(back.income)){
+    alert('保存没成功：本机存储没有写进去。请先导出备份。');
+    return;
+  }
+  const okInc = back.income.length === inc, okExp = back.expense.length === exp;
+  if(okInc && okExp){
+    toast('✅ 已保存到本机：收入 ' + inc + ' 天、支出 ' + exp + ' 笔（' + Y() + ' 年）');
+  }else{
+    toast('⚠ 保存后条数对不上，请导出一份备份再检查', 4000);
+  }
+};
+function doLogout(){
+  try{ save(); }catch(e){}
+  loggedIn = false; authOK = false;
+  CURRENT_NAME = ''; CURRENT_PERMS = null; CURRENT_ROLE = 'admin';
+  document.body.classList.remove('noprof');
+  document.querySelectorAll('.pop.on').forEach(el=> el.classList.remove('on'));
+  document.querySelectorAll('nav button').forEach(x=> x.classList.remove('on'));
+  const firstNav = document.querySelector('nav button[data-view="daily"]');
+  if(firstNav) firstNav.classList.add('on');
+  document.querySelectorAll('section[id^="view-"]').forEach(sec=> sec.hidden = (sec.id !== 'view-daily'));
+  try{ applyRoleUI(); }catch(e){}
+  try{ showGate(); }catch(e){}
+  toast('已保存并退出');
+}
+/* 退出按钮：不弹系统 confirm（打包后 WebView 里 confirm 经常没反应），改用自己的弹窗 */
+document.getElementById('btnLogout').onclick = ()=>{
+  document.getElementById('popExit').classList.add('on');
+};
+document.getElementById('exitCancel').onclick = ()=>{
+  document.getElementById('popExit').classList.remove('on');
+};
+document.getElementById('popExit').onclick = (e)=>{
+  if(e.target.id === 'popExit') document.getElementById('popExit').classList.remove('on');
+};
+document.getElementById('exitOk').onclick = ()=>{
+  document.getElementById('popExit').classList.remove('on');
+  doLogout();
+};
+
+/* 关闭/切后台前再补存一次，避免录完直接退出没来得及落盘 */
+window.addEventListener('beforeunload', save);
+window.addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') save(); });
+
+/* 启动即探测：存储不可用时明确提醒，避免误以为已经存上 */
+if(!storageOK){
+  setTimeout(()=> toast('当前环境不能自动保存，请尽快导出备份'), 800);
+}
+
+renderAll();
+gateCheck();
+</script>
+<div class="toast" id="toast"></div>
+</body>
+</html>
