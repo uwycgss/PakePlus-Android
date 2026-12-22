@@ -12,7 +12,7 @@ body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;b
 header{background:linear-gradient(160deg,var(--h1),var(--h2) 60%,var(--h3));transition:background .3scolor:#fff;padding:12px 0 6px;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px #00000024}
 .htop{position:relative;display:flex;align-items:center;gap:8px;min-height:46px}
 .htop h1{margin:0;font-size:21px;font-weight:700;letter-spacing:3px;text-align:center;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.setbtn{flex:0 0 auto;background:#ffffff26;border:1px solid #ffffff52;color:#fff;font-family:inherit;font-size:13px;letter-spacing:1px;padding:7px 13px;white-space:nowrap;border-radius:99px;cursor:pointer}
+.setbtn{flex:1 1 0;min-width:0;box-sizing:border-box;background:#ffffff26;border:1px solid #ffffff52;color:#fff;font-family:inherit;font-size:13px;letter-spacing:0;padding:7px 0;text-align:center;white-space:nowrap;border-radius:99px;cursor:pointer;overflow:hidden;text-overflow:ellipsis}
 .setbtn:active{background:#ffffff45}
 .ttl{flex:1 1 auto;min-width:0;background:transparent;border:none;color:#fff;font-family:inherit;font-size:20px;font-weight:700;letter-spacing:2px;padding:6px 0;cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:5px}
 .ttl .car{font-size:11px;opacity:.75;letter-spacing:0;flex:0 0 auto}
@@ -35,11 +35,11 @@ header{background:linear-gradient(160deg,var(--h1),var(--h2) 60%,var(--h3));tran
 .urow .uc{font-size:11.5px;color:var(--mut);font-weight:400;margin-left:6px}
 .badge{display:inline-block;font-size:10.5px;background:var(--b);color:#fff;padding:2px 7px;border-radius:99px;margin-left:6px;font-weight:400;letter-spacing:0}
 .events{display:flex;gap:7px;overflow-x:auto;padding:8px 0 6px;scrollbar-width:none}
-.hrow2{display:flex;align-items:center;gap:7px;padding:4px 0 6px;justify-content:space-between}
-.hrow2 .setbtn{flex:0 0 auto}
-.wishtop{padding:6px 2px 4px;color:#fff;font-size:21px;font-weight:700;line-height:1.42;text-align:center;letter-spacing:2.5px;pointer-events:none;user-select:none;word-break:break-word}
-.evbar2{position:relative;display:flex;flex:1 1 auto;min-width:0}
-.evtoggle{display:flex;align-items:center;gap:7px;border:1px solid #ffffff59;background:#ffffff2b;color:#fff;padding:7px 15px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow2{display:flex;align-items:center;gap:7px;padding:4px 0 6px}
+.hrow2>*{flex:0 0 calc((100% - 28px)/5);width:calc((100% - 28px)/5);min-width:0;box-sizing:border-box}
+.wishtop{padding:12px 8px 12px;color:#fff;font-size:21px;font-weight:700;line-height:1.55;text-align:center;letter-spacing:2px;pointer-events:none;user-select:none;word-break:break-word;white-space:pre-line;min-height:48px;display:flex;flex-direction:column;justify-content:center}
+.evbar2{position:relative;display:flex;flex:1 1 0;min-width:0}
+.evtoggle{display:flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;max-width:100%;border:1px solid #ffffff59;background:#ffffff2b;color:#fff;padding:7px 3px;border-radius:10px;font-size:13px;font-weight:600;letter-spacing:0;cursor:pointer;font-family:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .evtoggle .car{font-size:10px;opacity:.85;transition:transform .18s}
 .evtoggle.open .car{transform:rotate(180deg)}
 .evmenu{position:absolute;top:100%;left:0;min-width:170px;background:#fff;border-radius:13px;box-shadow:0 12px 30px #4a1a1252;padding:6px;z-index:120;display:flex;flex-direction:column;gap:2px}
@@ -57,6 +57,8 @@ label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:3px}
 input,select{width:100%;padding:11px;border:1px solid #e4d6d1;border-radius:9px;font:inherit;background:#fff;color:var(--tx)}
 input:focus,select:focus{outline:none;border-color:var(--b2)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.evg input,.evg textarea{box-sizing:border-box;width:100%;padding:11px;border:1px solid #e4d6d1;border-radius:9px;font:inherit;background:#fff;color:var(--tx);min-height:60px}
+.evg textarea{resize:vertical}
 .btn{border:none;border-radius:9px;padding:12px 18px;font:inherit;font-size:15px;background:var(--b2);color:#fff;cursor:pointer}
 .btn.ghost{background:#f6ebe7;color:#7a3a33}
 .btn.danger{background:#dc2626}
@@ -181,6 +183,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
 .thbtn.on{border-color:var(--b);color:var(--b);font-weight:700;background:var(--soft)}
 .evedit{padding:11px 12px;margin:2px 0 8px;background:#fdf4f1;border:1px solid #f3d9d2;border-radius:11px}
 @media(max-width:360px){.sub .v{font-size:14px}.htop h1{font-size:19px}}
+@media(max-width:350px){.hrow2{gap:5px}.hrow2>*{flex:0 0 calc((100% - 20px)/5);width:calc((100% - 20px)/5)}.setbtn{font-size:12px;padding:7px 0}.evtoggle{font-size:11.5px;padding:7px 2px;gap:2px}.evtoggle .car{font-size:9px}}
 
   /* —— 老内核兜底：不认 flex 的 gap 时，用 margin 撑开（检测到不支持才加 .nogap） —— */
   .nogap .h8>*+*{margin-left:8px}
@@ -221,7 +224,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
   @media (max-width:370px){ .btn.mini{padding:4px 5px;font-size:10.5px} td.act{padding-left:1px;padding-right:1px} }
 </style>
 </head>
-<body><script>
+<body><noscript><div style="position:fixed;top:0;right:0;bottom:0;left:0;background:#7a3a33;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:9999;font-size:15px">当前预览不运行脚本。请把文件下载到手机，用 Chrome 或系统浏览器打开本文件，不要用文件管理器的内置预览。</div></noscript><script>
 /* 老内核检测：flex gap 不支持时给 html 加 nogap，改用 margin 排版 */
 (function(){
   try{
@@ -239,7 +242,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
 })();
 </script>
 
-<div class="gate" id="gate">
+<div class="gate on" id="gate">
   <div class="gbox">
     <h2 class="brand">礼尚往来</h2>
     <div class="brandline"><i></i><span class="sub2">人情礼簿</span><i class="r"></i></div>
@@ -257,7 +260,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
       <div class="err" id="gateErr"></div>
     </div>
   </div>
-  <div class="gtip">数据只存这台设备，不联网、不上传。<br>右上角「设置」里可以改密码、加用户。<br><span style="opacity:.85">版本 V60 · 2026-12-21</span></div>
+  <div class="gtip">数据只存这台设备，不联网、不上传。<br>右上角「设置」里可以改密码、加用户。<br><span style="opacity:.85">版本 V68 · 2026-12-22 · 构建 1222-1417</span></div>
 </div>
 
 <header>
@@ -265,6 +268,8 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
     <div class="wishtop" id="wishBar"></div>
     <div class="hrow2">
       <div class="evbar2" id="evBar"></div>
+      <button class="setbtn" id="btnSearch2" type="button">查找</button>
+      <button class="setbtn" id="btnRefresh" type="button">刷新</button>
       <button class="setbtn" id="btnHelp" type="button">帮助</button>
       <button class="setbtn" id="btnSet" type="button">设置</button>
     </div>
@@ -300,7 +305,6 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
       <div style="margin-top:10px"><label>住址</label>
         <div class="addrrow">
           <input id="fAddr">
-          <button class="btn ghost" id="btnSearch2" type="button">🔍 查找</button>
         </div>
       </div>
       <div style="margin-top:12px"><button class="btn" id="btnAdd" style="width:100%">录 入</button></div>
@@ -351,7 +355,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
       <h2 class="g8" style="display:flex;align-items:center"><span style="flex:1">使用教程</span>
         <button class="btn ghost sm" id="btnBack5" type="button" style="padding:5px 12px;font-size:12px">返回</button></h2>
       <div class="muted" style="margin:0">从头到尾照这个顺序点，不会错。整本礼簿只存这台手机里，不联网也不会丢。</div>
-      <div class="muted" style="margin:6px 0 0;font-size:12px;color:#a85048">作者：吴洪林　·　版本 V60 · 2026-12-21</div>
+      <div class="muted" style="margin:6px 0 0;font-size:12px;color:#a85048">作者：吴洪林　·　版本 V68 · 2026-12-22 · 构建 1222-1417</div>
     </div>
 
     <div class="card">
@@ -360,7 +364,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
         <p><b>1.</b> 打开就是登录页：上面<b>用户名</b>，下面<b>密码</b>（跟以前一样两格）。点用户名框会弹出这台手机上已存的所有用户，点谁就切到谁。</p>
         <p><b>2.</b> 密码框里要输<b>系统密码（原始密码）</b>才能进系统；不填或填错就停在登录页。出厂有默认值（装程序时你手上就有），<b>进去以后到 设置 → 修改系统密码 可以改成你自己的</b>，改完登录就用新的。</p>
         <p><b>3.</b> 你要是在<b>设置 → 修改登录密码</b>里另设了自己的密码，<b>自己的密码也能登录</b>；两个都认，原始密码永远进得来，不会把自己锁在外面。</p>
-        <p><b>4.</b> 改记录、删记录、还礼、导入导出这些动作，验身时输个人密码或原始密码都算过。</p>
+        <p><b>4.</b> 改记录、删记录、还礼、改名、删场这些动作（一级），验身时输个人密码或原始密码都算过；导出、导入、清空这些（二级）要输单独的备份密码。</p>
         <p><b>5.</b> 多人用（比如夫妻各记各的）：到<b>设置 → 用户</b>里「添加用户」，填名字和 4~8 位密码；登录页点用户名选人即可切。各人的礼簿<b>互相看不到</b>，退出登录在设置里那一行。</p>
         <p><b>6.</b> 当前用户想改名：设置 → 用户 → 当前那一行点「改名」（要密码）。</p>
       </div>
@@ -369,9 +373,9 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
     <div class="card">
       <h2>二、顶部三样东西</h2>
       <div class="help">
-        <p><b>中间大字</b>：这一场的祝福语（比如“乔迁之喜　新居安康”），建事件或改事件时填。</p>
+        <p><b>中间大字</b>：这一场的祝福语（比如“乔迁之喜　新居安康”），建事件或改事件时填；框里可以回车分成两行，顶部两行分开展示，留空一行就只显示另一行。</p>
         <p><b>左上「事件名 ▾」</b>：点它弹出全部事件，选一场，下面的监控表、明细、小计全跟着换。</p>
-        <p><b>右上「帮助 / 设置」</b>：帮助是这一页；设置管事件、密码、用户、户数上限、数据（导入导出备份）。</p>
+        <p><b>右上「🔄 刷新 / 帮助 / 设置」</b>：刷新是把本机存的数据重新读一遍、重画一遍（导入备份后、或显示不对时点一下）；帮助是这一页；设置管事件、密码、用户、户数上限、数据（导入导出备份）。</p>
       </div>
     </div>
 
@@ -390,7 +394,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
       <div class="help">
         <p><b>1.</b> 填<b>姓名</b>、<b>金额</b>（只填数字，可带小数如 100.5）。</p>
         <p><b>2.</b> 点<b>现金 / 微信 / 支付宝</b>选这笔钱怎么收的（默认现金），录进哪个格子就算哪个。</p>
-        <p><b>3.</b> <b>住址</b>可填可不填，以后好找人还礼；拿不准送过多少，点旁边「🔍 查找」先认老账。</p>
+        <p><b>3.</b> <b>住址</b>可填可不填，以后好找人还礼；拿不准送过多少，点顶部「🔍 查找」先认老账。</p>
         <p><b>4.</b> 点大红按钮<b>录 入</b>，这条就进实时监控表了。姓名和金额缺一个会提示。</p>
         <p><b>5.</b> <b>支付方式录错了能改</b>：在监控表、监控明细、全部名单里找到这条点「改」，弹窗里除了姓名、金额、住址，<b>现金/微信/支付宝也能重新点</b>，保存要输密码，四个小格会立刻重算。</p>
         <p><b>6.</b> 户数上限：<b>每场默认 600 户</b>，标题旁显示「已录 / 上限」。要记更大的场面，到<b>设置 → 每场最多录多少户</b>改，有 600/700/800/900/1000/1500/2000 快选，也能手填（100~20000），改完立刻生效，各场共用；满了会拦下来提示。</p>
@@ -421,7 +425,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
       <div class="help">
         <p>监控表、监控明细、查找结果、全部名单，每条记录后面都有操作按钮：</p>
         <p><b>改</b>：能改姓名、金额、住址、<b>支付方式</b>；要输密码，保存前再确认一次。</p>
-        <p><b>删</b>：删掉这条，要输密码，删了回不来。</p>
+        <p><b>删</b>：删掉这条，要输密码，删了回不来；<b>确认后这条会当场从当前列表消失，不用返回或刷新页面</b>（监控表、明细、查找结果、全部名单、设置里的事件列表都一样）。</p>
         <p><b>还礼</b>：点「未还」那一格，填这次还了多少，<b>填 0 就是撤销已还</b>；要输密码。名单里「还礼」列会显示还了多少、还欠多少。</p>
       </div>
     </div>
@@ -429,7 +433,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
     <div class="card">
       <h2>八、查找（认老账）</h2>
       <div class="help">
-        <p>住址右边点<b>🔍 查找</b>，输<b>姓名</b>或<b>住址</b>（比如“天河潭”），能翻出这个人以前在你各场送过多少、还过多少，好定这回还多少。</p>
+        <p>顶部和刷新并排的<b>🔍 查找</b>，输<b>姓名</b>或<b>住址</b>（比如“天河潭”），能翻出这个人以前在你各场送过多少、还过多少，好定这回还多少。</p>
         <p>刚手录不到 70 秒的还在流转，这里查不到；导入进来的立刻能查到。</p>
       </div>
     </div>
@@ -451,17 +455,18 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
         <p><b>修改系统密码（原始密码）</b>：登录要用的那个，出厂有默认值，这里可以改；填现在的系统密码 + 新密码两遍。</p>
         <p><b>用户</b>：添加用户（要密码）、当前用户「改名」（要密码）、非当前用户可「删」（要密码）、「切换用户」回登录页换人；主页最下面还有「退出登录」，点了就回登录页。</p>
         <p><b>每场最多录多少户</b>：默认 600，可改 100~20000，带 600/700/800/900/1000/1500/2000 快选。</p>
-        <p><b>数据</b>：七个导入导出备份按钮（下一节详说）+「清空所有事件和记录」。按钮一出一进两两配对，全都要密码。</p>
+        <p><b>数据</b>：九个导入导出备份按钮（下一节详说）+「清空所有事件和记录」。按钮一出一进两两配对，全都要密码。</p>
       </div>
     </div>
 
     <div class="card">
-      <h2>十一、数据区七个按钮（两两配对，全要密码）</h2>
+      <h2>十一、数据区九个按钮（两两配对，全要密码）</h2>
       <div class="help">
         <p><b>① 导出 Excel（本场）｜ 从 Excel 导入（本场）</b>——只管当前这一场。导出的是带四格小计、还礼合计、明细的表格；导入是把外面整理好的名单读进来。</p>
         <p><b>② 导出备份（本场）｜ 导入备份（本场）</b>——一出一进配成对。导出只装当前这一场，<b>文件名默认就是事件名</b>（比如乔迁 → 乔迁.json），中文不乱码；导入把这种单场备份读回来，记到<b>当前选中的那一场</b>，同姓名同金额同支付方式同住址的自动跳过，也会按剩余名额拦住。</p>
-        <p><b>③ 备份所有文件 JSON ｜ 备份所有文件 Excel</b>——<b>全部事件一起备</b>。JSON 那份给程序自己吃，换手机、重装 App 后用「导入所有备份」整本还原（场次、记录、金额、支付方式、还礼状态、住址全在）；Excel 那份把所有场次打进一个表格，每场一块带小计和名单，开头还有全部总合计，适合打印存档、发给别人看。</p>
-        <p><b>④ 导入所有备份 ｜ 粘贴导入 / 批量</b>——导入所有备份吃的是「备份所有文件 JSON」，选完文件先给你看几场几条合计多少，然后选<b>合并恢复</b>（只补本机没有的）或<b>覆盖全部</b>（先清空再整本还原，会再确认一次）。最下面一排「返回」回首页。</p>
+        <p><b>③ 备份所有文件 JSON ｜ 导入所有备份 JSON</b>——一出一进配成对。备份是把全部事件一起打包，场次、记录、金额、支付方式、还礼状态、住址全在；导入所有备份吃的就是这份 JSON，选完文件先给你看几场几条合计多少，然后选<b>合并恢复</b>（只补本机没有的）或<b>覆盖全部</b>（先清空再整本还原，会再确认一次）。</p>
+        <p><b>④ 备份所有文件 Excel ｜ 导入所有 Excel</b>——一出一进配成对。备份把所有场次打进一个表格，每场一块带小计和名单，开头还有全部总合计，适合打印存档、发给别人看；导入所有 Excel 吃的就是这份整页表格，按每场的标题分场还原，同样有合并恢复 / 覆盖全部两个选项。</p>
+        <p><b>⑤ 粘贴导入 / 批量</b>——一行一个人，直接贴名单进永久名单。最下面一排「返回」回首页。</p>
         <p><b>导出的统一流程</b>：点按钮 → 弹「输入密码」→ 输对后弹「确定文件名」（默认=当前事件名；全部备份默认是 <b>礼簿全部备份</b>，不带日期，可改）→ 确定才保存。</p>
         <p><b>覆盖式备份（重点）</b>：同一个按钮连着备份，<b>会直接覆盖上一次那个文件</b>，不会再生成「礼簿全部备份_2026xxxx」这种新文件，也不用重命名。第一次会让你选一次保存位置，之后就认它。</p>
         <p><b>老手机说明</b>：安卓老内核／APK 里没有「直接覆盖文件」的权限，走的是同名下载——文件名固定不变，但手机下载管理器有可能自动加「(1)」。想彻底只有一个文件，就把手机浏览器「下载重复文件时」设成<b>覆盖</b>，或者备份前先删掉旧的。</p>
@@ -484,12 +489,12 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
     <div class="card">
       <h2>十三、批量粘贴录入（一行一个人）</h2>
       <div class="help">
-        <p><b>1.</b> 点「粘贴导入 / 批量」→ 输密码 → 把名单整段贴进框里 → 点<b>批量录入</b>。</p>
-        <p><b>2.</b> 一行一个人，顺序随意：<b>姓名 金额 支付方式 住址 还礼情况</b>，后几样可省：</p>
-        <p style="padding-left:12px;color:#7a3a33">张三 500 天河潭还　→ 已还，还礼按 500<br>张三 500 天河潭未还　→ 未还<br>李四 800 微信 麦坪村 未还<br>王五 1000 支付宝 龙里县 已还1000<br>赵六:500　→ 只有姓名和金额也行<br>5 王五 1000 支付宝　→ 带序号也行</p>
-        <p><b>3. 还怎么认</b>：写「<b>还</b>」「已还」「还了」「回礼」「已退」＝已还；写「<b>未还</b>」「没还」「没给」「还欠」＝未还；都没写＝未还。想记还了多少就后跟数字，如「还800」，这个数只当还礼，不顶礼金。</p>
+        <p><b>1.</b> 点「粘贴导入 / 批量」→ 输密码 → 把名单整段贴进框里 → 点<b>批量录入</b>。贴进去的同时，框下会<b>实时显示识别到多少条</b>（有姓名又有金额才算一条），并显示本场还剩多少户；若条数超过本场上限，会标红提示「装不下」，并拦下来不让录。</p>
+        <p><b>2.</b> 一行一户，<b>按你粘贴的先后顺序录入，不会自动打乱重排</b>，方便核对。格式：<b>姓名 礼金 住址 还礼标记 [还礼金额]</b>，住址、还礼可省；多个空格、空格多少都自动认成分隔：</p>
+        <p style="padding-left:12px;color:#7a3a33">张三 500 贵阳 还 500　→ 已还，还礼 500<br>李四 600 花溪 未还　→ 未还，没有还礼金额<br>王五 800 天河潭 还 300<br>赵六:500　→ 只有姓名和金额也行<br>5 王五 1000 支付宝　→ 带序号也行</p>
+        <p><b>3. 还怎么认</b>：写「<b>还</b>」「已还」「还了」「回礼」「已退」＝已还，后面跟的数字就是还礼金额；写「<b>未还</b>」「没还」「没给」「还欠」＝未还，后面就算有数字也不读；都没写＝未还。还礼金额只当还礼，不顶礼金。</p>
         <p><b>4.</b> 先弹<b>核对窗</b>：每条能改姓名、金额、支付方式、住址，勾「已还礼」再填还礼金额；不要的去掉勾。缺金额的默认不勾。</p>
-        <p><b>5.</b> 超过 30 条先只展开前 30 条（老手机铺太多输入框会卡），其余「还有 N 条没展开，点这里展开核对」。</p>
+        <p><b>5.</b> 认出的名单<b>全部列在核对窗里</b>，上下滚动逐条核对；缺金额、没名字的行标红并显示原文，补上再录，不会悄悄丢掉。</p>
         <p><b>6.</b> 点<b>全部录入（要密码）</b>，再输一次密码确认；录完告诉你「已录入 N 条，合计 X 元」，点「看名单」直接跳名单看谁还了谁没还。</p>
         <p><b>7.</b> 认错了可整段重粘；<b>表头行（姓名、序号、金额等）会自动跳过</b>。批量和 Excel 一样直接进永久名单，不用等 70 秒。</p>
       </div>
@@ -499,21 +504,25 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
       <h2>十四、备份、换手机、重装怎么还原</h2>
       <div class="help">
         <p><b>定期备份</b>：设置 → 数据 → 点「备份所有文件 JSON」（输密码、确认文件名），把文件转存到微信收藏、网盘或电脑。</p>
-        <p><b>换手机 / 重装 / 清了浏览器数据</b>：把那个 .json 传到新手机 → 装好程序登录 → 设置 → 数据 → 「导入所有备份」→ 选文件 → <b>覆盖全部</b> → 再输密码 → 全部场次记录回来。</p>
+        <p><b>换手机 / 重装 / 清了浏览器数据</b>：把那个 .json（或整本 Excel）传到新手机 → 装好程序登录 → 设置 → 数据 → 「导入所有备份 JSON」（或「导入所有 Excel」）→ 选文件 → <b>覆盖全部</b> → 再输密码 → 全部场次记录回来。</p>
         <p><b>只补几场</b>：用「导入备份（本场）」一场一场补，选到对应场再导。手机里选不了文件时，可以把备份内容整段粘到「粘贴导入 / 批量」里（它能认备份文字）。</p>
         <p><b>要打印或给别人看</b>：用「备份所有文件 Excel」，一个表里全部场次都齐。</p>
+        <p><b>换设备迁移（重要）</b>：备份文件用文件管理器直接复制到新手机，尽量别经微信转发（有时会改编码）；新设备导入后，如果事件看着不全或点不开，点顶部「🔄 刷新」重新读一遍。</p>
+        <p><b>导入容错</b>：备份里个别记录缺姓名、金额不是数字，会自动跳过、不计进名单，不会因为一条坏记录把整场事件卡住；导入的记录直接进永久名单，不在监控表、明细里等 70 秒。</p>
+        <p><b>名单多了不卡</b>：一场超过 150 户，名单先显示前 150 条，下面点「显示更多」再往下翻，不会一次全摊开把老手机拖慢。</p>
       </div>
     </div>
 
     <div class="card">
       <h2>十五、密码与验证规则（一览）</h2>
       <div class="help">
-        <p><b>进系统：</b>密码框输<b>系统密码（原始密码）</b>，出厂有默认值、可在设置里改；自己另设过个人密码的，输自己的也能进。</p>
-        <p><b>改系统密码：</b>设置 → 修改系统密码（原始密码），填现在的系统密码 + 新密码两遍，4~8 位数字。改完全机生效，忘了要清数据重来。</p>
-        <p><b>要密码（一次）：</b>改记录、删记录、记还礼、改事件、删事件、改用户名、加用户。</p>
-        <p><b>要两次密码（碰数据文件的都算）：</b>导出 Excel（本场）、导出备份（本场）、备份所有文件 JSON、备份所有文件 Excel、从 Excel 导入、导入备份（本场）、导入所有备份、粘贴批量录入、清空所有事件和记录。</p>
-        <p><b>更严的覆盖类：</b>覆盖本场、覆盖全部，在两次密码外再弹一次「删了回不来」的确认。</p>
-        <p>验身时输<b>系统密码（原始密码）</b>或<b>个人密码</b>，任意一个对了就算过；两个都没设过？不可能——系统密码出厂就有。</p>
+        <p><b>密码分两级，分开存、分开改：</b></p>
+        <p><b>一级 · 登录密码：</b>进系统用。含「个人密码」（这个用户自己设的）和「系统原始密码」（出厂默认、可在设置里改），任意一个对了就算过。它管：登录、改记录、删记录、记还礼、改事件、删事件、改用户名、加用户、粘贴批量录入。</p>
+        <p><b>二级 · 备份密码：</b>专门管数据文件，跟登录密码互不相干——登录密码过不了备份这一关，备份密码也登不进系统。它管：导出 Excel（本场）、导出备份（本场）、备份所有文件 JSON、备份所有文件 Excel、从 Excel 导入（本场）、导入备份（本场）、导入所有备份 JSON、导入所有 Excel、清空所有事件和记录。</p>
+        <p><b>改一级登录密码：</b>设置 → 修改登录密码（个人）／修改系统密码（原始），填现在的密码 + 新密码两遍，4~8 位数字。</p>
+        <p><b>改二级备份密码：</b>设置 → 修改备份密码（二级），填现在的备份密码 + 新密码两遍；改完全部导出 / 导入 / 清空都认新备份密码。</p>
+        <p><b>更严的覆盖类：</b>覆盖本场、覆盖全部，在备份密码之外再弹一次「删了回不来」的确认。</p>
+        <p>两套密码出厂默认值相同、但互相独立；登录页和帮助里都不显示密码明文，别人看不到。</p>
       </div>
     </div>
 
@@ -535,6 +544,16 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
         <p><b>刚录的怎么名单里没有？</b>还在 30/70 秒流转里，等一下就在名单；导入的不用等。</p>
         <p><b>金额能带小数吗？</b>能，比如 100.5。</p>
         <p><b>换手机显示「还没事件」？</b>先「导入所有备份」覆盖还原。</p>
+        <p><b>导入后事件点不开、明细看不到？</b>先点顶部「🔄 刷新」；还不行就重新导一次备份（覆盖全部）。备份文件别用微信直接发，用文件管理器复制。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>更新与版本</h2>
+      <div class="help">
+        <p><b>1.</b> 怎么知道手里是不是最新版？<b>登录页最下面那一行</b>写着「版本 V68 · 日期 · 构建 XXXX-XXXX」，打开「帮助」本页最下面也写着同一个构建号，两处一致才是同一份文件。</p>
+        <p><b>2.</b> 要更新功能怎么提？先把<b>登录页那行的构建号</b>念出来，再说要改什么，例如：「我现在是 <b>构建 1222-1417</b>，要把 XX 改成 XX」。报了号才知道是从哪一版往下改，不会改错版本。</p>
+        <p><b>3.</b> 下载了新文件还是旧界面？多半是开错了文件：手机里同名文件会被下载成「(1)」「(2)」，最好只留一份、文件名带构建号的那份，之前的全删掉。用 PakePlus 打包的要<b>重新打包</b>，旧安装包不会自己变新。</p>
       </div>
     </div>
 
@@ -543,7 +562,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
       <div class="help" style="text-align:center">
         <p>人情礼簿 · 离线版</p>
         <p style="font-size:14px;color:#7a3a33"><b>作者：吴洪林</b></p>
-        <p style="font-size:12.5px;color:#7a3a33;opacity:.85">版本 V60 · 2026-12-21（打开后看登录页或这一页就能确认是新版）</p>
+        <p style="font-size:12.5px;color:#7a3a33;opacity:.85">版本 V68 · 2026-12-22 · 构建 1222-1417（登录页最下面那行也要是「构建 1222-1417」，一致才是最新文件）</p>
       </div>
     </div>
 
@@ -555,9 +574,9 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
     <div class="card">
       <h2>事件（每场一张表）</h2>
       <div id="evList"></div>
-      <div class="g2" style="margin-top:10px">
+      <div class="g2 evg" style="margin-top:10px">
         <div><label class="lblc">名称</label><input id="newEv" placeholder="比如 乔迁、满月"></div>
-        <div><label class="lblc">顶部祝福词</label><input id="newWish" placeholder="乔迁之喜　新居安康"></div>
+        <div><label class="lblc">顶部祝福词</label><textarea id="newWish" rows="2" placeholder="可回车写两行，如：乔迁之喜／新居安康" style="font:inherit;color:inherit"></textarea></div>
       </div>
       <div style="margin-top:10px"><label>界面风格（跟着这场走）</label><div class="thseg" id="newTheme"></div></div>
       <div style="margin-top:10px"><button class="btn" id="btnNewEv" style="width:100%">新建</button></div>
@@ -577,7 +596,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
           <div class="pwdwrap"><input id="newPin2" type="password" inputmode="numeric" autocomplete="off" placeholder="确认新密码"><button class="eye" type="button" data-eye="newPin2">👁</button></div>
         </div>
       </div>
-      <div class="hint" id="pinHint">系统有一个固定的原始密码（装程序时就知道的那个，别写在手机里），原始密码永远能登录；这里设的个人密码也能登录，还给改记录、删记录、导入导出这些动作验身用。个人密码忘了就用原始密码进。</div>
+      <div class="hint" id="pinHint">系统有一个固定的原始密码（装程序时就知道的那个，别写在手机里），原始密码永远能登录；这里设的个人密码也能登录，还给改记录、删记录、还礼这些动作验身用。导出、导入、清空用单独的二级备份密码。个人密码忘了就用原始密码进。</div>
       <div style="margin-top:12px"><button class="btn" id="btnChgPin" style="width:100%">确认修改密码</button></div>
     </div>
 
@@ -594,8 +613,25 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
           <div class="pwdwrap"><input id="sysNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="确认新密码"><button class="eye" type="button" data-eye="sysNew2">👁</button></div>
         </div>
       </div>
-      <div class="hint" id="sysHint">系统密码就是登录要用的那个「原始密码」，第一次装好就在你手上，这里能改成你自己的（4~8 位数字）。改了以后登录、改删记录、导入导出都认新密码；忘了只能清数据重来，所以改完记牢。</div>
+      <div class="hint" id="sysHint">系统密码就是登录要用的那个「原始密码」，第一次装好就在你手上，这里能改成你自己的（4~8 位数字）。它是一级密码，管登录和改删记录；导出、导入、清空归下面单独的二级备份密码。改完记牢，忘了只能用原始密码进系统再处理。</div>
       <div style="margin-top:12px"><button class="btn" id="btnChgSys" style="width:100%">确认修改系统密码</button></div>
+    </div>
+
+    <div class="card">
+      <h2>修改备份密码（二级）</h2>
+      <div><label>现在的备份密码</label>
+        <div class="pwdwrap"><input id="bakOld" type="password" inputmode="numeric" autocomplete="off" placeholder="现在用的备份密码"><button class="eye" type="button" data-eye="bakOld">👁</button></div>
+      </div>
+      <div class="g2" style="margin-top:10px">
+        <div><label>新备份密码</label>
+          <div class="pwdwrap"><input id="bakNew" type="password" inputmode="numeric" autocomplete="off" placeholder="4~8 位数字"><button class="eye" type="button" data-eye="bakNew">👁</button></div>
+        </div>
+        <div><label>再输一次</label>
+          <div class="pwdwrap"><input id="bakNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="确认新密码"><button class="eye" type="button" data-eye="bakNew2">👁</button></div>
+        </div>
+      </div>
+      <div class="hint" id="bakHint">这个二级密码只管导出、导入、清空数据，跟登录密码（一级）分开存、分开改；点任何导出 / 导入按钮都要先输它。改完记牢，忘了只能用系统原始密码进系统再处理。</div>
+      <div style="margin-top:12px"><button class="btn" id="btnChgBak" style="width:100%">确认修改备份密码</button></div>
     </div>
 
     <div class="card">
@@ -645,10 +681,13 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
       </div>
       <div class="brow2" style="display:flex;flex-wrap:wrap">
         <button class="btn ghost" id="btnJson" style="flex:1 1 0;min-width:0;margin:0 8px 8px 0;white-space:nowrap;padding-left:6px;padding-right:6px">备份所有文件 JSON</button>
-        <button class="btn ghost" id="btnXlsAll" style="flex:1 1 0;min-width:0;margin:0 0 8px 0;white-space:nowrap;padding-left:6px;padding-right:6px">备份所有文件 Excel</button>
+        <button class="btn ghost" id="btnJsonIn" style="flex:1 1 0;min-width:0;margin:0 0 8px 0;white-space:nowrap;padding-left:6px;padding-right:6px">导入所有备份 JSON</button>
       </div>
       <div class="brow2" style="display:flex;flex-wrap:wrap">
-        <button class="btn ghost" id="btnJsonIn" style="flex:1 1 0;min-width:0;margin:0 8px 8px 0;white-space:nowrap;padding-left:6px;padding-right:6px">导入所有备份</button>
+        <button class="btn ghost" id="btnXlsAll" style="flex:1 1 0;min-width:0;margin:0 8px 8px 0;white-space:nowrap;padding-left:6px;padding-right:6px">备份所有文件 Excel</button>
+        <button class="btn ghost" id="btnXlsAllIn" style="flex:1 1 0;min-width:0;margin:0 0 8px 0;white-space:nowrap;padding-left:6px;padding-right:6px">导入所有 Excel</button>
+      </div>
+      <div class="brow2" style="display:flex;flex-wrap:wrap">
         <button class="btn ghost" id="btnPaste" style="flex:1 1 0;min-width:0;margin:0 0 8px 0;white-space:nowrap;padding-left:6px;padding-right:6px">粘贴导入 / 批量</button>
       </div>
       <div style="display:flex;margin:0 0 8px">
@@ -658,8 +697,10 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
       <div class="muted" style="margin-top:6px">把这个用户下面所有场次、所有记录一次清掉，回到「一场都没有」的干净状态（用户和密码保留）。要两次密码，删了回不来。</div>
       <input type="file" id="fileXls" accept=".xls,.csv,.html,.htm,.txt,.xlsx" style="display:none">
       <input type="file" id="fileJson" accept=".json,.txt,.bak,application/json" style="display:none">
+      <input type="file" id="fileXlsAll" accept=".xls,.csv,.html,.htm,.txt,.xlsx" style="display:none">
       <div id="pasteWrap" style="display:none;margin-top:10px">
         <textarea id="pasteBox" placeholder="① 备份用「显示本机备份」生成后整段粘进来；② 名单直接粘，一行一个人：张三 600 微信 麦坪村 未还" style="width:100%;height:90px;padding:8px;border:1px solid #e4d6d1;border-radius:8px;font-size:12px;font-family:monospace"></textarea>
+        <div class="muted" id="pasteCount" style="margin:6px 0 0;font-size:12.5px;color:#7a3a33"></div>
         <div class="g8" style="display:flex;margin-top:8px;flex-wrap:wrap">
           <button class="btn sm" id="btnMerge">合并导入</button>
           <button class="btn sm" id="btnBatch">批量录入</button>
@@ -719,7 +760,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
 <div class="sheet" id="sheet">
   <div class="sheethead">
     <button class="sback" id="sheetClose" type="button">✕</button>
-    <b id="sheetTitle">婚礼</b>
+    <b id="sheetTitle"></b>
     <span class="evsub" id="sheetSub"></span>
   </div>
   <div class="sheetbody" id="sheetBody"></div>
@@ -764,7 +805,7 @@ tr.fresh td:first-child{box-shadow:inset 3px 0 0 var(--b)}
 <div class="toast" id="toast"></div>
 
 <script>
-var KEY='giftbook5';
+var KEY='giftbook8';
 var DB=load();
 /* 一次性纠正：以前把祝福词填进了「事件名」，导致 ▾ 按钮显示祝福词 */
 setTimeout(function fixReasonWish(){
@@ -842,6 +883,36 @@ function load(){
   return out;
 }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify({ver:3,users:DB.users,last:UID})); }catch(e){} }
+/* 备份记录清洗：缺姓名/金额非法直接跳过，不会把坏数据带进页面卡死 */
+function sanitizeRec(r, bookId){
+  if(!r || typeof r!=='object') return null;
+  var name=String(r.name==null?'':r.name).replace(/[\u200B-\u200D\uFEFF]/g,'').trim();
+  if(!name) return null;
+  var amt=Number(String(r.amt==null?'':r.amt).replace(/[^0-9.\-]/g,''));
+  if(!(amt>0)) return null;
+  var pay=(r.pay==='wechat'||r.pay==='alipay')?r.pay:'cash';
+  var addr=String(r.addr==null?'':r.addr).trim();
+  var reason=String(r.reason==null?'':r.reason).trim();
+  var paid=!!r.paid;
+  var back=Number(String(r.back==null?'':r.back).replace(/[^0-9.\-]/g,''));
+  if(!(back>=0)) back=0;
+  if(paid && !back) back=amt;
+  var ts=Number(r.ts); if(!(ts>0)) ts=Date.now();
+  var id=Number(r.id); if(!(id>0)) id=newId();
+  return {id:id, ts:ts, bookId:bookId, name:name.slice(0,20), amt:amt, pay:pay, addr:addr, reason:reason, paid:paid, back:back, settled:1};
+}
+function reloadData(){
+  var keepCur=cur, keepEv=curEv;
+  var wasSheet=document.getElementById('sheet').classList.contains('on');
+  var nd=load();
+  DB.users=nd.users; UID=nd.last||null;
+  cur=(keepCur && DB.books.some(function(b){return b.id===keepCur;})) ? keepCur : (DB.books[0]?DB.books[0].id:null);
+  curEv=(keepEv && DB.books.some(function(b){return b.id===keepEv;})) ? keepEv : null;
+  try{ recentSet([]); }catch(e){}
+  renderAll();
+  if(wasSheet && cur) openSheet(cur);
+  toast('已刷新，数据已重新读入本机');
+}
 function money(n){ return (Number(n)||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 function payName(k){ return k==='wechat'?'微信':(k==='alipay'?'支付宝':'现金'); }
@@ -877,8 +948,17 @@ async function needPin(msg){
   if(pinOk(v)) return true;
   tip('密码不对，请重试'); return false;
 }
+/* 二级备份密码校验：只认备份密码，不认登录密码 */
+function bakOk(v){ return v===bakPin(); }
+async function needBak(msg){
+  var v=await ask({title:'备份密码',msg:(msg||'')+'（二级密码，只管导出 / 导入 / 清空）',input:true,pwd:true,ok:'确认'});
+  if(v===null) return false;
+  if(bakOk(v)) return true;
+  tip('备份密码不对，请重试'); return false;
+}
 
 async function pin2(msg){ return await needPin(msg||'再输一次密码，确认执行'); }
+async function bak2(msg){ return await needBak(msg||'再输一次备份密码，确认执行'); }
 async function pinTwice(msg1,msg2){
   if(!await needPin(msg1)) return false;
   if(!await pin2(msg2||'再输一次密码，确认执行')) return false;
@@ -911,7 +991,17 @@ async function deleteRec(id){
   if(!await ask({title:'删除记录',msg:'「'+r.name+'」 '+money(r.amt)+' 元这条要删掉吗？删了找不回。',ok:'确认删除'})) return;
   DB.items=DB.items.filter(function(x){return x.id!==id;});
   recentSet(recentRaw().filter(function(x){ return x.id!==id; }));
-  save(); renderAll(); refreshCurrent(); toast('已删除');
+  save();
+  /* 删掉后立刻把当前各处列表都重画一遍，避免残留到返回页面才消失 */
+  renderAll();
+  var sh=document.getElementById('sheet');
+  if(sh && sh.classList.contains('on')) openSheet(cur);
+  var ev=document.getElementById('viewEv');
+  if(ev && !ev.hidden) renderEvDetail();
+  var sr=document.getElementById('viewSearch');
+  if(sr && !sr.hidden) renderSearch();
+  refreshCurrent();
+  toast('已删除');
 }
 function openEdit(id){
   var r=findRec(id); if(!r) return;
@@ -1000,9 +1090,13 @@ function findUserByName(nm){
   return hit;
 }
 /* 系统密码（原始密码）：默认 854191，进去以后可以在设置里改，存在本机 */
-var SYS_KEY='gbsys';
+var SYS_KEY='gbsys8';
 function sysPin(){ try{ return String(localStorage.getItem(SYS_KEY)||'854191'); }catch(e){ return '854191'; } }
 function setSysPin(v){ try{ localStorage.setItem(SYS_KEY,String(v)); }catch(e){} }
+/* 二级备份密码：只管导出、导入、清空数据，跟登录密码分开，单独改 */
+var BAK_KEY='gbbakpin8';
+function bakPin(){ try{ return String(localStorage.getItem(BAK_KEY)||'854191'); }catch(e){ return '854191'; } }
+function setBakPin(v){ try{ localStorage.setItem(BAK_KEY,String(v)); }catch(e){} }
 document.getElementById('btnLogin').onclick=function(){
   var nmEl=document.getElementById('gateUser');
   var nm=nmEl? nmEl.value.trim() : '';
@@ -1055,6 +1149,7 @@ function show(v){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.getElementById('btnSet').onclick=function(){ show('set'); renderSet(); };
+document.getElementById('btnRefresh').onclick=function(){ reloadData(); };
 document.getElementById('btnHelp').onclick=function(){ show('help'); };
 document.getElementById('btnBack5').onclick=function(){ show('main'); };
 document.getElementById('btnBack6').onclick=function(){ show('main'); };
@@ -1084,21 +1179,18 @@ function openSheet(id){
      '<div class="sub all"><div class="t">合计</div><div class="v">'+money(c+w+a)+'</div></div></div>'+
      '<div class="sumline" style="margin-top:9px;line-height:1.9">还礼合计 <b style="color:#12813f">'+money(backSum)+'</b> 元　差额 <b>'+money((c+w+a)-backSum)+'</b> 元<br>已还 <b>'+paidCnt+'</b> 户　未还 <b>'+(l.length-paidCnt)+'</b> 户</div></div>';
   h+='<div class="card"><h2>'+esc(b.reason||b.name)+' 全部名单<span class="muted" style="margin:0;font-weight:400">（'+l.length+' 户 · 共 '+money(c+w+a)+' 元）</span></h2>';
-  if(l.length){
+  _sheetList=l.slice().sort(function(x,y){return x.id-y.id;});
+  _sh=Math.min(SHT,_sheetList.length);
+  if(_sheetList.length){
     h+='<div class="scroll"><table><colgroup><col style="width:8%"><col style="width:15%"><col style="width:13%"><col style="width:10%"><col style="width:21%"><col style="width:15%"><col style="width:18%"></colgroup>'+
-       '<thead><tr><th class="sn">序号</th><th>姓名</th><th class="n">金额</th><th class="c">方式</th><th>住址</th><th class="c">还礼</th><th>操作</th></tr></thead><tbody>';
-    l.slice().sort(function(x,y){return x.id-y.id;}).forEach(function(r,i){
-      h+='<tr><td class="sn">'+(i+1)+'</td><td class="nm" title="'+esc(r.name)+'">'+esc(r.name)+'</td>'+
-         '<td class="n">'+money(r.amt)+'</td><td class="c">'+(r.pay?('<span class="tag '+payClass(r.pay)+'">'+payShort(r.pay)+'</span>'):'')+'</td>'+
-         '<td class="addr" title="'+esc(r.addr||'')+'">'+esc(r.addr||'')+'</td>'+
-         '<td class="c"><button class="paybtn'+(r.paid?' paid':'')+'" data-paid="'+r.id+'">'+(r.paid?('¥'+money(r.back||0)):'未还')+'</button></td>'+
-         '<td class="act"><span class="actbtns">'+
-         '<button type="button" class="btn mini ed" data-edit="'+r.id+'">改</button>'+
-         '<button type="button" class="btn mini del" data-del="'+r.id+'">删</button></span></td></tr>';
-    });
+       '<thead><tr><th class="sn">序号</th><th>姓名</th><th class="n">金额</th><th class="c">方式</th><th>住址</th><th class="c">还礼</th><th>操作</th></tr></thead><tbody id="sheetTbody">';
+    h+=_sheetList.slice(0,_sh).map(sheetRowHTML).join('');
     h+='</tbody></table></div>';
+    if(_sheetList.length>_sh){
+      h+='<div class="g8" style="display:flex;margin-top:10px"><button class="btn ghost" id="sheetMore" style="flex:1">显示更多（剩 '+(_sheetList.length-_sh)+' 户）</button></div>';
+    }
   }else{
-    h+='<div class="empty">'+(all.length?('新记录要在监控表、明细停留后才转入永久名单'):('这一场还没有人，回去录入第一户'))+'</div>';
+    h+='<div class="empty">'+(all.length?('新记录要在监控表、明细停留后才转入永久名单'):('这一场还没有户，回去录入第一户'))+'</div>';
   }
   h+='</div>';
   h+='<div class="g8" style="display:flex;margin-top:12px">'+
@@ -1110,10 +1202,11 @@ function openSheet(id){
     var el=ev.target.closest('[data-paid]');
     if(el){ markPaid(Number(el.dataset.paid),'sheet'); }
   };
+  var _mb=document.getElementById('sheetMore'); if(_mb) _mb.onclick=loadMoreSheet;
   document.getElementById('sheetOk').onclick=closeSheet;
   document.getElementById('sheetExport').onclick=async function(){
     var bb=curBook(); if(!bb) return;
-    if(!await needPin('导出 Excel 要输密码')) return;
+    if(!await needBak('导出 Excel 要输密码')) return;
     var nm=await askFileName(bb.name,'xls'); if(nm===null) return;
     var html=bookXlsHTML(bb);
     if(!html){ tip('导出失败'); return; }
@@ -1121,6 +1214,23 @@ function openSheet(id){
     toast(outMsg(r));
   };
   document.getElementById('sheetBody').scrollTop=0;
+}
+function sheetRowHTML(r,i){
+  return '<tr><td class="sn">'+(i+1)+'</td><td class="nm" title="'+esc(r.name)+'">'+esc(r.name)+'</td>'+
+    '<td class="n">'+money(r.amt)+'</td><td class="c">'+(r.pay?('<span class="tag '+payClass(r.pay)+'">'+payShort(r.pay)+'</span>'):'')+'</td>'+
+    '<td class="addr" title="'+esc(r.addr||'')+'">'+esc(r.addr||'')+'</td>'+
+    '<td class="c"><button class="paybtn'+(r.paid?' paid':'')+'" data-paid="'+r.id+'">'+(r.paid?('¥'+money(r.back||0)):'未还')+'</button></td>'+
+    '<td class="act"><span class="actbtns">'+
+    '<button type="button" class="btn mini ed" data-edit="'+r.id+'">改</button>'+
+    '<button type="button" class="btn mini del" data-del="'+r.id+'">删</button></span></td></tr>';
+}
+function loadMoreSheet(){
+  var tb=document.getElementById('sheetTbody'); if(!tb||!_sheetList.length) return;
+  var next=_sheetList.slice(_sh,_sh+SHT); if(!next.length) return;
+  var off=_sh; _sh+=next.length;
+  tb.insertAdjacentHTML('beforeend',next.map(function(r,i){return sheetRowHTML(r,off+i);}).join(''));
+  var mb=document.getElementById('sheetMore'); if(!mb) return;
+  if(_sh>=_sheetList.length) mb.remove(); else mb.textContent='显示更多（剩 '+(_sheetList.length-_sh)+' 户）';
 }
 function closeSheet(){ document.getElementById('sheet').classList.remove('on'); }
 document.getElementById('sheetClose').onclick=closeSheet;
@@ -1276,7 +1386,7 @@ document.getElementById('btnAdd').onclick=async function(){
   var addr=document.getElementById('fAddr').value.trim();
   if(!name){ tip('请填姓名'); return; }
   if(!amt||amt<=0){ tip('请填金额'); return; }
-  if(itemsOf(b.id).length>=MAX_ITEMS){ tip('这一场已经录满 '+MAX_ITEMS+' 人了。\n到设置里把「每场最多录多少户」改大（比如 1000），或另开一场。'); return; }
+  if(itemsOf(b.id).length>=MAX_ITEMS){ tip('这一场已经录满 '+MAX_ITEMS+' 户了。\n到设置里把「每场最多录多少户」改大（比如 1000），或另开一场。'); return; }
   var it={id:newId(), ts:Date.now(), bookId:b.id, name:name, amt:amt, pay:pay, addr:addr, reason:(b.reason||b.name)};
   DB.items.push(it);
   save();
@@ -1293,12 +1403,12 @@ var RECENT_KEEP=30000;
 var DETAIL_KEEP=40000;
 var DETAIL_END=RECENT_KEEP+DETAIL_KEEP;
 var MAX_ITEMS=600;
-try{ var _mx=Number(localStorage.getItem('gbmax5')||0); if(_mx>=100 && _mx<=20000) MAX_ITEMS=_mx; }catch(e){}
+try{ var _mx=Number(localStorage.getItem('gbmax8')||0); if(_mx>=100 && _mx<=20000) MAX_ITEMS=_mx; }catch(e){}
 var _seq=0;
 function newId(){ _seq=(_seq+1)%997; return Date.now()*1000 + _seq; }
 function recentRaw(){
   try{
-    var o=JSON.parse(localStorage.getItem('gbrecent')||'null');
+    var o=JSON.parse(localStorage.getItem('gbrecent8')||'null');
     if(!o) return [];
     if(o.items&&o.items.length) return o.items;
     if(o.ids&&o.ids.length&&o.ts) return o.ids.map(function(id){ return {id:id,ts:o.ts}; });
@@ -1306,7 +1416,7 @@ function recentRaw(){
   }catch(e){ return []; }
 }
 function recentSet(items){
-  try{ localStorage.setItem('gbrecent',JSON.stringify({items:items})); }catch(e){}
+  try{ localStorage.setItem('gbrecent8',JSON.stringify({items:items})); }catch(e){}
 }
 function recentGet(){
   var now=Date.now();
@@ -1354,7 +1464,7 @@ function renderMain(){
   document.getElementById('sumTip').textContent='总汇总 = 现金 '+money(cash)+' + 微信 '+money(wx)+' + 支付宝 '+money(ali);
   document.getElementById('tblName').textContent='实时监控表';
   var rec=recentRows(b?b.id:'');
-  document.getElementById('tblCount').textContent = b? ('　'+list.length+' / '+MAX_ITEMS+' 人') : '';
+  document.getElementById('tblCount').textContent = b? ('　'+list.length+' / '+MAX_ITEMS+' 户') : '';
   var _at=document.getElementById('addTip'); if(_at) _at.textContent='';
   var tb=document.getElementById('tbList');
   if(!rec.length){
@@ -1378,6 +1488,7 @@ function renderMain(){
 
 /* 监控明细：点哪一场就只显示哪一场，不混 */
 var curEv=null;
+var _sheetList=[], _sh=0, SHT=150;
 function renderEvDetail(){
   if(!DB.books.length){ document.getElementById('evSel').innerHTML=''; document.getElementById('evDetail').innerHTML='<div class="empty">还没有事件</div>'; return; }
   if(!curEv || !DB.books.some(function(b){return b.id===curEv;})) curEv=(curBook()||DB.books[0]).id;
@@ -1460,7 +1571,7 @@ function renderSearch(){
   if(!list.length){
     wrap.style.display='none';
     tb.innerHTML='';
-    tipEl.textContent='没有「'+q+'」这个人，一条也没有。';
+    tipEl.textContent='没有「'+q+'」这户，一条也没有。';
     if(tp) tp.style.display='none';
     return;
   }
@@ -1547,8 +1658,8 @@ function renderSet(){
       (DB.books.length>1?'<button class="btn sm danger" data-del="'+esc(x.id)+'">删</button>':'')+'</div>';
     if(editing){
       row+='<div class="evedit">'+
-        '<div class="g2"><div><label>名称</label><input id="evName" value="'+esc(x.reason||x.name)+'" placeholder="婚礼 / 乔迁"></div>'+
-        '<div><label>这场的祝福词</label><input id="evWish" value="'+esc(x.wish||'')+'" placeholder="百年好合　永结同心"></div></div>'+
+        '<div class="g2 evg"><div><label class="lblc">名称</label><input id="evName" value="'+esc(x.reason||x.name)+'" placeholder="婚礼 / 乔迁"></div>'+
+        '<div><label class="lblc">顶部祝福词</label><textarea id="evWish" rows="2" placeholder="可回车写两行，如：百年好合／永结同心" style="font:inherit;color:inherit">'+esc(x.wish||'')+'</textarea></div></div>'+
         '<div style="margin-top:10px"><label>界面风格</label><div class="thseg" id="evTheme">'+themeSegHTML(x.theme||'')+'</div></div>'+
         '<div class="g8" style="display:flex;margin-top:10px">'+
         '<button class="btn sm" data-saveev="'+esc(x.id)+'" style="flex:1">保存</button>'+
@@ -1599,8 +1710,15 @@ function renderSet(){
       if(!await ask({title:'删除',msg:'「'+bk.name+'」里有 '+n+' 户，会一起删掉。',ok:'确认删除'})) return;
       DB.books=DB.books.filter(function(x){return x.id!==id;});
       DB.items=DB.items.filter(function(x){return x.bookId!==id;});
-      if(cur===id) cur=DB.books[0].id;
-      save(); renderAll(); renderSet(); toast('已删除');
+      if(cur===id) cur=DB.books[0]?DB.books[0].id:null;
+      if(curEv===id) curEv=null;
+      save();
+      renderAll(); renderSet();
+      var sh=document.getElementById('sheet');
+      if(sh && sh.classList.contains('on') && cur) openSheet(cur);
+      var ev=document.getElementById('viewEv');
+      if(ev && !ev.hidden) renderEvDetail();
+      toast('已删除');
     };
   });
 
@@ -1716,7 +1834,7 @@ function dl(blob,name){
 function idbOpen(){
   return new Promise(function(res,rej){
     try{
-      var r=window.indexedDB.open('gbfs',1);
+      var r=window.indexedDB.open('gbfs8',1);
       r.onupgradeneeded=function(){ try{ r.result.createObjectStore('h'); }catch(e){} };
       r.onsuccess=function(){ res(r.result); };
       r.onerror=function(){ rej(r.error); };
@@ -1834,7 +1952,7 @@ async function askFileName(defName,kind){
 }
 function applyMax(n){
   MAX_ITEMS=n;
-  try{ localStorage.setItem('gbmax5',String(n)); }catch(e){}
+  try{ localStorage.setItem('gbmax8',String(n)); }catch(e){}
   var inp=document.getElementById('maxItems'); if(inp) inp.value=String(n);
   renderAll(); refreshCurrent();
   toast('每场上限已设为 '+n+' 户');
@@ -1852,7 +1970,7 @@ document.querySelectorAll('[data-max]').forEach(function(b){
 document.getElementById('btnXls').onclick=async function(){
   var bb=curBook();
   if(!bb){ tip('先在左上角选一场'); return; }
-  if(!await needPin('导出 Excel 要输密码')) return;
+  if(!await needBak('导出 Excel 要输密码')) return;
   var nm=await askFileName(bb.name,'xls');
   if(nm===null) return;
   var html=bookXlsHTML(bb);
@@ -1862,7 +1980,7 @@ document.getElementById('btnXls').onclick=async function(){
 };
 document.getElementById('btnXlsAll').onclick=async function(){
   if(!DB.books.length){ tip('现在一个事件都没有，先建一场再导'); return; }
-  if(!await needPin('备份所有文件 Excel 要输密码')) return;
+  if(!await needBak('备份所有文件 Excel 要输密码')) return;
   var nm=await askFileName('礼簿全部备份','xls');
   if(nm===null) return;
   var html=allXlsHTML();
@@ -1880,7 +1998,7 @@ function backupAll(){
 document.getElementById('btnJsonBook').onclick=async function(){
   var bb=curBook();
   if(!bb){ tip('先在左上角选一场，本场备份只备当前这一场'); return; }
-  if(!await needPin('导出备份 JSON 要输密码')) return;
+  if(!await needBak('导出备份 JSON 要输密码')) return;
   var nm=await askFileName(bb.name,'json');
   if(nm===null) return;
   var n=itemsOf(bb.id).length;
@@ -1890,7 +2008,7 @@ document.getElementById('btnJsonBook').onclick=async function(){
 document.getElementById('btnJson').onclick=async function(){
   var n=DB.items.length;
   if(!DB.books.length && !n){ tip('现在一个事件、一条记录都没有，没什么可备份的'); return; }
-  if(!await needPin('备份所有文件 JSON 要输密码')) return;
+  if(!await needBak('备份所有文件 JSON 要输密码')) return;
   var nm=await askFileName('礼簿全部备份','json');
   if(nm===null) return;
   var r=await saveOut('all-json',nm,'\ufeff'+JSON.stringify(backupAll(),null,2),'application/json;charset=utf-8','json');
@@ -1981,6 +2099,26 @@ function parseRows(rows){
   }
   return out;
 }
+/* 解析「备份所有文件 Excel」导出来的整页：按 <h2> 标题拆成多场 */
+function readAllXls(text){
+  var doc=new DOMParser().parseFromString(text,'text/html');
+  var hs=doc.querySelectorAll('h2'), gs=[];
+  for(var i=0;i<hs.length;i++){
+    var title=(hs[i].textContent||'').trim().replace(/（\s*\d+\s*户\s*）\s*$/,'');
+    var tb=hs[i].nextElementSibling;
+    while(tb && tb.tagName!=='TABLE') tb=tb.nextElementSibling;
+    if(!tb) continue;
+    var trs=tb.querySelectorAll('tr'), rows=[];
+    trs.forEach(function(tr){
+      var cs=tr.querySelectorAll('td,th'); if(!cs.length) return;
+      var arr=[]; for(var k=0;k<cs.length;k++) arr.push((cs[k].textContent||'').replace(/\s+/g,' ').trim());
+      rows.push(arr);
+    });
+    var list=parseRows(rows);
+    if(list.length) gs.push({name:title, reason:title, wish:'', rows:list});
+  }
+  return gs;
+}
 var recRows=null;
 /* —— 从备份（JSON）恢复：合并 / 覆盖全部，都要密码 —— */
 var bkGroups=null;
@@ -1993,12 +2131,12 @@ function readBackupGroups(d){
       (u.books||[]).forEach(function(b){ if(b&&b.id) byId[b.id]={id:b.id,name:b.name||b.reason||'导入',reason:b.reason||b.name||'导入',wish:b.wish||''}; });
       var orphan={};
       u.items.forEach(function(r){
-        if(!r||!r.name) return;
+        if(!r||!String(r.name||'').trim()||!(Number(r.amt||0)>0)) return;
         var bk=byId[r.bookId];
         if(!bk){ var nm=r.reason||'导入'; if(!orphan[nm]) orphan[nm]={id:'bk_'+nm,name:nm,reason:nm,wish:''}; bk=orphan[nm]; }
         var g=null;
         for(var i=0;i<gs.length;i++){ if(gs[i].name===bk.name){ g=gs[i]; break; } }
-        if(!g){ g={name:bk.name,reason:bk.reason,wish:bk.wish,rows:[]}; gs.push(g); }
+        if(!g){ g={id:bk.id,name:bk.name,reason:bk.reason,wish:bk.wish,rows:[]}; gs.push(g); }
         g.rows.push(r);
       });
     });
@@ -2011,7 +2149,7 @@ function readBackupGroups(d){
   return gs;
 }
 async function maybeCleanOnce(){
-  var flag='gbclean1';
+  var flag='gbclean8';
   try{ if(localStorage.getItem(flag)==='1') return; }catch(e){}
   var nb=DB.books.length, ni=DB.items.length;
   if(!nb && !ni){ try{ localStorage.setItem(flag,'1'); }catch(e){} return; }
@@ -2022,7 +2160,7 @@ async function maybeCleanOnce(){
   try{ localStorage.setItem(flag,'1'); }catch(e){}
   if(!yes) return;
   DB.books=[]; DB.items=[]; cur=null; curEv=null;
-  try{ localStorage.removeItem('gbrecent'); }catch(e){}
+  try{ localStorage.removeItem('gbrecent8'); }catch(e){}
   save(); renderAll(); refreshCurrent(); renderSet();
   toast('已清空，现在一个事件都没有了，点上面「新建第一场」就能建');
 }
@@ -2030,8 +2168,8 @@ async function maybeCleanOnce(){
 document.getElementById('btnWipe').onclick=async function(){
   var n=DB.items.length,bk=DB.books.length;
   if(!bk && !n){ tip('现在本来就是空的：0 场、0 条'); return; }
-  if(!await needPin('清空全部要先输密码')) return;
-  if(!await pin2('再输一次密码，确认清空')) return;
+  if(!await needBak('清空全部要先输密码')) return;
+  if(!await bak2('再输一次备份密码，确认清空')) return;
   if(!await ask({title:'最后确认',msg:'本机这个用户的 '+bk+' 场、'+n+' 条记录会全部清掉，删了回不来。\n账号和密码保留，清完是空的，重新建事件就能用。',ok:'确认清空',cancel:'算了'})) return;
   DB.books=[]; DB.items=[]; cur=null; curEv=null;
   save(); renderAll(); refreshCurrent(); renderSet();
@@ -2042,16 +2180,47 @@ var jsonMode='all';
 document.getElementById('btnJsonInBook').onclick=async function(){
   var b=curBook();
   if(!b){ tip('先在左上角选一场，本场导入会记到当前这一场里'); return; }
-  if(!await needPin('导入备份（本场）要输密码')) return;
+  if(!await needBak('导入备份（本场）要输密码')) return;
   jsonMode='book';
   document.getElementById('fileJson').value='';
   document.getElementById('fileJson').click();
 };
 document.getElementById('btnJsonIn').onclick=async function(){
-  if(!await needPin('导入所有备份要输密码')) return;
+  if(!await needBak('导入所有备份要输密码')) return;
   jsonMode='all';
   document.getElementById('fileJson').value='';
   document.getElementById('fileJson').click();
+};
+document.getElementById('btnXlsAllIn').onclick=async function(){
+  if(!await needBak('导入所有 Excel 要输密码')) return;
+  document.getElementById('fileXlsAll').value='';
+  document.getElementById('fileXlsAll').click();
+};
+document.getElementById('fileXlsAll').onchange=function(){
+  var f=this.files&&this.files[0]; if(!f) return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    var res=decodeBuf(fr.result);
+    if(res.zip||res.ole){
+      tip('这是真正的 Excel 二进制文件（不是本程序导出的那种），网页里读不了。\n请先用本程序「备份所有文件 Excel」导出来，或在 WPS 里另存为 CSV 再试。');
+      return;
+    }
+    var text=res.text||'';
+    var gs=/<table/i.test(text) ? readAllXls(text) : [];
+    if(!gs.length){
+      tip('没读出记录。\n全部 Excel 要先用本程序「备份所有文件 Excel」导出来；表格里要有「姓名」和「金额」两列。');
+      return;
+    }
+    bkGroups=gs;
+    var n=0,sum=0; gs.forEach(function(g){ n+=g.rows.length; g.rows.forEach(function(r){ sum+=Number(r.amt||0); }); });
+    document.getElementById('bkMsg').textContent='文件：'+f.name
+      +'\n'+gs.length+' 场，共 '+n+' 条记录，合计 '+money(sum)+' 元：\n'
+      + gs.slice(0,4).map(function(g){ return '· '+(g.name||'未命名')+' '+g.rows.length+' 条'; }).join('\n')
+      + (gs.length>4?('\n· ……还有 '+(gs.length-4)+' 场'):'')
+      +'\n\n合并恢复：只补本机没有的记录，重复的跳过，现有场次不动。\n覆盖全部：本机所有场次和记录先全部清空，只留文件里的。';
+    document.getElementById('popBk').classList.add('on');
+  };
+  fr.readAsArrayBuffer(f);
 };
 async function importBookBackup(gs,fname0){
   var bb=curBook();
@@ -2063,19 +2232,19 @@ async function importBookBackup(gs,fname0){
     msg:'文件：'+fname0+'\n共 '+rows.length+' 条记录，合计 '+money(sum)+' 元。\n\n会全部记到当前这一场「'+bb.name+'」里，\n已经有的同姓名同金额同支付方式同住址的记录自动跳过，不会重复。',
     ok:'导入这场',cancel:'算了'});
   if(!okb) return;
-  if(!await pin2('再输一次密码，确认导入本场')) return;
+  if(!await bak2('再输一次备份密码，确认导入本场')) return;
   var have={};
   var key=function(r){ return [r.name,Number(r.amt||0),r.pay||'cash',r.addr||''].join('|'); };
   DB.items.forEach(function(r){ if(r.bookId===bb.id) have[key(r)]=1; });
   var add=0,same=0,maxn=MAX_ITEMS;
   rows.forEach(function(r){
-    var k=key(r);
-    if(have[k]){ same++; return; }
+    var cr=sanitizeRec(r,bb.id);
+    if(!cr){ same++; return; }
     if(itemsOf(bb.id).length+add>=maxn){ same++; return; }
+    var k=key(cr);
+    if(have[k]){ same++; return; }
     have[k]=1;
-    DB.items.push({id:newId(),ts:Number(r.ts)||Date.now(),bookId:bb.id,name:r.name,amt:Number(r.amt||0),
-      pay:r.pay||'cash',addr:r.addr||'',reason:r.reason||bb.reason||bb.name,
-      paid:!!r.paid,back:Number(r.back||0),settled:1});
+    DB.items.push(cr);
     add++;
   });
   save(); renderAll(); refreshCurrent();
@@ -2085,7 +2254,7 @@ document.getElementById('fileJson').onchange=function(){
   var f=this.files&&this.files[0]; if(!f) return;
   var fr=new FileReader();
   fr.onload=function(){
-    var text=String(fr.result||'').replace(/^\ufeff/,'').trim();
+    var text=String(fr.result||'').replace(/^\ufeff/,'').replace(/[\u200B-\u200D\uFEFF]/g,'').trim();
     var d=null;
     try{ d=JSON.parse(text); }catch(e){ d=null; }
     if(!d){
@@ -2116,15 +2285,15 @@ function doBkRestore(replace){
   var have={}; DB.items.forEach(function(r){ have[key(r)]=1; });
   bkGroups.forEach(function(g){
     var bk=null;
-    for(var i=0;i<DB.books.length;i++){ if(DB.books[i].name===g.name){ bk=DB.books[i]; break; } }
-    if(!bk){ bk={id:newId(),name:g.name,reason:g.reason||g.name,wish:g.wish||''}; DB.books.push(bk); }
+    for(var i=0;i<DB.books.length;i++){ if(DB.books[i].id===g.id || DB.books[i].name===g.name){ bk=DB.books[i]; break; } }
+    if(!bk){ bk={id:g.id||newId(),name:g.name,reason:g.reason||g.name,wish:g.wish||''}; DB.books.push(bk); }
     g.rows.forEach(function(r){
-      var k=key(r);
+      var cr=sanitizeRec(r,bk.id);
+      if(!cr){ same++; return; }
+      var k=key(cr);
       if(have[k]){ same++; return; }
       have[k]=1;
-      DB.items.push({id:newId(),ts:Number(r.ts)||Date.now(),bookId:bk.id,name:r.name,amt:Number(r.amt||0),
-        pay:r.pay||'cash',addr:r.addr||'',reason:r.reason||g.reason||g.name,
-        paid:!!r.paid,back:Number(r.back||0),settled:1});
+      DB.items.push(cr);
       add++;
     });
   });
@@ -2134,11 +2303,11 @@ function doBkRestore(replace){
   toast(replace?('已按备份还原：'+DB.books.length+' 场、'+DB.items.length+' 条'):('已合并恢复 '+add+' 条'+(same?('，跳过重复 '+same+' 条'):'')));
 }
 document.getElementById('bkMerge').onclick=async function(){
-  if(!await pin2('再输一次密码，确认合并恢复')) return;
+  if(!await bak2('再输一次备份密码，确认合并恢复')) return;
   doBkRestore(false);
 };
 document.getElementById('bkReplace').onclick=async function(){
-  if(!await pin2('再输一次密码，确认覆盖恢复')) return;
+  if(!await bak2('再输一次备份密码，确认覆盖恢复')) return;
   document.getElementById('popBk').classList.remove('on');
   var n=DB.items.length;
   if(!await ask({title:'覆盖全部',msg:'本机现在有 '+DB.books.length+' 场、'+n+' 条记录，会全部清空，只留备份里的，删了回不来。',ok:'确认覆盖'})) return;
@@ -2146,7 +2315,7 @@ document.getElementById('bkReplace').onclick=async function(){
 };
 
 document.getElementById('btnXlsIn').onclick=async function(){
-  if(!await needPin('从 Excel 导入要输密码')) return;
+  if(!await needBak('从 Excel 导入要输密码')) return;
   var b=curBook();
   if(!b){ tip('先在左上角选一场，导入会进到当前这一场'); return; }
   document.getElementById('fileXls').value='';
@@ -2188,11 +2357,12 @@ function doRecImport(replace){
   DB.items.forEach(function(r){ if(r.bookId===b.id) have[[r.name,r.amt,r.pay,r.addr||''].join('|')]=1; });
   var add=0;
   recRows.forEach(function(r){
-    var k=[r.name,r.amt,r.pay,r.addr||''].join('|');
+    var cr=sanitizeRec(r,b.id);
+    if(!cr) return;
+    var k=[cr.name,cr.amt,cr.pay,cr.addr||''].join('|');
     if(have[k]) return;
     have[k]=1;
-    DB.items.push({id:newId(), ts:Date.now(), bookId:b.id, name:r.name, amt:r.amt, pay:r.pay,
-      addr:r.addr||'', reason:(b.reason||b.name), paid:!!r.paid, back:Number(r.back||0), settled:1});
+    DB.items.push(cr);
     add++;
   });
   save(); renderAll(); refreshCurrent();
@@ -2200,12 +2370,12 @@ function doRecImport(replace){
   toast('已导入 '+add+' 条到「'+b.name+'」');
 }
 document.getElementById('recMerge').onclick=async function(){
-  if(!await pin2('再输一次密码，确认合并导入')) return;
+  if(!await bak2('再输一次备份密码，确认合并导入')) return;
   doRecImport(false);
 };
 document.getElementById('recReplace').onclick=async function(){
   var b=curBook(); if(!b) return;
-  if(!await pin2('再输一次密码，确认覆盖本场')) return;
+  if(!await bak2('再输一次备份密码，确认覆盖本场')) return;
   document.getElementById('popRec').classList.remove('on');
   if(!await ask({title:'覆盖本场',msg:'「'+b.name+'」现在这一场已有的 '+(itemsOf(b.id).length)+' 条记录会全部清空，只留文件里的 '+(recRows?recRows.length:0)+' 条，删了回不来。',ok:'确认覆盖'})) return;
   doRecImport(true);
@@ -2215,12 +2385,18 @@ document.getElementById('recReplace').onclick=async function(){
 var batchRows=null;
 var STRONG_ADDR=/(村|组|寨|屯|路|街|巷|小区|大厦|花园|苑|社区|镇|乡|号|区|县|市)$/;
 var WEAK_ADDR=/(潭|塘|湾|桥|坪|坝|沟|冲|岩|岭|岗|坡|山|湖|河|江|泉|井|场|园|庄|营|堡|集|站|港|渡|口)$/;
+var HEAD_WORD=/^(姓名|名字|序号|金额|礼金|礼钱|支付方式|付款方式|支付|方式|住址|地址|居住地|备注|日期|合计|总计|小计|礼单|礼簿|礼尚往来|已还礼|还礼|是否还礼|是否已还)$/;
 function parseBatch(text){
   var out=[], lines=String(text||'').split(/\n+/);
   for(var i=0;i<lines.length;i++){
     var raw=lines[i].replace(/[|｜\t]+/g,' ').trim();
+    // 全角数字/全角小数点归一化，避免金额认成 0
+    raw=raw.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xfee0);}).replace(/．/g,'.');
     if(!raw) continue;
-    if(/^(姓名|序号|金额|合计|总计|小计|礼单|礼簿|礼尚往来|支付方式|住址|地址|备注|日期)/.test(raw)) continue;
+    if(/^(姓名|序号|金额|合计|总计|小计|礼单|礼簿|礼尚往来|支付方式|住址|地址|备注|日期)/.test(raw)){
+      // 纯表头行一般不含具体金额数字；本行若能认出数字金额，当作真实名单，不误杀
+      if(!/\d/.test(raw)) continue;
+    }
     // 还礼状态：未还/没还… → 未还；单独的「还」或「已还/还了/回礼…」→ 已还
     var neg=/(未还|没还|没给|还欠|没回|未回|未退|没退|欠着)/.test(raw);
     var pos=/(已还|还了|还过|已回|回了|回礼|退礼|已退)/.test(raw)
@@ -2236,25 +2412,32 @@ function parseBatch(text){
     raw=raw.replace(/未还|没还|没给|还欠|没回|未回|未退|没退|欠着|已还|还了|还过|已回|回了|回礼|退礼|已退/g,' ')
            .replace(/(^|[\s,，、:：])还(?=[\s,，、:：]|$)/g,' ')
            .replace(/还$/,' ');
-    var toks=raw.replace(/[:：,，、;；]/g,' ').replace(/[()（）【】\[\]]/g,' ').split(/\s+/);
+    var cleaned=raw.replace(/(\d),(?=\d{3}(\D|$))/g,'$1');
+    var toks=cleaned.replace(/[:：,，、;；]/g,' ').replace(/[()（）【】\[\]]/g,' ').split(/\s+/);
     var pay='cash', addr='', name='', amt=0;
     for(var t=0;t<toks.length;t++){
       var tk=(toks[t]||'').trim();
       if(!tk) continue;
+      if(HEAD_WORD.test(tk)) continue;
       if(/微信|威信/.test(tk)){ pay='wechat'; continue; }
       if(/支付宝/.test(tk)){ pay='alipay'; continue; }
       if(/^(现金|现|转账|收款|已收|红包|收了|元|整)$/.test(tk)) continue;
       var num=tk.replace(/[元圆块整]/g,'').replace(/[.。]$/,'');
       if(/^\d{1,7}(\.\d{1,2})?$/.test(num)){ amt=Number(num); continue; }
-      if(!addr && STRONG_ADDR.test(tk) && tk.length>=2){ addr=tk; continue; }
-      if(!addr && WEAK_ADDR.test(tk) && tk.length>=3){ addr=tk; continue; }
+      if(name && !addr && STRONG_ADDR.test(tk) && tk.length>=2){ addr=tk; continue; }
+      if(name && !addr && WEAK_ADDR.test(tk) && tk.length>=3){ addr=tk; continue; }
       if(name && !addr && /^[\u4e00-\u9fa5]{2,12}$/.test(tk)){ addr=tk; continue; }
       if(!name && /[\u4e00-\u9fa5]/.test(tk)){ name=tk; continue; }
       if(!name) name=tk;
     }
-    if(!name) continue;
+    if(!name){
+      // 识别不出姓名的行不静默丢掉，保留原文挂到核对窗标红，方便补全后再录
+      out.push({name:'', amt:0, pay:pay, addr:'', paid:false, back:0, bad:true, raw:raw});
+      continue;
+    }
     if(name.length>6) name=name.slice(0,4);
-    out.push({name:name, amt:amt, pay:pay, addr:addr, paid:(paid===true), back:(paid===true?(back||amt):0)});
+    var badRow=!(amt>0);
+    out.push({name:name, amt:amt, pay:pay, addr:addr, paid:(paid===true), back:(paid===true?(back||amt):0), bad:badRow, raw:raw});
   }
   return out;
 }
@@ -2263,9 +2446,11 @@ function batchRowHTML(r,i){
   var opts=[['cash','现金'],['wechat','微信'],['alipay','支付宝']].map(function(o){
     return '<option value="'+o[0]+'"'+(r.pay===o[0]?' selected':'')+'>'+o[1]+'</option>';
   }).join('');
-  return '<div class="brow" data-i="'+i+'" style="border:1px solid #f0e4df;border-radius:9px;padding:8px;margin-bottom:8px">'
-    +'<label style="display:flex;align-items:center;font-size:12px;color:#8a7770"><input type="checkbox" class="bChk"'+(r.amt?' checked':'')+' style="width:auto;margin:0 6px 0 0">第 '+(i+1)+' 条'
-    +(r.amt?'':' <span style="color:#c0392b;margin-left:6px">还没金额</span>')+'</label>'
+  var rawNote=r.bad && r.raw ? ('<div style="margin-top:4px;font-size:12px;color:#c0392b">原文：'+esc(r.raw)+'</div>') : '';
+  return '<div class="brow" data-i="'+i+'" style="border:1px solid '+(r.bad?'#e8a39b':'#f0e4df')+';border-radius:9px;padding:8px;margin-bottom:8px">'
+    +'<label style="display:flex;align-items:center;font-size:12px;color:#8a7770"><input type="checkbox" class="bChk"'+(r.amt>0?' checked':'')+' style="width:auto;margin:0 6px 0 0">第 '+(i+1)+' 条'
+    +(r.amt>0?'':' <span style="color:#c0392b;margin-left:6px">还没认全</span>')+'</label>'
+    +rawNote
     +'<div style="display:flex;margin-top:6px"><input class="bName" value="'+esc(r.name)+'" placeholder="姓名" style="flex:1;margin-right:6px">'
     +'<input class="bAmt" type="number" step="0.01" inputmode="decimal" value="'+(r.amt?r.amt:'')+'" placeholder="金额" style="width:98px"></div>'
     +'<div style="display:flex;margin-top:6px"><select class="bPay" style="flex:1;margin-right:6px;padding:10px;border:1px solid #e4d6d1;border-radius:8px;background:#fff;font:inherit;color:inherit">'+opts+'</select>'
@@ -2300,6 +2485,28 @@ function syncBatch(){
   });
   for(var j=batchLim;j<batchAll.length;j++){ if(batchAll[j].chk===undefined) batchAll[j].chk=batchAll[j].amt>0; }
 }
+function updatePasteCount(){
+  var box=document.getElementById('pasteBox'), el=document.getElementById('pasteCount');
+  if(!box||!el) return;
+  var raw=(box.value||'').trim();
+  if(!raw){ el.textContent='粘贴后这里会显示识别到多少条；一行一户，姓名和金额都要有。'; el.style.color='#7a3a33'; return; }
+  var rows=parseBatch(raw);
+  var valid=rows.filter(function(r){return r.name && r.amt>0;});
+  var b=curBook();
+  var left=b? (MAX_ITEMS-itemsOf(b.id).length) : MAX_ITEMS;
+  var n=valid.length;
+  if(n>left){
+    el.textContent='已识别 '+n+' 条，但本场只剩 '+left+' 户（上限 '+MAX_ITEMS+' 户），装不下；先到设置把上限改大，或另开一场。';
+    el.style.color='#c0392b';
+  }else{
+    el.textContent='已识别 '+n+' 条（本场还剩 '+left+' 户，上限 '+MAX_ITEMS+' 户）。';
+    el.style.color='#7a3a33';
+  }
+}
+(function(){
+  var pb=document.getElementById('pasteBox');
+  if(pb){ pb.addEventListener('input',updatePasteCount); pb.addEventListener('paste',function(){ setTimeout(updatePasteCount,60); }); pb.addEventListener('change',updatePasteCount); }
+})();
 function openBatch(text){
   if(!curBook()){ tip('先在左上角选一场，批量录入会记到这一场'); return; }
   var rows=parseBatch(text);
@@ -2308,13 +2515,14 @@ function openBatch(text){
     return;
   }
   batchAll=rows.map(function(r){ r.chk=!!r.amt; return r; });
-  batchLim=Math.min(30, batchAll.length);
-  var ok=0; rows.forEach(function(r){ if(r.amt) ok++; });
-  var msg = ok? ('粘贴的文字里认出 '+rows.length+' 条，其中 '+ok+' 条带金额。')
-              : ('看出 '+rows.length+' 行文字，但一个金额都没认出来。\n大概率是格式不对——一行写一个人，比如：张三 600 微信 麦坪村');
+  batchLim=batchAll.length;
+  var ok=0, bad=0; rows.forEach(function(r){ if(r.amt>0) ok++; else bad++; });
+  var msg = bad? ('共粘贴 '+rows.length+' 行：认出 '+ok+' 条带金额，'+bad+' 行没认全（下面标红，把姓名/金额补上再录）。')
+              : ('粘贴的文字里认出 '+rows.length+' 条，全部带金额。');
   msg += '\n核对一下（能改、能勾掉、缺金额的自己补，还了的勾上「已还礼」），再点「全部录入」。\n会记到「'+curBook().name+'」这一场，录完直接进这场名单，不再等 70 秒。';
   document.getElementById('batchMsg').textContent=msg;
   renderBatchList();
+  updatePasteCount();
   document.getElementById('popBatch').classList.add('on');
 }
 document.getElementById('btnBatch').onclick=async function(){
@@ -2345,6 +2553,7 @@ document.getElementById('batchOk').onclick=async function(){
   save(); renderAll(); refreshCurrent();
   document.getElementById('popBatch').classList.remove('on');
   document.getElementById('pasteBox').value='';
+  updatePasteCount();
   toast('已录入 '+list.length+' 条到「'+b.name+'」');
   var go=await ask({title:'录入完成',msg:'已录入 '+list.length+' 条到「'+b.name+'」，合计 '+money(sum)+' 元。\n导入的记录直接进这一场的永久名单，不在监控表、明细里等 70 秒。',ok:'看名单',cancel:'留在设置'});
   if(go) openSheet(b.id);
@@ -2486,8 +2695,24 @@ document.getElementById('btnChgSys').onclick=function(){
   document.getElementById('sysOld').value='';
   document.getElementById('sysNew').value='';
   document.getElementById('sysNew2').value='';
-  if(hEl) hEl.textContent='✓ 系统密码已改好，下次登录、改删记录、导入导出都用新密码';
+  if(hEl) hEl.textContent='✓ 系统密码已改好，下次登录、改删记录都用新密码；导出导入用单独的备份密码';
   toast('系统密码已修改');
+};
+document.getElementById('btnChgBak').onclick=function(){
+  var o=(document.getElementById('bakOld').value||'').trim();
+  var n=(document.getElementById('bakNew').value||'').trim();
+  var n2=(document.getElementById('bakNew2').value||'').trim();
+  var hEl=document.getElementById('bakHint');
+  if(o!==bakPin()){ tip('现在的备份密码不对'); return; }
+  if(!/^\d{4,8}$/.test(n)){ tip('新备份密码要 4~8 位数字'); return; }
+  if(n!==n2){ tip('两次输入不一样'); return; }
+  if(n===bakPin()){ tip('新密码和原来一样，换一个'); return; }
+  setBakPin(n);
+  document.getElementById('bakOld').value='';
+  document.getElementById('bakNew').value='';
+  document.getElementById('bakNew2').value='';
+  if(hEl) hEl.textContent='✓ 备份密码已改好，以后导出、导入、清空都用新备份密码';
+  toast('备份密码已修改');
 };
 
 document.getElementById('btnAddUser').onclick=async function(){
@@ -2510,6 +2735,7 @@ document.getElementById('btnAddUser').onclick=async function(){
 function renderAll(){
   applyTheme();
   renderEvents(); renderMain(); renderSearch(); renderSet();
+  if(typeof updatePasteCount==='function') updatePasteCount();
 }
 renderGateUsers();
 renderAll();
