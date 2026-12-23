@@ -333,7 +333,7 @@ body.noprof #view-yearly table tfoot td:nth-child(4),body.noprof #view-yearly ta
       <h2>录入一笔支出</h2>
       <div class="form">
         <div><label>日期</label><select id="exDay" style="display:none"></select><button type="button" class="dayBtn" id="exDayBtn">1 日</button><label class="mini"><input type="checkbox" id="exAutoNext"> 录完自动跳下一天</label></div>
-        <div><label>名称</label><input id="exName" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="米粉 / 牛肉…"><datalist id="matList" hidden></datalist></div>
+        <div><label>名称</label><input id="exName" name="ledger-expense-item" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-form-type="other" placeholder="米粉 / 牛肉…"><datalist id="matList" hidden></datalist></div>
         <div><label>数量</label><input id="exQty" type="number" step="0.01" inputmode="decimal" enterkeyhint="next" placeholder="0"></div>
         <div><label>单价</label><input id="exPrice" type="number" step="0.01" inputmode="decimal" enterkeyhint="done" placeholder="0.00"></div>
         <div><label>其它</label><input id="exNote" placeholder="可空"></div>
@@ -477,7 +477,7 @@ body.noprof #view-yearly table tfoot td:nth-child(4),body.noprof #view-yearly ta
       </div>
       <div class="hint">两台设备同步：各自导出 → 把对方那份导入并合并，两边新增的账都会留下，不会互相覆盖。合并只补新记录，重复的自动跳过。<b>可以一次选好几个备份文件一起合并</b>，不用一个一个导。</div>
       <div class="hint" id="syncTip" style="color:#2f6fed"></div>
-      <div class="hint">备份是<b>按年分开</b>的：「导出本年备份」默认使用 <b>店铺经营台账_年份.json</b>，「导出全部年份」默认使用 <b>店铺经营台账_全部年份.json</b>。输密码后先确认文件名，第一次在支持的浏览器里选择保存位置；之后同类型导出会记住这个文件，直接写回原文件。浏览器不支持文件句柄时会安静退回普通下载，内置网页仍可能自动加“(1)”，这是浏览器下载限制。导入到另一台设备时只影响备份对应年份，其它年份不动。</div>
+      <div class="hint">备份是<b>按年分开</b>的：「导出本年备份」默认使用 <b>店铺经营台账_年份.json</b>，「导出全部年份」默认使用 <b>店铺经营台账_全部年份.json</b>。电脑端输密码后先确认文件名，第一次在支持的浏览器里选择保存位置；之后同类型导出会记住这个文件，直接写回原文件。<b>手机 / APK 端不会在后台盲下载</b>：先生成并校验文件，弹窗显示文件名和大小，再点「保存到手机 / 系统分享」，由系统面板选择“保存到文件 / 文件管理 / 下载”；如果系统下载器自动加“(1)”，那是安卓防重名机制，不是数据重复。导入到另一台设备时只影响备份对应年份，其它年份不动。</div>
       <div class="hint" style="color:#b4560a">打包成 APK / EXE 后，如果点“导入”提示“没有应用可执行此操作”或干脆没反应，是安卓壳没接上选文件接口（网页这边改不了）。<b>直接往下用「手机 / APK 专用通道」</b>，三步走，一样能把账搬到另一台。</div>
       <div class="pastecard" id="pasteBox" data-perm="export">
         <div class="pc-head">
@@ -621,7 +621,8 @@ body.noprof #view-yearly table tfoot td:nth-child(4),body.noprof #view-yearly ta
       <ul>
         <li><b>导出本年备份（JSON）</b>：只导当前年份，默认文件名按年份生成，例如 <b>店铺经营台账_2026.json</b>；切到 2027 年导出就是 _2027，一年一个文件。</li>
         <li><b>导出全部年份（JSON）</b>：所有年份合成一份，默认文件名 <b>店铺经营台账_全部年份.json</b>，年底结账或换手机时用。</li>
-        <li><b>覆盖导出</b>：电脑、EXE 或支持文件句柄的浏览器第一次选好文件后，系统会记住该导出类型对应的文件；以后点导出会直接写回同一个文件，不再重复选择旧文件。若浏览器不支持文件句柄、安全策略阻止写入或你取消授权，程序会尝试普通下载；安卓部分浏览器、微信/豆包内置网页或 APK 壳可能无法让网页写入下载目录，也可能自动生成“(1)”。这是浏览器或 APK 的文件策略，不是账目合并。导出后会弹出结果框：手机可先到「下载 / Download」确认；若没有文件，点“系统分享 / 保存到文件”，或点“复制全文”发到微信、文件传输助手保存。</li>
+        <li><b>电脑端覆盖导出</b>：电脑、EXE 或支持文件句柄的浏览器第一次选好文件后，系统会记住该导出类型对应的文件；以后点导出会直接写回同一个文件，不再重复选择旧文件。若浏览器不支持文件句柄、安全策略阻止写入或你取消授权，程序会尝试普通下载。</li>
+        <li><b>手机 / APK 端保存</b>：输密码、确认文件名后，页面会先校验文件并显示文件名、大小和记录信息，不会假装已经保存。点「保存到手机 / 系统分享」后，会同时尝试 APK 原生写入、系统分享和下载兜底；在系统面板选择“保存到文件 / 文件管理 / 下载”即可。若下载目录仍找不到，可在结果框点“再次触发下载”，或用“复制全文”发到微信、QQ、文件传输助手后另存。安卓下载器若自动生成“(1)”，是系统防重名机制，不是账目合并。</li>
         <li><b>导出本年 Excel / 导出全部年份 Excel</b>：输密码后先弹出文件名框，默认文件名可改；本年只导当前选中年份，全部年份会在表内增加“年份”列，并按年份汇总。Excel 也会记住首次选择的文件，后续可直接覆盖。Excel 只导出账目和汇总数据，不导出账号、密码、权限。电脑 Excel / WPS 可直接打开打印。</li>
         <li><b>账户密码可选导出并加密</b>：默认只导出账目和店铺设置，不包含账号、密码、权限；勾选「导出时加密包含账号、密码和权限」后，需要单独设置备份保护密码。账号、密码、权限会通过 AES-GCM 加密成密文（老环境不支持时使用 XOR 混淆），用记事本打开 JSON 也看不到明文；账目、店名、材料类别等普通内容仍可查看。保护密码忘记后，账号部分无法恢复，但账目仍可导入。</li>
         <li><b>设置随备份恢复</b>：店名、副标题、年度目标、材料归类、固定单价、单位等都在备份里；导入时可单独决定是否恢复这些设置。</li>
@@ -659,7 +660,7 @@ body.noprof #view-yearly table tfoot td:nth-child(4),body.noprof #view-yearly ta
       <div class="warn">
         <p><b>⚠️ 安卓 APK / EXE 专属说明</b></p>
         <p>「导入并合并」能正常弹文件选择框的：输完密码后直接选 JSON，可多选。如果密码验证后没有弹出文件窗口，页面会显示「选择 JSON 备份文件」按钮，可再点一次；仍无反应，说明打包壳没有接文件选择器。</p>
-        <p>如果弹出「没有应用可执行此操作」、点了没反应或找不到导出文件，不要反复去下载目录找：导出结果框里可直接点「系统分享 / 保存到文件」，也可以展开<b>手机 / APK 专用通道</b>，点「一键复制本机备份」或「显示备份文本」，把 JSON 文字发到另一台设备，再粘贴导入，效果完全一样。</p>
+        <p>如果弹出「没有应用可执行此操作」、点了没反应或找不到导出文件，不要反复去下载目录找：手机端导出后先看结果框里的文件名和大小，再点「保存到手机 / 系统分享」；也可以展开<b>手机 / APK 专用通道</b>，点「一键复制本机备份」或「显示备份文本」，把 JSON 文字发到另一台设备，再粘贴导入，效果完全一样。</p>
         <p>如果旧文件已经存在，普通系统下载器可能自动生成「店铺经营台账_2026 (1).json」，这是安卓下载管理器的防重名机制，网页不能强制覆盖。已接入 BlobDownloader 的 APK 会优先走原生写入，按原文件名直接覆盖；没有原生接口时，可在系统分享里选择“保存到文件”并手动确认覆盖，或复制备份文本。</p>
       </div>
 
@@ -684,7 +685,7 @@ body.noprof #view-yearly table tfoot td:nth-child(4),body.noprof #view-yearly ta
     </div>
     <div class="author" style="text-align:center;margin:14px 0 4px;color:#5a6b7d;font-size:13px">
       作者：<b style="color:#2f6fd0">吴洪林</b>
-      <div style="font-size:11px;color:#9aa7b3;margin-top:4px">内部构建 1223-1062</div>
+      <div style="font-size:11px;color:#9aa7b3;margin-top:4px">内部构建 1223-1064</div>
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:12px">
       <button class="btn" id="docClose">知道了</button>
@@ -1982,6 +1983,11 @@ function addExpense(){
   if(document.getElementById('exAutoNext').checked) autoNextDay('exDay', d);
 }
 
+/* 安卓 WebView 可能忽略 autocomplete=off，每次启动随机化 name，避免历史食材联想 */
+(function disableExpenseAutofill(){
+  const el = document.getElementById('exName');
+  if(el) el.name = 'expense-item-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);
+})();
 /* 回车链路：名称 → 数量 → 单价(提交) */
 document.getElementById('exName').onkeydown = e=>{
   if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('exQty').focus(); }
@@ -3065,15 +3071,78 @@ function formatFileSize(n){
   if(n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
   return (n / 1024 / 1024).toFixed(2) + ' MB';
 }
+function isAndroidExport(){
+  return /Android|HarmonyOS|OpenHarmony/i.test(navigator.userAgent || '');
+}
 function canShareExportFile(blob, filename){
   try{
     const file = new File([blob], filename, {type: blob.type || 'application/octet-stream'});
     return !!(navigator.canShare && navigator.canShare({files:[file]}));
   }catch(e){ return false; }
 }
+function assertExportBlob(blob, filename, text){
+  if(!blob || !blob.size){
+    throw new Error('导出内容为空，请先检查本机账目是否已保存。');
+  }
+  if(/\.json$/i.test(filename || '')){
+    const source = text || '';
+    if(!source.trim()) throw new Error('JSON 内容为空。');
+    JSON.parse(source);
+  }
+}
+/* 手机端独立保存链路：不依赖 APK 是否自动接管 blob 下载。
+   点击按钮时，同时尝试原生下载桥和系统分享；没有分享能力时立即触发下载。 */
+async function saveMobileExport(){
+  const ctx = exportResultCtx;
+  if(!ctx || !ctx.blob) return;
+  const blob = ctx.blob;
+  const filename = ctx.filename;
+  const fileShareSupported = canShareExportFile(blob, filename);
+  if(!fileShareSupported){
+    triggerBlobDownload(blob, filename);
+  }
+  const nativePromise = tryNativeBlobSave(blob, filename);
+  let shared = false;
+  try{
+    if(fileShareSupported){
+      const file = new File([blob], filename, {type: blob.type || 'application/octet-stream'});
+      await navigator.share({files:[file], title:filename});
+      shared = true;
+    }else if(navigator.share){
+      await navigator.share({title:filename, text:ctx.text || filename});
+      shared = true;
+    }
+  }catch(e){
+    if(e && e.name === 'AbortError'){
+      const native = await nativePromise.catch(()=>null);
+      showExportResult(Object.assign({}, ctx, {status:native || 'mobile_ready'}));
+      return;
+    }
+    triggerBlobDownload(blob, filename);
+  }
+  const native = await nativePromise.catch(()=>null);
+  if(native){
+    showExportResult(Object.assign({}, ctx, {status:native, mobile:true}));
+  }else if(shared){
+    showExportResult(Object.assign({}, ctx, {status:'shared', mobile:true}));
+  }else{
+    showExportResult(Object.assign({}, ctx, {status:'auto', mobile:true}));
+  }
+}
+function mobileRetryExport(){
+  const ctx = exportResultCtx;
+  if(!ctx || !ctx.blob) return Promise.resolve('auto');
+  tryNativeBlobSave(ctx.blob, ctx.filename);
+  triggerBlobDownload(ctx.blob, ctx.filename);
+  return Promise.resolve('auto');
+}
 async function shareExportResult(){
   const ctx = exportResultCtx;
   if(!ctx) return;
+  if(ctx.mobile || ctx.status === 'mobile_ready'){
+    await saveMobileExport();
+    return;
+  }
   try{
     const file = new File([ctx.blob], ctx.filename, {type: ctx.blob.type || 'application/octet-stream'});
     if(navigator.canShare && navigator.canShare({files:[file]})){
@@ -3106,13 +3175,19 @@ function showExportResult(opt){
   const btnRetry = document.getElementById('btnExpRetry');
   const btnCopy = document.getElementById('btnExpCopy');
   const status = opt.status || 'auto';
+  const mobile = !!opt.mobile || status === 'mobile_ready' || isAndroidExport();
   const size = formatFileSize(opt.blob ? opt.blob.size : 0);
   let titleText = '导出结果';
   let body = [];
   body.push('文件名：' + opt.filename);
   body.push('文件大小：' + size);
   body.push('');
-  if(status === 'overwritten'){
+  if(status === 'mobile_ready'){
+    titleText = '文件已生成，请点保存';
+    body.push('手机端不自动猜测保存位置。请点下方“保存到手机 / 系统分享”。');
+    body.push('在系统面板里选择“保存到文件 / 文件管理 / 下载”，也可以发到微信、QQ、网盘后再保存。');
+    body.push('如果已经出现下载通知，可直接到「文件管理 → 下载 / Download」查看；找不到时再点“再次触发下载”。');
+  }else if(status === 'overwritten'){
     titleText = '已覆盖原文件';
     body.push('已直接写回上次选择的同一个文件，不会生成“(1)”。');
   }else if(status === 'picked'){
@@ -3138,7 +3213,10 @@ function showExportResult(opt){
   text.style.display = opt.text ? 'block' : 'none';
   const canFile = !!(navigator.share && (navigator.canShare ? canShareExportFile(opt.blob, opt.filename) : true));
   const canText = !!opt.text;
-  if(canFile){
+  if(mobile){
+    btnShare.textContent = '保存到手机 / 系统分享';
+    btnShare.style.display = '';
+  }else if(canFile){
     btnShare.textContent = '系统分享 / 保存到文件';
     btnShare.style.display = '';
   }else if(canText && navigator.share){
@@ -3147,7 +3225,8 @@ function showExportResult(opt){
   }else{
     btnShare.style.display = 'none';
   }
-  btnRetry.style.display = (status === 'auto' || status === 'native' || status === 'shared') ? '' : 'none';
+  btnRetry.textContent = mobile ? '再次触发下载' : '重新下载';
+  btnRetry.style.display = (status === 'auto' || status === 'native' || status === 'shared' || status === 'mobile_ready') ? '' : 'none';
   btnCopy.style.display = canText ? '' : 'none';
   pop.classList.add('on');
 }
@@ -3277,13 +3356,21 @@ async function exportExcel(year, actionName, defaultName){
   const xml = buildExcel(year);
   const blob = new Blob(['\ufeff' + xml], {type:'application/vnd.ms-excel;charset=utf-8'});
   const handleKey = year == null ? 'xls_all' : 'xls_year_' + year;
+  const scopeText = year == null ? '全部年份' : `${year} 年`;
+  const extra = `范围：${scopeText}。用 Excel 或 WPS 打开，里面有 4 个工作表：日营业、支出明细、材料汇总、年度总汇；如果提示格式不符，点“是”即可正常打开。Excel 不包含账号、密码和权限。`;
+  copyNameQuiet(fn);
+  if(isAndroidExport()){
+    assertExportBlob(blob, fn, '');
+    showExportResult({
+      blob, filename:fn, status:'mobile_ready', mobile:true, text:'', extra,
+      retry:mobileRetryExport
+    });
+    return;
+  }
   const r = await saveBlob(blob, fn, 'Excel 表格', ['.xls'], handleKey);
   if(r === 'cancel') return;
-  copyNameQuiet(fn);
-  const scopeText = year == null ? '全部年份' : `${year} 年`;
   showExportResult({
-    blob, filename:fn, status:r, text:'',
-    extra:`范围：${scopeText}。用 Excel 或 WPS 打开，里面有 4 个工作表：日营业、支出明细、材料汇总、年度总汇；如果提示格式不符，点“是”即可正常打开。Excel 不包含账号、密码和权限。`,
+    blob, filename:fn, status:r, text:'', extra,
     retry:()=>saveBlob(blob, fn, 'Excel 表格', ['.xls'], handleKey)
   });
 }
@@ -3309,17 +3396,25 @@ document.getElementById('btnExport').onclick = async ()=>{
     expense: DB.expense.filter(r=> r.y === y)
   };
   const payload = await makeExportPayload(one, accountPassword);
-  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json;charset=utf-8'});
+  const text = JSON.stringify(payload, null, 2);
+  const blob = new Blob([text], {type:'application/json;charset=utf-8'});
   const handleKey = backupHandleKey('year_' + y, defName, fn);
-  const r = await saveBlob(blob, fn, 'JSON 备份', ['.json'], handleKey);
-  if(r === 'cancel') return;
-  copyNameQuiet(fn);
   const info = '收入 ' + one.income.length + ' 天、支出 ' + one.expense.length + ' 笔';
   const secretMsg = includeAccounts ? '账号、密码和权限已加密保存；导入时需勾选还原账号，并输入备份保护密码才会替换。' : '文件里不含账户密码，导入到别的设备不会改那边的账户。';
-  const text = JSON.stringify(payload, null, 2);
+  const extra = `${y} 年，${info}。只含 ${y} 年：导入到别的设备不会动那边的其它年份。${secretMsg}`;
+  copyNameQuiet(fn);
+  if(isAndroidExport()){
+    assertExportBlob(blob, fn, text);
+    showExportResult({
+      blob, filename:fn, status:'mobile_ready', mobile:true, text, extra,
+      retry:mobileRetryExport
+    });
+    return;
+  }
+  const r = await saveBlob(blob, fn, 'JSON 备份', ['.json'], handleKey);
+  if(r === 'cancel') return;
   showExportResult({
-    blob, filename:fn, status:r, text,
-    extra:`${y} 年，${info}。只含 ${y} 年：导入到别的设备不会动那边的其它年份。${secretMsg}`,
+    blob, filename:fn, status:r, text, extra,
     retry:()=>saveBlob(blob, fn, 'JSON 备份', ['.json'], handleKey)
   });
 };
@@ -3337,16 +3432,24 @@ document.getElementById('btnExportAll').onclick = async ()=>{
   }
   /* 明确只导全部账目和设置；不带单年 scope，避免下次被识别成“只覆盖某一年” */
   const payload = await makeExportPayload(fullExportData(), accountPassword);
-  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json;charset=utf-8'});
+  const text = JSON.stringify(payload, null, 2);
+  const blob = new Blob([text], {type:'application/json;charset=utf-8'});
   const handleKey = backupHandleKey('all_years', defName, fn);
+  const secretMsg = includeAccounts ? '账号、密码和权限已加密保存；导入时需勾选还原账号，并输入备份保护密码才会替换。' : '文件里不含任何账户密码，导入到别的设备不会改那边的账户，账户要在那台机器上自己设。';
+  const extra = `包含所有年份的完整数据。${secretMsg}`;
+  copyNameQuiet(fn);
+  if(isAndroidExport()){
+    assertExportBlob(blob, fn, text);
+    showExportResult({
+      blob, filename:fn, status:'mobile_ready', mobile:true, text, extra,
+      retry:mobileRetryExport
+    });
+    return;
+  }
   const r = await saveBlob(blob, fn, 'JSON 备份', ['.json'], handleKey);
   if(r === 'cancel') return;
-  copyNameQuiet(fn);
-  const secretMsg = includeAccounts ? '账号、密码和权限已加密保存；导入时需勾选还原账号，并输入备份保护密码才会替换。' : '文件里不含任何账户密码，导入到别的设备不会改那边的账户，账户要在那台机器上自己设。';
-  const text = JSON.stringify(payload, null, 2);
   showExportResult({
-    blob, filename:fn, status:r, text,
-    extra:`包含所有年份的完整数据。${secretMsg}`,
+    blob, filename:fn, status:r, text, extra,
     retry:()=>saveBlob(blob, fn, 'JSON 备份', ['.json'], handleKey)
   });
 };
