@@ -622,7 +622,7 @@ body.noprof #view-yearly table tfoot td:nth-child(4),body.noprof #view-yearly ta
         <li><b>导出本年备份（JSON）</b>：只导当前年份，默认文件名按年份生成，例如 <b>店铺经营台账_2026.json</b>；切到 2027 年导出就是 _2027，一年一个文件。</li>
         <li><b>导出全部年份（JSON）</b>：所有年份合成一份，默认文件名 <b>店铺经营台账_全部年份.json</b>，年底结账或换手机时用。</li>
         <li><b>电脑端覆盖导出</b>：电脑、EXE 或支持文件句柄的浏览器第一次选好文件后，系统会记住该导出类型对应的文件；以后点导出会直接写回同一个文件，不再重复选择旧文件。若浏览器不支持文件句柄、安全策略阻止写入或你取消授权，程序会尝试普通下载。</li>
-        <li><b>手机 / APK 端保存</b>：输密码、确认文件名后，页面会先校验文件并显示文件名、大小和记录信息，不会假装已经保存。点「保存到手机 / 系统分享」后，会同时尝试 APK 原生写入、系统分享和下载兜底；在系统面板选择“保存到文件 / 文件管理 / 下载”即可。若下载目录仍找不到，可在结果框点“再次触发下载”，或用“复制全文”发到微信、QQ、文件传输助手后另存。安卓下载器若自动生成“(1)”，是系统防重名机制，不是账目合并。</li>
+        <li><b>手机 / APK 端保存</b>：输密码、确认文件名后，页面会先校验文件并显示文件名、大小和记录信息，不会假装已经保存。点「保存到手机 / 系统分享」后，会同时尝试 APK 原生写入、系统分享和下载兜底；在系统面板选择“保存到文件 / 文件管理 / 下载”即可。若下载目录仍找不到，可在结果框点“再次触发下载”，或用系统分享保存到文件、微信、QQ；需要文字备份时可到数据管理区使用“一键复制本机备份”。安卓下载器若自动生成“(1)”，是系统防重名机制，不是账目合并。</li>
         <li><b>导出本年 Excel / 导出全部年份 Excel</b>：输密码后先弹出文件名框，默认文件名可改；本年只导当前选中年份，全部年份会在表内增加“年份”列，并按年份汇总。Excel 也会记住首次选择的文件，后续可直接覆盖。Excel 只导出账目和汇总数据，不导出账号、密码、权限。电脑 Excel / WPS 可直接打开打印。</li>
         <li><b>账户密码可选导出并加密</b>：默认只导出账目和店铺设置，不包含账号、密码、权限；勾选「导出时加密包含账号、密码和权限」后，需要单独设置备份保护密码。账号、密码、权限会通过 AES-GCM 加密成密文（老环境不支持时使用 XOR 混淆），用记事本打开 JSON 也看不到明文；账目、店名、材料类别等普通内容仍可查看。保护密码忘记后，账号部分无法恢复，但账目仍可导入。</li>
         <li><b>设置随备份恢复</b>：店名、副标题、年度目标、材料归类、固定单价、单位等都在备份里；导入时可单独决定是否恢复这些设置。</li>
@@ -661,7 +661,7 @@ body.noprof #view-yearly table tfoot td:nth-child(4),body.noprof #view-yearly ta
         <p><b>⚠️ 安卓 APK / EXE 专属说明</b></p>
         <p>「导入并合并」能正常弹文件选择框的：输完密码后直接选 JSON，可多选。如果密码验证后没有弹出文件窗口，页面会显示「选择 JSON 备份文件」按钮，可再点一次；仍无反应，说明打包壳没有接文件选择器。</p>
         <p>如果弹出「没有应用可执行此操作」、点了没反应或找不到导出文件，不要反复去下载目录找：手机端导出后先看结果框里的文件名和大小，再点「保存到手机 / 系统分享」；也可以展开<b>手机 / APK 专用通道</b>，点「一键复制本机备份」或「显示备份文本」，把 JSON 文字发到另一台设备，再粘贴导入，效果完全一样。</p>
-        <p>如果旧文件已经存在，普通系统下载器可能自动生成「店铺经营台账_2026 (1).json」，这是安卓下载管理器的防重名机制，网页不能强制覆盖。已接入 BlobDownloader 的 APK 会优先走原生写入，按原文件名直接覆盖；没有原生接口时，可在系统分享里选择“保存到文件”并手动确认覆盖，或复制备份文本。</p>
+        <p>如果旧文件已经存在，普通系统下载器可能自动生成「店铺经营台账_2026 (1).json」，这是安卓下载管理器的防重名机制，网页不能强制覆盖。已接入 BlobDownloader 的 APK 会优先走原生写入，按原文件名直接覆盖；没有原生接口时，可在系统分享里选择“保存到文件”并手动确认覆盖，或到数据管理区复制备份文本。</p>
       </div>
 
       <div class="warn">
@@ -685,7 +685,7 @@ body.noprof #view-yearly table tfoot td:nth-child(4),body.noprof #view-yearly ta
     </div>
     <div class="author" style="text-align:center;margin:14px 0 4px;color:#5a6b7d;font-size:13px">
       作者：<b style="color:#2f6fd0">吴洪林</b>
-      <div style="font-size:11px;color:#9aa7b3;margin-top:4px">内部构建 1223-1064</div>
+      <div style="font-size:11px;color:#9aa7b3;margin-top:4px">内部构建 1223-1065</div>
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:12px">
       <button class="btn" id="docClose">知道了</button>
@@ -771,9 +771,7 @@ body.noprof #view-yearly table tfoot td:nth-child(4),body.noprof #view-yearly ta
     <div class="er-actions">
       <button class="btn primary" id="btnExpShare">系统分享 / 保存到文件</button>
       <button class="btn" id="btnExpRetry">重新下载</button>
-      <button class="btn" id="btnExpCopy">复制全文</button>
     </div>
-    <textarea class="er-text" id="expText" readonly spellcheck="false" aria-label="导出文件全文"></textarea>
     <div class="row" style="justify-content:flex-end;margin-top:12px">
       <button class="btn ghost" id="btnExpClose">关闭</button>
     </div>
@@ -2891,7 +2889,7 @@ function whereSaved(r){
   if(r === 'native') return '已调用 APK 原生保存接口，请查看系统下载目录或应用提示。';
   if(r === 'picked') return '已保存到你刚才选的文件夹；以后再导出会优先覆盖这个文件。';
   if(/Android/i.test(navigator.userAgent))
-    return '已向系统发起下载，请打开「文件管理 → 下载 / Download」确认。若没有文件，说明当前 APK 内核没有接管网页下载，需用系统分享或复制全文兜底。';
+    return '已向系统发起下载，请打开「文件管理 → 下载 / Download」确认。若没有文件，说明当前 APK 内核没有接管网页下载，请使用系统分享或再次触发下载。';
   return '已向系统发起下载，请在浏览器下载列表或「下载 / Download」目录确认。';
 }
 /* 固定备份文件句柄：支持 File System Access 的浏览器，第一次选好文件后，后续可直接覆盖同一文件 */
@@ -3153,9 +3151,9 @@ async function shareExportResult(){
       await navigator.share({title:ctx.filename, text:ctx.text || ctx.filename});
       return;
     }
-    toast('当前环境不支持系统分享，请点“复制全文”');
+    toast('当前环境不支持系统分享，请点“再次触发下载”');
   }catch(e){
-    if(e && e.name !== 'AbortError') toast('分享未成功，可改用复制全文');
+    if(e && e.name !== 'AbortError') toast('分享未成功，可点“再次触发下载”');
   }
 }
 async function retryExportSave(){
@@ -3170,10 +3168,8 @@ function showExportResult(opt){
   const pop = document.getElementById('popExport');
   const title = document.getElementById('expTitle');
   const msg = document.getElementById('expMsg');
-  const text = document.getElementById('expText');
   const btnShare = document.getElementById('btnExpShare');
   const btnRetry = document.getElementById('btnExpRetry');
-  const btnCopy = document.getElementById('btnExpCopy');
   const status = opt.status || 'auto';
   const mobile = !!opt.mobile || status === 'mobile_ready' || isAndroidExport();
   const size = formatFileSize(opt.blob ? opt.blob.size : 0);
@@ -3196,23 +3192,20 @@ function showExportResult(opt){
   }else if(status === 'shared'){
     titleText = '已打开系统分享';
     body.push('请在分享面板选择「保存到文件 / 文件管理」，保存到你能找到的文件夹。');
-    body.push('如果刚才没有保存成功，可再次点下面的“系统分享 / 保存到文件”，也可以复制备份文本。');
+    body.push('如果刚才没有保存成功，可再次点下面的“系统分享 / 保存到文件”，或点“再次触发下载”。');
   }else if(status === 'native'){
     titleText = '已调用同名保存接口';
     body.push('已交给 APK 原生保存接口。支持覆盖的打包壳会直接写入同一个文件名，不会生成“(1)”。');
-    body.push('请打开「文件管理 → 下载 / Download」核对；如果仍出现“(1)”或没有文件，说明当前 APK 的下载接口没有执行覆盖，可点下面的“系统分享 / 保存到文件”或复制全文。');
+    body.push('请打开「文件管理 → 下载 / Download」核对；如果仍出现“(1)”或没有文件，说明当前 APK 的下载接口没有执行覆盖，可点下面的“系统分享 / 保存到文件”或“再次触发下载”。');
   }else{
     titleText = '已发起下载，请确认';
     body.push('已尝试触发系统下载。请先打开「文件管理 → 下载 / Download」或浏览器下载列表查看。');
-    body.push('如果目录里没有文件，说明当前 APK 内核没有接管网页下载。请点“系统分享 / 保存到文件”，把文件保存到文件管理、微信或 QQ；也可以复制全文后手动保存。');
+    body.push('如果目录里没有文件，说明当前 APK 内核没有接管网页下载。请点“系统分享 / 保存到文件”，把文件保存到文件管理、微信或 QQ；也可以点“再次触发下载”。');
   }
   if(opt.extra) body.push('', opt.extra);
   title.textContent = titleText;
   msg.textContent = body.join('\n');
-  text.value = opt.text || '';
-  text.style.display = opt.text ? 'block' : 'none';
   const canFile = !!(navigator.share && (navigator.canShare ? canShareExportFile(opt.blob, opt.filename) : true));
-  const canText = !!opt.text;
   if(mobile){
     btnShare.textContent = '保存到手机 / 系统分享';
     btnShare.style.display = '';
@@ -3227,7 +3220,6 @@ function showExportResult(opt){
   }
   btnRetry.textContent = mobile ? '再次触发下载' : '重新下载';
   btnRetry.style.display = (status === 'auto' || status === 'native' || status === 'shared' || status === 'mobile_ready') ? '' : 'none';
-  btnCopy.style.display = canText ? '' : 'none';
   pop.classList.add('on');
 }
 document.getElementById('btnExpClose').onclick = ()=>{
@@ -3235,12 +3227,6 @@ document.getElementById('btnExpClose').onclick = ()=>{
 };
 document.getElementById('btnExpShare').onclick = shareExportResult;
 document.getElementById('btnExpRetry').onclick = retryExportSave;
-document.getElementById('btnExpCopy').onclick = async ()=>{
-  const ctx = exportResultCtx;
-  if(!ctx) return;
-  const ok = await copyPlainText(ctx.text || '');
-  toast(ok ? '已复制全文，可粘贴到微信、QQ 或文件管理' : '复制失败，请长按下方文本框全选复制');
-};
 
 /* 备份 */
 /* 导出 Excel（.xls，含 4 个工作表，Excel/WPS 可直接打开） */
