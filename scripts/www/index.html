@@ -2,10 +2,6 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<!-- uni-app x web-view 通信 SDK（内联，无需网络）：仅当外壳注入了桥时生效，普通浏览器不会用到 -->
-<script>
-!function(e,n){"object"==typeof exports&&"undefined"!=typeof module?module.exports=n():"function"==typeof define&&define.amd?define(n):(e=e||self).uni=n()}(this,(function(){"use strict";try{var e={};Object.defineProperty(e,"passive",{get:function(){!0}}),window.addEventListener("test-passive",null,e)}catch(e){}var n=Object.prototype.hasOwnProperty;function i(e,i){return n.call(e,i)}var t=[];function r(){return window.__dcloud_weex_postMessage||window.__dcloud_weex_}var o=function(e,n){var i={options:{timestamp:+new Date},name:e,arg:n};if(r()){if("postMessage"===e){var o={data:[n]};return window.__dcloud_weex_postMessage?window.__dcloud_weex_postMessage(o):window.__dcloud_weex_.postMessage(JSON.stringify(o))}var a={type:"WEB_INVOKE_APPSERVICE",args:{data:i,webviewIds:t}};window.__dcloud_weex_postMessage?window.__dcloud_weex_postMessageToService(a):window.__dcloud_weex_.postMessageToService(JSON.stringify(a))}if(!window.plus)return window.parent.postMessage({type:"WEB_INVOKE_APPSERVICE",data:i,pageId:""},"*");if(0===t.length){var d=plus.webview.currentWebview();if(!d)throw new Error("plus.webview.currentWebview() is undefined");var s=d.parent(),w="";w=s?s.id:d.id,t.push(w)}if(plus.webview.getWebviewById("__uniapp__service"))plus.webview.postMessageToUniNView({type:"WEB_INVOKE_APPSERVICE",args:{data:i,webviewIds:t}},"__uniapp__service");else{var u=JSON.stringify(i);plus.webview.getLaunchWebview().evalJS('UniPlusBridge.subscribeHandler("'.concat("WEB_INVOKE_APPSERVICE",'",').concat(u,",").concat(JSON.stringify(t),");"))}},a={navigateTo:function(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=e.url;o("navigateTo",{url:encodeURI(n)})},navigateBack:function(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=e.delta;o("navigateBack",{delta:parseInt(n)||1})},switchTab:function(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=e.url;o("switchTab",{url:encodeURI(n)})},reLaunch:function(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=e.url;o("reLaunch",{url:encodeURI(n)})},redirectTo:function(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},n=e.url;o("redirectTo",{url:encodeURI(n)})},getEnv:function(e){r()?e({nvue:!0}):window.plus?e({plus:!0}):e({h5:!0})},postMessage:function(){var e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};o("postMessage",e.data||{})}},d=/uni-app/i.test(navigator.userAgent),s=/Html5Plus/i.test(navigator.userAgent),w=/complete|loaded|interactive/;var u=window.my&&navigator.userAgent.indexOf(["t","n","e","i","l","C","y","a","p","i","l","A"].reverse().join(""))>-1;var g=window.swan&&window.swan.webView&&/swan/i.test(navigator.userAgent);var v=window.qq&&window.qq.miniProgram&&/QQ/i.test(navigator.userAgent)&&/miniProgram/i.test(navigator.userAgent);var c=window.tt&&window.tt.miniProgram&&/toutiaomicroapp/i.test(navigator.userAgent);var m=window.wx&&window.wx.miniProgram&&/micromessenger/i.test(navigator.userAgent)&&/miniProgram/i.test(navigator.userAgent);var p=window.qa&&/quickapp/i.test(navigator.userAgent);var f=window.ks&&window.ks.miniProgram&&/micromessenger/i.test(navigator.userAgent)&&/miniProgram/i.test(navigator.userAgent);var l=window.tt&&window.tt.miniProgram&&/Lark|Feishu/i.test(navigator.userAgent);var _=window.jd&&window.jd.miniProgram&&/micromessenger/i.test(navigator.userAgent)&&/miniProgram/i.test(navigator.userAgent);var E=window.xhs&&window.xhs.miniProgram&&/xhsminiapp/i.test(navigator.userAgent);for(var h,P=function(){window.UniAppJSBridge=!0,document.dispatchEvent(new CustomEvent("UniAppJSBridgeReady",{bubbles:!0,cancelable:!0}))},b=[function(e){if(d||s)return window.__dcloud_weex_postMessage||window.__dcloud_weex_?document.addEventListener("DOMContentLoaded",e):window.plus&&w.test(document.readyState)?setTimeout(e,0):document.addEventListener("plusready",e),a},function(e){if(m)return window.WeixinJSBridge&&window.WeixinJSBridge.invoke?setTimeout(e,0):document.addEventListener("WeixinJSBridgeReady",e),window.wx.miniProgram},function(e){if(v)return window.QQJSBridge&&window.QQJSBridge.invoke?setTimeout(e,0):document.addEventListener("QQJSBridgeReady",e),window.qq.miniProgram},function(e){if(u){document.addEventListener("DOMContentLoaded",e);var n=window.my;return{navigateTo:n.navigateTo,navigateBack:n.navigateBack,switchTab:n.switchTab,reLaunch:n.reLaunch,redirectTo:n.redirectTo,postMessage:n.postMessage,getEnv:n.getEnv}}},function(e){if(g)return document.addEventListener("DOMContentLoaded",e),window.swan.webView},function(e){if(c)return document.addEventListener("DOMContentLoaded",e),window.tt.miniProgram},function(e){if(p){window.QaJSBridge&&window.QaJSBridge.invoke?setTimeout(e,0):document.addEventListener("QaJSBridgeReady",e);var n=window.qa;return{navigateTo:n.navigateTo,navigateBack:n.navigateBack,switchTab:n.switchTab,reLaunch:n.reLaunch,redirectTo:n.redirectTo,postMessage:n.postMessage,getEnv:n.getEnv}}},function(e){if(f)return window.WeixinJSBridge&&window.WeixinJSBridge.invoke?setTimeout(e,0):document.addEventListener("WeixinJSBridgeReady",e),window.ks.miniProgram},function(e){if(l)return document.addEventListener("DOMContentLoaded",e),window.tt.miniProgram},function(e){if(_)return window.JDJSBridgeReady&&window.JDJSBridgeReady.invoke?setTimeout(e,0):document.addEventListener("JDJSBridgeReady",e),window.jd.miniProgram},function(e){if(E)return window.xhs.miniProgram},function(e){return document.addEventListener("DOMContentLoaded",e),a}],y=0;y<b.length&&!(h=b[y](P));y++);h||(h={});var B="undefined"!=typeof uni?uni:{};if(!B.navigateTo)for(var S in h)i(h,S)&&(B[S]=h[S]);return B.webView=h,B}));
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>店铺经营台账</title>
 <style>
@@ -689,7 +685,7 @@ body.noprof #view-yearly table tfoot td:nth-child(4),body.noprof #view-yearly ta
     </div>
     <div class="author" style="text-align:center;margin:14px 0 4px;color:#5a6b7d;font-size:13px">
       作者：<b style="color:#2f6fd0">吴洪林</b>
-      <div style="font-size:11px;color:#9aa7b3;margin-top:4px">内部构建 1230-1700</div>
+      <div style="font-size:11px;color:#9aa7b3;margin-top:4px">内部构建 1230-2140</div>
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:12px">
       <button class="btn" id="docClose">知道了</button>
@@ -3045,24 +3041,6 @@ function blobToDataURL(blob){
    PakePlus 等安卓 WebView 若接了这个接口，就能真正写入下载目录。 */
 async function tryNativeBlobSave(blob, filename){
   try{
-    /* ① HBuilderX 的 uni-app x 网页壳通道：只有外壳真的注入了通信桥才启用，
-       普通浏览器没有这个桥，不会误判成“已保存”。备份文本交给网页壳，
-       由壳里的原生代码写进手机“下载/Download”根目录并同名覆盖。 */
-    const hasWeexBridge = !!(window.__dcloud_weex_postMessage || window.__dcloud_weex_);
-    if(hasWeexBridge){
-      const contentText = await blob.text();
-      const payload = { type:'ledgerSaveJson', filename:filename, content:contentText };
-      const sdk = (window.uni && window.uni.webView && typeof window.uni.webView.postMessage === 'function') ? window.uni.webView : null;
-      if(sdk){
-        sdk.postMessage({ data: payload });
-      }else if(window.__dcloud_weex_postMessage){
-        window.__dcloud_weex_postMessage({ data:[payload] });
-      }else if(window.__dcloud_weex_ && typeof window.__dcloud_weex_.postMessage === 'function'){
-        window.__dcloud_weex_.postMessage(JSON.stringify({ data:[payload] }));
-      }
-      return 'uni-native';
-    }
-
     const mime = blob.type || 'application/octet-stream';
     const dataUrl = await blobToDataURL(blob);
     const base64 = dataUrl.indexOf(',') >= 0 ? dataUrl.slice(dataUrl.indexOf(',') + 1) : dataUrl;
@@ -3198,13 +3176,6 @@ async function saveMobileExport(){
   if(!ctx || !ctx.blob) return;
   const blob = ctx.blob;
   const filename = ctx.filename;
-  /* 先试原生覆盖通道：命中就直接写进下载目录并覆盖，绝不再去触发系统下载，
-     免得同时留下一个带 (1) 的副本 */
-  const nativeFirst = await tryNativeBlobSave(blob, filename).catch(()=>null);
-  if(nativeFirst){
-    showExportResult(Object.assign({}, ctx, {status:nativeFirst, mobile:true}));
-    return;
-  }
   const fileShareSupported = canShareExportFile(blob, filename);
   if(!fileShareSupported){
     triggerBlobDownload(blob, filename);
@@ -3303,10 +3274,6 @@ function showExportResult(opt){
     titleText = '已打开系统分享';
     body.push('请在分享面板选择「保存到文件 / 文件管理」，保存到你能找到的文件夹。');
     body.push('如果刚才没有保存成功，可再次点下面的“系统分享 / 保存到文件”，或点“再次触发下载”。');
-  }else if(status === 'uni-native'){
-    titleText = '已保存到下载目录';
-    body.push('已通过本 App 的内核直接写入「文件管理 → 下载 / Download」，同名文件自动覆盖，不会再生成“(1)”。');
-    body.push('请到「文件管理 → 下载」核对一次；如果没找到，可点下面的“再次触发下载”，或检查系统是否拦截了写入。');
   }else if(status === 'native'){
     titleText = '已调用同名保存接口';
     body.push('已交给 APK 原生保存接口。支持覆盖的打包壳会直接写入同一个文件名，不会生成“(1)”。');
@@ -3333,12 +3300,7 @@ function showExportResult(opt){
     btnShare.style.display = 'none';
   }
   btnRetry.textContent = mobile ? '再次触发下载' : '重新下载';
-  btnRetry.style.display = (status === 'auto' || status === 'native' || status === 'uni-native' || status === 'shared' || status === 'mobile_ready') ? '' : 'none';
-  /* 已由内核直接覆盖写入的，不需要再点分享或再下载 */
-  if(status === 'uni-native'){
-    btnShare.style.display = 'none';
-    btnRetry.style.display = 'none';
-  }
+  btnRetry.style.display = (status === 'auto' || status === 'native' || status === 'shared' || status === 'mobile_ready') ? '' : 'none';
   pop.classList.add('on');
 }
 document.getElementById('btnExpClose').onclick = ()=>{
